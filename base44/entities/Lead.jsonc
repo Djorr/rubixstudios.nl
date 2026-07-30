@@ -2,14 +2,17 @@
   "name": "Lead",
   "type": "object",
   "properties": {
-    "name": {
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
       "type": "string"
     },
     "email": {
       "type": "string",
       "format": "email"
     },
-    "company": {
+    "phone": {
       "type": "string"
     },
     "message": {
@@ -20,6 +23,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "file_url": {
+      "type": "string"
     },
     "status": {
       "type": "string",
@@ -33,7 +39,8 @@
     }
   },
   "required": [
-    "name",
+    "first_name",
+    "last_name",
     "email",
     "message"
   ]

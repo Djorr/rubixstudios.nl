@@ -1,0 +1,38 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Website",
+        "AI Agent",
+        "Automatisering",
+        "Game",
+        "Applicatie"
+      ]
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "project_url": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

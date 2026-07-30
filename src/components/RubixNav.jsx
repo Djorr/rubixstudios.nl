@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { cn } from '@/lib/utils';
@@ -8,8 +7,9 @@ const LOGO_URL = 'https://media.base44.com/images/public/user_6a2439d3aa2a9c1a7e
 
 const LINKS = [
   { label: 'Diensten', href: '#diensten' },
-  { label: 'Studio', href: '#studio' },
-  { label: 'Proces', href: '#proces' },
+  { label: 'Reis', href: '#reis' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -24,28 +24,23 @@ export default function RubixNav() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-300',
-        scrolled ? 'py-3' : 'py-5'
-      )}
-    >
+    <header className={cn('fixed top-0 inset-x-0 z-50 transition-all duration-300', scrolled ? 'py-3' : 'py-5')}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
           className={cn(
             'flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300',
-            scrolled ? 'glass shadow-2xl shadow-black/40' : 'bg-transparent'
+            scrolled ? 'glass shadow-lg shadow-black/5' : 'bg-transparent'
           )}
         >
           <a href="#top" className="flex items-center gap-3 group">
-            <div className="relative h-11 w-11 rounded-xl overflow-hidden ring-1 ring-white/10 shadow-lg shadow-pink-500/20">
+            <div className="relative h-11 w-11 rounded-xl overflow-hidden ring-1 ring-black/10 shadow-md">
               <Image src={LOGO_URL} alt="Rubix Studios logo" className="h-full w-full object-cover" />
             </div>
             <div className="leading-none">
-              <span className="block font-display font-extrabold text-lg tracking-tight text-white">
+              <span className="block font-display font-extrabold text-lg tracking-tight text-[#0A0A14]">
                 Rubix<span className="text-[#FF0055]"> Studios</span>
               </span>
-              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/40">
+              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#0A0A14]/45">
                 AI · Web · Automatisering
               </span>
             </div>
@@ -56,7 +51,7 @@ export default function RubixNav() {
               <a
                 key={l.href}
                 href={l.href}
-                className="px-4 py-2 rounded-lg font-mono-tech text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                className="px-3.5 py-2 rounded-lg font-mono-tech text-sm text-[#0A0A14]/65 hover:text-[#0A0A14] hover:bg-black/5 transition-colors"
               >
                 {l.label}
               </a>
@@ -70,7 +65,7 @@ export default function RubixNav() {
           </nav>
 
           <button
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg glass text-white"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg glass text-[#0A0A14]"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -79,13 +74,13 @@ export default function RubixNav() {
         </div>
 
         {open && (
-          <div className="md:hidden mt-2 glass rounded-2xl p-3 flex flex-col gap-1">
+          <div className="md:hidden mt-2 glass rounded-2xl p-3 flex flex-col gap-1 shadow-lg">
             {LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-lg font-mono-tech text-sm text-white/80 hover:bg-white/5"
+                className="px-4 py-3 rounded-lg font-mono-tech text-sm text-[#0A0A14]/80 hover:bg-black/5"
               >
                 {l.label}
               </a>
