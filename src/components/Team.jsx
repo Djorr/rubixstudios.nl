@@ -13,7 +13,7 @@ const TEAM = [
     skill: 'Fullstack Developer',
     role: 'Developer',
     color: '#00C2A8',
-    bio: 'Fullstack developer. Zette samen met een investeerder Stairoids op — een lead-generatiebedrijf dat inmiddels goed loopt.',
+    bio: 'Fullstack developer. Bouwde Stairoids — een lead-generatiebedrijf dat inmiddels goed draait.',
   },
   {
     name: 'Jaimy',
