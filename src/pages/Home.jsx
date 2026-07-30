@@ -5,6 +5,7 @@ import Services from '@/components/Services';
 import Story from '@/components/Story';
 import Portfolio from '@/components/Portfolio';
 import Team from '@/components/Team';
+import HelpSection from '@/components/HelpSection';
 import Process from '@/components/Process';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -20,6 +21,7 @@ export default function Home() {
         <Story />
         <Portfolio />
         <Team />
+        <HelpSection />
         <Process />
         <ContactSection />
       </main>

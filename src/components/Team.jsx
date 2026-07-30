@@ -1,10 +1,34 @@
 import { motion } from 'framer-motion';
 
 const TEAM = [
-  { name: 'Lashawn', role: 'Founder & CEO', skill: 'ICT\'er · Fullstack Developer', color: '#FF0055', bio: 'De drijvende kracht achter Rubix Studios. Begon met bouwen in Minecraft en leidt nu de studio.' },
-  { name: 'Thomas', role: 'Mede-eigenaar', skill: 'Fullstack Developer', color: '#00C2A8', bio: 'Bouwt robuuste web-apps en zorgt dat alles soepel draait.' },
-  { name: 'Jaimy', role: 'Mede-eigenaar', skill: 'Fullstack Developer', color: '#FFB400', bio: 'Van front-end finesse tot achterkant-logica — alles komt samen bij Jaimy.' },
-  { name: 'Samuel', role: 'Mede-eigenaar', skill: 'Marketing & Communicatie', color: '#1E90FF', bio: 'Zorgt dat het verhaal van Rubix overeind blijft en de boodschap landt.' },
+  {
+    name: 'La-Shawn',
+    skill: "ICT'er · Fullstack Developer · Creativiteit",
+    role: "ICT'er · Developer",
+    color: '#FF0055',
+    bio: 'ICT\'er en fullstack developer met oog voor creativiteit. Zet PR en klantenservice in en helpt bedrijven processen te optimaliseren en slimmer met AI te werken.',
+  },
+  {
+    name: 'Thomas',
+    skill: 'Fullstack Developer',
+    role: 'Developer',
+    color: '#00C2A8',
+    bio: 'Fullstack developer. Zette samen met een investeerder Stairoids op — een lead-generatiebedrijf dat inmiddels goed loopt.',
+  },
+  {
+    name: 'Jaimy',
+    skill: 'Fullstack Developer · Topsporter',
+    role: 'Developer · Topsporter',
+    color: '#FFB400',
+    bio: 'Fullstack developer én topsporter. Combineert de focus uit de sport met strak, betrouwbaar gebouwde software.',
+  },
+  {
+    name: 'Samuel',
+    skill: 'Marketing, Communicatie & Creativiteit',
+    role: 'Marketing & Creativiteit',
+    color: '#1E90FF',
+    bio: 'Marketing, communicatie en creativiteit. Runt zijn eigen marketingbedrijf voor schilders en zorgt dat de boodschap landt.',
+  },
 ];
 
 export default function Team() {
@@ -41,7 +65,6 @@ export default function Team() {
               <div className="font-mono-tech text-xs uppercase tracking-wider mt-1" style={{ color: m.color }}>
                 {m.role}
               </div>
-              <div className="font-mono-tech text-xs text-[#0A0A14]/50 mt-1">{m.skill}</div>
               <p className="mt-3 text-sm text-[#0A0A14]/55 leading-relaxed">{m.bio}</p>
             </motion.div>
           ))}
