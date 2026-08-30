@@ -24,6 +24,11 @@
       "type": "string",
       "description": "The question or project idea, in the requester's own words."
     },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional longer description of the lead or project context."
+    },
     "services": {
       "type": "array",
       "description": "Service blocks the requester selected, for example \"SaaS platform\" or \"Discord bot\".",
