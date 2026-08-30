@@ -1,38 +1,39 @@
 import { motion } from 'framer-motion';
-import { Gamepad2, Blocks, Globe, BarChart3, Sprout, Bot } from 'lucide-react';
+import { Gamepad2, Blocks, Globe, MessageSquareCode, Sprout, Layers } from 'lucide-react';
+import { useT } from '@/lib/i18n';
 
 const STEPS = [
-  { icon: Gamepad2, title: 'Gaming oorsprong', desc: 'We leerden elkaar kennen op een Minecraft-server — via een YouTuber op een online gamingplatform.', color: '#FF0055' },
-  { icon: Blocks, title: 'Eerste blokken', desc: 'Onze eerste projecten bouwden we in de game zelf. Creatief, technisch en bovenal leuk.', color: '#FFB400' },
-  { icon: Globe, title: 'Sprong naar het web', desc: 'Van Minecraft naar websites. Onze eerste lead-generatiesite ging live.', color: '#00C2A8' },
-  { icon: BarChart3, title: 'Minecraft-statistieken', desc: 'Een online platform om Minecraft-statistieken live in te zien.', color: '#1E90FF' },
-  { icon: Sprout, title: 'Crop AI-applicatie', desc: 'Automatisch croppen én automatisch werkstukjes schrijven met AI.', color: '#16A34A' },
-  { icon: Bot, title: 'AI agents & automatisering', desc: 'Vandaag bouwen we AI agents en automatisering — het blok waar we vrolijk van worden.', color: '#FF3366' },
+  { key: 'origin', icon: Gamepad2, color: '#FF0055' },
+  { key: 'plugins', icon: Blocks, color: '#FFB400' },
+  { key: 'sites', icon: Globe, color: '#00C2A8' },
+  { key: 'bots', icon: MessageSquareCode, color: '#5865F2' },
+  { key: 'web', icon: Sprout, color: '#16A34A' },
+  { key: 'saas', icon: Layers, color: '#1E90FF' },
 ];
 
 export default function Story() {
+  const t = useT();
+
   return (
     <section id="reis" className="relative py-24 sm:py-32 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-2xl mb-14">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#00C2A8]">// Onze reis</span>
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#00C2A8]">{t.story.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-[#0A0A14] leading-tight">
-            Van Minecraft-blokken naar
+            {t.story.title1}
             <br />
-            <span className="text-gradient-rubix">AI-studio.</span>
+            <span className="text-gradient-rubix">{t.story.titleGradient}</span>
           </h2>
-          <p className="mt-5 text-[#0A0A14]/60 text-lg">
-            We begonnen als een gamend team, leerden elkaar kennen via Minecraft en groeiden stap voor stap
-            uit tot een studio die websites, AI-applicaties en automatisering bouwt.
-          </p>
+          <p className="mt-5 text-[#0A0A14]/60 text-lg">{t.story.lead}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {STEPS.map((s, i) => {
             const Icon = s.icon;
+            const copy = t.story.steps[s.key];
             return (
               <motion.div
-                key={s.title}
+                key={s.key}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -45,8 +46,8 @@ export default function Story() {
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${s.color}1a`, color: s.color }}>
                   <Icon size={24} />
                 </div>
-                <h3 className="mt-5 font-display font-bold text-xl text-[#0A0A14]">{s.title}</h3>
-                <p className="mt-2 text-[#0A0A14]/55 leading-relaxed">{s.desc}</p>
+                <h3 className="mt-5 font-display font-bold text-xl text-[#0A0A14]">{copy.title}</h3>
+                <p className="mt-2 text-[#0A0A14]/55 leading-relaxed">{copy.desc}</p>
               </motion.div>
             );
           })}
