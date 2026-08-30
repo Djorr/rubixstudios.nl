@@ -99,7 +99,7 @@ export const nl = {
       sites: { title: 'Serverwebsites', desc: 'Websites, webshops en statistiekpagina’s voor de communities waar we zelf al in zaten.' },
       bots: { title: 'Discord bots', desc: 'Bots voor diezelfde communities — moderatie, synchronisatie, commands en betalingen.' },
       web: { title: 'Het open web op', desc: 'Lead-generatiesites, een live Minecraft-statistiekenplatform en onze eerste AI-applicatie.' },
-      saas: { title: 'SaaS vandaag', desc: 'Bloom Cloud en MatrixPearls: producten die we zelf bezitten, hosten en elke week verbeteren.' },
+      saas: { title: 'SaaS vandaag', desc: 'Bloom Cloud en MatrixPearls: developer-infrastructuur die we zelf bezitten, hosten en elke week verbeteren.' },
     },
   },
 
@@ -123,7 +123,7 @@ export const nl = {
         title: 'Bloom Cloud',
         category: 'SaaS',
         description:
-          'Een multi-tenant licentie- en verkoopplatform voor Discord-communities: producten, licenties, abonnementen, een publieke store, een verkopersdashboard en een Discord bot die elke server synchroon houdt.',
+          'Cloud-infrastructuur voor softwarelicenties. Developers geven licentiesleutels uit, valideren en trekken ze in — hardware-gebonden, tijdelijk of levenslang — en verkopen via een storefront, met een REST API, webhooks, teamrollen, analytics en een Discord bot. Geen VPS, geen setup.',
       },
       pearls: {
         title: 'MatrixPearls',
@@ -143,31 +143,27 @@ export const nl = {
       bots: { title: 'Discord bots', desc: 'Moderatie-, sync- en betaalbots voor communities.' },
       stats: { title: 'Minecraft-statistiekenplatform', desc: 'Live spelersstatistieken, online te bekijken en te delen.' },
       cropAi: { title: 'Crop AI-applicatie', desc: 'Automatisch croppen én met AI geschreven stukken in één flow.' },
-      leadgen: { title: 'Lead-generatiesites', desc: 'Conversiegerichte sites die automatisch leads verzamelen.' },
     },
   },
 
   team: {
     eyebrow: '// Het team',
-    titleBefore: 'Vier blokken, ',
+    titleBefore: 'Drie eigenaren, ',
     titleGradient: 'één studio.',
-    lead: 'Een klein, scherp team dat samen is gegroeid — van gaming-buddies naar bouwers.',
+    lead: 'Een klein, scherp team dat samen is gegroeid — van gaming-buddies naar bouwers. Wij zijn alle drie eigenaar van de studio.',
+    linkedin: 'LinkedIn',
     members: {
-      djorr: {
-        role: 'Oprichter · Developer',
-        bio: 'Bouwt en draait Bloom Cloud en bouwde MatrixPearls mee. Zit in de backend: licenties, API’s en de onderdelen die niet stuk mogen.',
+      lashawn: {
+        role: 'Mede-eigenaar · ICT · Developer',
+        bio: 'Bouwt en draait Bloom Cloud en bouwde MatrixPearls mee. Zit in de backend — licenties, API’s en de onderdelen die niet stuk mogen — en doet PR en klantenservice.',
       },
       jaimy: {
-        role: 'Developer · Topsporter',
+        role: 'Mede-eigenaar · Developer · Topsporter',
         bio: 'Fullstack developer én topsporter. Bouwde MatrixPearls mee en brengt de focus uit de sport naar software die betrouwbaar blijft.',
       },
       thomas: {
-        role: 'Developer',
+        role: 'Mede-eigenaar · Developer',
         bio: 'Fullstack developer. Bouwde Stairoids, een lead-generatiebedrijf dat nog altijd goed draait.',
-      },
-      lashawn: {
-        role: 'ICT · Developer',
-        bio: 'ICT’er en fullstack developer met oog voor creativiteit. Doet PR en klantenservice, en helpt bedrijven slimmer met AI te werken.',
       },
     },
   },
@@ -250,6 +246,22 @@ export const nl = {
     terms: 'Algemene voorwaarden',
     privacy: 'Privacybeleid',
     toTop: 'Naar boven',
+  },
+
+  seo: {
+    home: {
+      title: 'Rubix Studios — SaaS-, web- en automatiseringsstudio',
+      description:
+        'Rubix Studios is een Nederlandse SaaS-studio van drie developers. We bouwen en draaien licentieplatformen, webapps, Discord bots, Minecraft-plugins en automatisering — makers van Bloom Cloud, MatrixPearls en Stairoids.',
+    },
+    terms: {
+      title: 'Algemene voorwaarden — Rubix Studios',
+      description: 'De algemene voorwaarden die gelden voor elke offerte, aanbieding en overeenkomst met Rubix Studios.',
+    },
+    privacy: {
+      title: 'Privacybeleid — Rubix Studios',
+      description: 'Hoe Rubix Studios de persoonsgegevens uit het contactformulier verzamelt, gebruikt en beschermt.',
+    },
   },
 
   language: {

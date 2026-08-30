@@ -99,7 +99,7 @@ export const en = {
       sites: { title: 'Server websites', desc: 'Websites, webstores and stat pages for the communities we were already part of.' },
       bots: { title: 'Discord bots', desc: 'Bots for those same communities — moderation, sync, commands and payments.' },
       web: { title: 'Onto the open web', desc: 'Lead-generation sites, a live Minecraft statistics platform and our first AI app.' },
-      saas: { title: 'SaaS today', desc: 'Bloom Cloud and MatrixPearls: products we own, host and keep improving every week.' },
+      saas: { title: 'SaaS today', desc: 'Bloom Cloud and MatrixPearls: developer infrastructure we own, host and keep improving every week.' },
     },
   },
 
@@ -123,7 +123,7 @@ export const en = {
         title: 'Bloom Cloud',
         category: 'SaaS',
         description:
-          'A multi-tenant licensing and selling platform for Discord communities: products, licences, subscriptions, a public storefront, a seller panel and a Discord bot that keeps every server in sync.',
+          'Cloud infrastructure for software licensing. Developers issue, validate and revoke licence keys — hardware-locked, time-limited or lifetime — and sell through a storefront, with a REST API, webhooks, team roles, analytics and a Discord bot. No VPS, no setup.',
       },
       pearls: {
         title: 'MatrixPearls',
@@ -143,31 +143,27 @@ export const en = {
       bots: { title: 'Discord bots', desc: 'Moderation, sync and payment bots for communities.' },
       stats: { title: 'Minecraft stats platform', desc: 'Live player statistics, viewable and shareable online.' },
       cropAi: { title: 'Crop AI app', desc: 'Automatic cropping plus AI-written pieces in one flow.' },
-      leadgen: { title: 'Lead-generation sites', desc: 'Conversion-focused sites that collect leads automatically.' },
     },
   },
 
   team: {
     eyebrow: '// The team',
-    titleBefore: 'Four blocks, ',
+    titleBefore: 'Three owners, ',
     titleGradient: 'one studio.',
-    lead: 'A small, sharp team that grew up together — from gaming buddies to builders.',
+    lead: 'A small, sharp team that grew up together — from gaming buddies to builders. All three of us own the studio.',
+    linkedin: 'LinkedIn',
     members: {
-      djorr: {
-        role: 'Founder · Developer',
-        bio: 'Builds and runs Bloom Cloud and co-built MatrixPearls. Lives in the backend: licensing, APIs and the parts that are not allowed to break.',
+      lashawn: {
+        role: 'Co-owner · IT · Developer',
+        bio: 'Builds and runs Bloom Cloud and co-built MatrixPearls. Lives in the backend — licensing, APIs and the parts that are not allowed to break — and handles PR and support.',
       },
       jaimy: {
-        role: 'Developer · Athlete',
+        role: 'Co-owner · Developer · Athlete',
         bio: 'Fullstack developer and competitive athlete. Co-built MatrixPearls and brings the focus from sport into software that stays reliable.',
       },
       thomas: {
-        role: 'Developer',
+        role: 'Co-owner · Developer',
         bio: 'Fullstack developer. Built Stairoids, a lead-generation business that is still running strong.',
-      },
-      lashawn: {
-        role: 'IT · Developer',
-        bio: 'IT specialist and fullstack developer with an eye for creativity. Handles PR and support, and helps companies work smarter with AI.',
       },
     },
   },
@@ -250,6 +246,22 @@ export const en = {
     terms: 'Terms & conditions',
     privacy: 'Privacy policy',
     toTop: 'Back to top',
+  },
+
+  seo: {
+    home: {
+      title: 'Rubix Studios — SaaS, Web & Automation Studio',
+      description:
+        'Rubix Studios is a Dutch SaaS studio run by three developers. We build and run licensing platforms, web apps, Discord bots, Minecraft plugins and automation — makers of Bloom Cloud, MatrixPearls and Stairoids.',
+    },
+    terms: {
+      title: 'Terms & Conditions — Rubix Studios',
+      description: 'The terms and conditions that apply to every quote, offer and agreement with Rubix Studios.',
+    },
+    privacy: {
+      title: 'Privacy Policy — Rubix Studios',
+      description: 'How Rubix Studios collects, uses and protects the personal data you send through the contact form.',
+    },
   },
 
   language: {

@@ -1,0 +1,60 @@
+# Rubix Studios
+
+> Rubix Studios is a Dutch SaaS studio. We design, build and run our own software
+> products, and we build them for other companies: licensing platforms, web
+> applications, Discord bots, Minecraft plugins and automation.
+
+The site is available in English (default) and Dutch. Contact runs through a form
+on the homepage and by e-mail; nothing is paid for on this site — a request leads
+to a call.
+
+## Who we are
+
+Three owners, all developers:
+
+- **La-Shawn** — co-owner, IT and fullstack developer. Builds and runs Bloom Cloud,
+  co-built MatrixPearls, and handles PR and support.
+  LinkedIn: https://www.linkedin.com/in/la-shawn-p-671a63131/
+- **Jaimy** — co-owner, fullstack developer and competitive athlete. Co-built MatrixPearls.
+  LinkedIn: https://www.linkedin.com/in/jaimy-putter-845659181/
+- **Thomas** — co-owner, fullstack developer. Built Stairoids.
+  LinkedIn: https://www.linkedin.com/in/thomas-berrens-4698141a4/
+
+We met on a Minecraft server and started with plugins and gamemodes, then server
+websites and webstores, then Discord bots, then lead-generation sites and a
+Minecraft statistics platform. Today we build and run SaaS products.
+
+## Products we run
+
+- **Bloom Cloud** (https://bloomcloud.pro/) — live. Cloud infrastructure for software
+  licensing, built for developers: issue, validate, activate, suspend and revoke licence
+  keys (hardware-locked, time-limited or lifetime), sell through a storefront, and wire it
+  up through a REST API, webhooks and a Discord bot. Team roles and analytics included.
+  Its users build Minecraft plugins, desktop apps, games, Discord bots, web apps and
+  developer tools. No VPS and no server setup required.
+- **MatrixPearls** (https://www.matrixpearls.com/) — in development. An ender pearl
+  reliability system for Minecraft servers: a plugin that simulates every throw so
+  landings are predictable, plus a web panel that replays each throw as a 3D scene.
+  Supports Minecraft 1.7 through 1.21.
+- **Stairoids** (https://www.stairoids.com/) — live. A lead-generation business.
+
+## Services
+
+- SaaS platforms — multi-tenant products with billing, licensing, dashboards and a public API
+- Web apps and websites
+- Discord bots — sync, slash commands, permissions, payments
+- Game development — Minecraft plugins and gamemodes, 1.7 up to the latest release
+- Automation — invoices, e-mails, hand-offs
+- AI agents — wired into the systems a company already uses
+
+## Pages
+
+- Homepage: https://rubixstudios.nl/
+- Terms and conditions: https://rubixstudios.nl/algemene-voorwaarden
+- Privacy policy: https://rubixstudios.nl/privacybeleid
+
+## Contact
+
+- E-mail: contact@rubixstudios.nl
+- LinkedIn: https://www.linkedin.com/company/70387745
+- Hours: Monday to Friday, 09:00–17:00 (Europe/Amsterdam)

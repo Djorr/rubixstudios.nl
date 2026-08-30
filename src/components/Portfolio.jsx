@@ -33,6 +33,17 @@ const CMS_ICON = {
   Applicatie: Layers,
 };
 
+/** Loose title match: lowercase, letters and digits only. */
+const slug = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Host + path, so http/https, www and a trailing slash all compare equal. */
+const urlKey = (v) =>
+  String(v || '')
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/\/+$/, '');
+
 const CMS_COLOR = {
   Website: '#00C2A8',
   'AI Agent': '#FF0055',
@@ -68,19 +79,30 @@ export default function Portfolio() {
     };
   });
 
-  const fromCms = cmsItems.map((p, i) => ({
-    id: p.id || `cms-${i}`,
-    title: p.title,
-    description: p.description,
-    category: p.category || 'Website',
-    status: null,
-    statusKey: null,
-    url: p.project_url,
-    year: p.year,
-    builtBy: null,
-    color: p.color || CMS_COLOR[p.category] || '#FF0055',
-    Icon: CMS_ICON[p.category] || Blocks,
-  }));
+  // A flagship may also exist as a CMS entry, sometimes under an older name.
+  // Show the curated card and drop the CMS copy rather than listing both.
+  const covered = new Set();
+  FLAGSHIP_PROJECTS.forEach((p) => {
+    covered.add(slug(t.portfolio.projects[p.key].title));
+    covered.add(urlKey(p.url));
+    (p.aliases || []).forEach((a) => covered.add(slug(a)));
+  });
+
+  const fromCms = cmsItems
+    .filter((p) => !covered.has(slug(p.title)) && !covered.has(urlKey(p.project_url)))
+    .map((p, i) => ({
+      id: p.id || `cms-${i}`,
+      title: p.title,
+      description: p.description,
+      category: p.category || 'Website',
+      status: null,
+      statusKey: null,
+      url: p.project_url,
+      year: p.year,
+      builtBy: null,
+      color: p.color || CMS_COLOR[p.category] || '#FF0055',
+      Icon: CMS_ICON[p.category] || Blocks,
+    }));
 
   const projects = [...flagships, ...fromCms];
 

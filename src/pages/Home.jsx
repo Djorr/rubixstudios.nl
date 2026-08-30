@@ -1,3 +1,4 @@
+import Seo from '@/components/Seo';
 import RubixNav from '@/components/RubixNav';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
@@ -13,6 +14,7 @@ import Footer from '@/components/Footer';
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-[#FAFBFF] text-[#0A0A14] overflow-x-hidden">
+      <Seo titleKey="home" path="/" />
       <RubixNav />
       <main>
         <Hero />

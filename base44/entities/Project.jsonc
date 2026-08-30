@@ -1,15 +1,19 @@
 {
   "name": "Project",
   "type": "object",
+  "description": "A project shown in the portfolio section of rubixstudios.nl, alongside the curated flagship products.",
   "properties": {
     "title": {
-      "type": "string"
+      "type": "string",
+      "description": "Project name as shown on the card."
     },
     "description": {
-      "type": "string"
+      "type": "string",
+      "description": "Short description of what the project is and what it does."
     },
     "category": {
       "type": "string",
+      "description": "The kind of work this project represents.",
       "enum": [
         "Website",
         "AI Agent",
@@ -19,16 +23,20 @@
       ]
     },
     "image_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Optional cover image for the project card."
     },
     "project_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Public URL of the live project, if there is one."
     },
     "year": {
-      "type": "string"
+      "type": "string",
+      "description": "Year the project shipped, for example \"2026\"."
     },
     "color": {
-      "type": "string"
+      "type": "string",
+      "description": "Hex accent colour for the card, for example \"#FF0055\"."
     }
   },
   "required": [

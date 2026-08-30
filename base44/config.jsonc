@@ -1,5 +1,5 @@
 {
-  "name": "untitled",
+  "name": "Rubix Studios",
   "site": {
     "installCommand": "npm install",
     "buildCommand": "npm run build",

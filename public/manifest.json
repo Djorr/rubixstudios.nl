@@ -1,0 +1,16 @@
+{
+  "name": "Rubix Studios",
+  "short_name": "Rubix",
+  "description": "Rubix Studios is a Dutch SaaS studio building licensing platforms, web apps, Discord bots, Minecraft plugins and automation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFBFF",
+  "theme_color": "#FF0055",
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/user_6a2439d3aa2a9c1a7ebf3010/9b881a731_IMG_9422.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

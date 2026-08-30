@@ -1,8 +1,8 @@
-import { Instagram, Linkedin, Mail, ArrowUp, Clock, FileText } from 'lucide-react';
+import { Linkedin, Mail, ArrowUp, Clock, FileText } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import LanguageToggle from '@/components/LanguageToggle';
 import { useT } from '@/lib/i18n';
-import { CONTACT_EMAIL, LOGO_URL, NAV_LINKS } from '@/lib/site';
+import { CONTACT_EMAIL, LINKEDIN_URL, LOGO_URL, NAV_LINKS } from '@/lib/site';
 
 export default function Footer() {
   const t = useT();
@@ -59,8 +59,7 @@ export default function Footer() {
             <h4 className="font-mono-tech text-xs uppercase tracking-widest text-[#0A0A14]/40 mb-4">{t.footer.followTitle}</h4>
             <div className="flex items-center gap-3">
               {[
-                { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
-                { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
+                { icon: Linkedin, href: LINKEDIN_URL, label: 'LinkedIn' },
                 { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'E-mail' },
               ].map((s) => {
                 const Icon = s.icon;

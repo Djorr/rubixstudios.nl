@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { Linkedin } from 'lucide-react';
+import { Image } from '@/components/ui/image';
 import { useT } from '@/lib/i18n';
 import { TEAM_MEMBERS } from '@/lib/site';
 
@@ -30,16 +32,31 @@ export default function Team() {
                 className="group card-soft rounded-3xl p-6 text-center hover:-translate-y-1 transition-transform duration-300"
               >
                 <div
-                  className="mx-auto h-24 w-24 rounded-3xl flex items-center justify-center font-display font-extrabold text-4xl text-white shadow-lg"
+                  className="mx-auto h-24 w-24 rounded-3xl overflow-hidden flex items-center justify-center font-display font-extrabold text-4xl text-white shadow-lg"
                   style={{ background: `linear-gradient(135deg, ${m.color}, ${m.color}cc)` }}
                 >
-                  {m.name[0]}
+                  {m.photo ? (
+                    <Image src={m.photo} alt={`${m.name}, ${copy.role}`} className="h-full w-full object-cover" />
+                  ) : (
+                    m.name[0]
+                  )}
                 </div>
                 <h3 className="mt-5 font-display font-bold text-xl text-[#0A0A14]">{m.name}</h3>
                 <div className="font-mono-tech text-xs uppercase tracking-wider mt-1" style={{ color: m.color }}>
                   {copy.role}
                 </div>
                 <p className="mt-3 text-sm text-[#0A0A14]/55 leading-relaxed">{copy.bio}</p>
+                {m.linkedin && (
+                  <a
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${m.name} ${t.team.linkedin}`}
+                    className="mt-4 inline-flex items-center gap-2 rounded-xl border border-black/10 px-4 py-2 font-mono-tech text-xs font-bold text-[#0A0A14]/70 hover:text-white hover:bg-[#0A66C2] hover:border-transparent transition-colors"
+                  >
+                    <Linkedin size={14} /> {t.team.linkedin}
+                  </a>
+                )}
               </motion.div>
             );
           })}

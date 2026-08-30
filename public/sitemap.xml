@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://rubixstudios.nl/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rubixstudios.nl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://rubixstudios.nl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rubixstudios.nl/" />
+  </url>
+  <url>
+    <loc>https://rubixstudios.nl/algemene-voorwaarden</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://rubixstudios.nl/privacybeleid</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
