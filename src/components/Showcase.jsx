@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Images, ArrowUpRight, ArrowRight, Check } from 'lucide-react';
+import { Images, ArrowUpRight, ArrowRight, Check, Gamepad2, MessageSquareCode, Globe, Zap } from 'lucide-react';
+
 import ProjectModal from '@/components/ProjectModal';
 import { useI18n } from '@/lib/i18n';
 import { BY_COMMITS, LANDING_KEYS, PROJECTS, WORK_FILTERS, pick } from '@/lib/work';
 import { cn } from '@/lib/utils';
+
+const CATEGORY_ICON = { minecraft: Gamepad2, discord: MessageSquareCode, web: Globe, software: Zap };
 
 function FeaturedCase({ project, onOpen, flip }) {
   const { lang, t } = useI18n();
@@ -98,6 +101,7 @@ function FeaturedCase({ project, onOpen, flip }) {
 function ProjectCard({ project, onOpen, i }) {
   const { lang, t } = useI18n();
   const cover = project.images[0];
+  const Icon = CATEGORY_ICON[project.category] || Images;
   return (
     <motion.button
       type="button"
@@ -109,10 +113,21 @@ function ProjectCard({ project, onOpen, i }) {
       className="group text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 transition-transform duration-300"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-black">
-        <img src={cover.src} alt={pick(cover.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white">
-          <Images size={12} /> {project.images.length}
-        </span>
+        {cover ? (
+          <>
+            <img src={cover.src} alt={pick(cover.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white">
+              <Images size={12} /> {project.images.length}
+            </span>
+          </>
+        ) : (
+          <div
+            className="h-full w-full flex items-center justify-center"
+            style={{ background: `radial-gradient(circle at 30% 20%, ${project.color}55, transparent 60%), linear-gradient(135deg, ${project.color}22, #0B0B14)` }}
+          >
+            <Icon size={56} style={{ color: project.color }} className="transition-transform duration-500 group-hover:scale-110" />
+          </div>
+        )}
       </div>
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2">

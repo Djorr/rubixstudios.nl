@@ -36,6 +36,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
   }, [index]);
 
   const current = images[index];
+  const hasImages = count > 0;
   const highlights = pick(project.highlights, lang);
 
   return createPortal(
@@ -46,8 +47,12 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
       className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm overflow-y-auto lg:overflow-hidden"
       onClick={onClose}
     >
-      <div className="min-h-full lg:h-full flex flex-col lg:flex-row" onClick={(e) => e.stopPropagation()}>
+      <div
+        className={cn('min-h-full lg:h-full flex flex-col lg:flex-row', !hasImages && 'items-center justify-center p-4')}
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Viewer */}
+        {hasImages && (
         <div className="relative flex flex-col lg:flex-1 min-w-0 bg-black">
           <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
             <div className="min-w-0">
@@ -122,9 +127,25 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             ))}
           </div>
         </div>
+        )}
 
         {/* Write-up */}
-        <aside className="lg:w-[400px] lg:shrink-0 lg:overflow-y-auto bg-[#0B0B14] border-t lg:border-t-0 lg:border-l border-white/10 p-6">
+        <aside
+          className={cn(
+            'relative lg:w-[400px] lg:shrink-0 lg:overflow-y-auto bg-[#0B0B14] p-6',
+            hasImages ? 'border-t lg:border-t-0 lg:border-l border-white/10' : 'w-full max-w-lg rounded-3xl border border-white/10 lg:h-auto'
+          )}
+        >
+          {!hasImages && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t.showcase.close}
+              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+            >
+              <X size={20} />
+            </button>
+          )}
           <span
             className="inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold"
             style={{ background: `${project.color}22`, color: project.color }}

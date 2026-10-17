@@ -399,6 +399,25 @@ export const PROJECTS = [
     ],
   },
   {
+    key: 'dmrequest',
+    commits: 15,
+    title: 'DM Request',
+    category: 'discord',
+    tag: { nl: 'Discord bot · moderatie', en: 'Discord bot · moderation' },
+    period: '2026',
+    color: '#F43F5E',
+    summary: {
+      nl: 'De Discord bot voor de DM Request-server: contentmoderatie, selfie-verificatie, kanaalautomatisering en activiteitsstatistieken. Herschreven van Python naar Node.js en draait in productie.',
+      en: 'The Discord bot for the DM Request server: content moderation, selfie verification, channel automation and activity statistics. Rewritten from Python to Node.js and running in production.',
+    },
+    highlights: {
+      nl: ['Contentmoderatie met een eigen detectie-engine', 'Selfie-verificatie voor nieuwe members', 'Kanalen die zichzelf beheren', 'Activiteitsstatistieken per member', 'Slash commands en rechtsklik-acties voor staff'],
+      en: ['Content moderation with its own detection engine', 'Selfie verification for new members', 'Channels that manage themselves', 'Activity statistics per member', 'Slash commands and right-click actions for staff'],
+    },
+    stack: ['Node.js', 'discord.js', 'PostgreSQL', 'Docker'],
+    images: [],
+  },
+  {
     key: 'drivin2solutions',
     commits: 342,
     url: 'https://driven2solutions.nl',
@@ -424,7 +443,6 @@ export const PROJECTS = [
   {
     key: 'ruyazo',
     commits: 44,
-    url: 'https://ruyazo.com',
     title: 'Ruyazo',
     category: 'web',
     tag: { nl: 'Screenshot- en deelplatform', en: 'Screenshot & sharing platform' },
