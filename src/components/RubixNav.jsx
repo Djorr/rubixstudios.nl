@@ -27,7 +27,7 @@ export default function RubixNav() {
             scrolled || open ? 'glass-dark shadow-lg shadow-black/40' : 'bg-transparent'
           )}
         >
-          <a href="#top" className="flex items-center gap-3 min-w-0">
+          <a href="/" className="flex items-center gap-3 min-w-0">
             <div className="relative h-10 w-10 shrink-0 rounded-xl overflow-hidden ring-1 ring-white/15">
               <Image src={LOGO_URL} alt="Rubix Studios logo" className="h-full w-full object-cover" />
             </div>
@@ -53,7 +53,7 @@ export default function RubixNav() {
             ))}
             <LanguageToggle className="ml-2" />
             <a
-              href="#contact"
+              href="/#contact"
               className="ml-2 inline-flex items-center gap-2 rounded-lg bg-[#FF0055] px-4 py-2 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink"
             >
               {t.nav.cta} <ArrowRight size={14} />
@@ -86,7 +86,7 @@ export default function RubixNav() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF0055] px-4 py-3 font-mono-tech text-sm font-bold text-white"
             >

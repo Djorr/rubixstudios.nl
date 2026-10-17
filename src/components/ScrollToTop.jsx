@@ -16,15 +16,22 @@ export default function ScrollToTop() {
   const navigationType = useNavigationType();
 
   useEffect(() => {
-    if (navigationType === "POP") return;
-
     if (hash) {
+      // Also on a fresh page load (POP), e.g. /work → /#contact: the target
+      // only exists once the page has rendered, so retry briefly.
       const id = getHashId(hash);
-      const timer = window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
-      return () => window.clearTimeout(timer);
+      let tries = 0;
+      const timer = window.setInterval(() => {
+        const el = document.getElementById(id);
+        if (el || ++tries > 40) {
+          window.clearInterval(timer);
+          el?.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+      return () => window.clearInterval(timer);
     }
+
+    if (navigationType === "POP") return;
 
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, hash, navigationType]);

@@ -12,6 +12,7 @@ export const en = {
     problems: 'Sound familiar?',
     services: 'What I build',
     portfolio: 'Work',
+    work: 'All work',
     founder: 'About',
     contact: 'Contact',
     cta: 'Book a call',
@@ -143,7 +144,12 @@ export const en = {
     titleGradient: 'more proof.',
     lead: (projects, images) =>
       `${projects} projects and ${images} real screenshots, straight from the game, Discord and the dashboard. Click a project to see everything.`,
-    moreTitle: 'More work',
+    allTitleBefore: 'All the work, ',
+    allTitleGradient: 'in detail.',
+    allMoreTitle: 'All projects',
+    viewAllWork: (n) => `View all work (${n} projects)`,
+    visitLive: 'Visit live',
+    moreTitle: 'Featured work',
     viewAll: (n) => `View all ${n} images`,
     open: 'View project',
     builtWith: 'Built with',
@@ -239,6 +245,10 @@ export const en = {
       title: 'Rubix Studios — Custom Discord bots, Minecraft, AI & software',
       description:
         'Rubix Studios builds Discord bots, Minecraft plugins and clients, integrations, AI/LLM solutions, automation and custom software. One developer, direct contact, fair prices.',
+    },
+    work: {
+      title: 'All work — Rubix Studios',
+      description: 'Every Rubix Studios project with real screenshots: Minecraft servers and plugins, Discord bots, websites and platforms.',
     },
     terms: {
       title: 'Terms & Conditions — Rubix Studios',

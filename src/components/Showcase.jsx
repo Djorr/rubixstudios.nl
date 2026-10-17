@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Images, ArrowUpRight, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Images, ArrowUpRight, ArrowRight, Check } from 'lucide-react';
 import ProjectModal from '@/components/ProjectModal';
 import { useI18n } from '@/lib/i18n';
-import { PROJECTS, WORK_FILTERS, pick } from '@/lib/work';
+import { BY_COMMITS, LANDING_KEYS, PROJECTS, WORK_FILTERS, pick } from '@/lib/work';
 import { cn } from '@/lib/utils';
 
 function FeaturedCase({ project, onOpen, flip }) {
@@ -116,7 +117,14 @@ function ProjectCard({ project, onOpen, i }) {
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold" style={{ color: project.color }}>{pick(project.tag, lang)}</span>
-          <span className="font-mono-tech text-[10px] text-white/35 shrink-0">{project.period}</span>
+          <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] text-white/35 shrink-0">
+            {project.url && (
+              <span className="inline-flex items-center gap-1 text-[#32CD32]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#32CD32]" /> Live
+              </span>
+            )}
+            {project.period}
+          </span>
         </div>
         <h3 className="mt-2 font-display font-bold text-xl text-white">{pick(project.title, lang)}</h3>
         <p className="mt-1.5 text-sm text-white/55 leading-relaxed line-clamp-3 flex-1">{pick(project.summary, lang)}</p>
@@ -128,26 +136,28 @@ function ProjectCard({ project, onOpen, i }) {
   );
 }
 
-export default function Showcase() {
+export default function Showcase({ full = false }) {
   const { lang, t } = useI18n();
   const s = t.showcase;
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(null);
 
   const onOpen = (project, index) => setOpen({ project, index });
-  const featured = PROJECTS.filter((p) => p.featured);
-  const others = PROJECTS.filter((p) => !p.featured && (filter === 'all' || p.category === filter));
+  const featured = BY_COMMITS.filter((p) => p.featured);
+  const pool = full ? BY_COMMITS : BY_COMMITS.filter((p) => LANDING_KEYS.includes(p.key));
+  const others = pool.filter((p) => !p.featured && (!full || filter === 'all' || p.category === filter));
   const totalImages = PROJECTS.reduce((n, p) => n + p.images.length, 0);
+  const Heading = full ? 'h1' : 'h2';
 
   return (
-    <section id="portfolio" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="portfolio" className={cn('relative scroll-mt-20', full ? 'pt-32 pb-24 sm:pb-32' : 'py-24 sm:py-32')}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl mb-14">
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{s.eyebrow}</span>
-          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
-            {s.titleBefore}
-            <span className="text-gradient-rubix">{s.titleGradient}</span>
-          </h2>
+          <Heading className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+            {full ? s.allTitleBefore : s.titleBefore}
+            <span className="text-gradient-rubix">{full ? s.allTitleGradient : s.titleGradient}</span>
+          </Heading>
           <p className="mt-5 text-white/60 text-lg">{s.lead(PROJECTS.length, totalImages)}</p>
         </div>
 
@@ -158,24 +168,26 @@ export default function Showcase() {
         </div>
 
         <div className="mt-16 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white">{s.moreTitle}</h3>
-          <div role="tablist" className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
-            {WORK_FILTERS.map((f) => (
-              <button
-                key={f.key}
-                role="tab"
-                aria-selected={filter === f.key}
-                type="button"
-                onClick={() => setFilter(f.key)}
-                className={cn(
-                  'shrink-0 rounded-full px-4 py-2 font-mono-tech text-xs font-bold transition-colors',
-                  filter === f.key ? 'bg-white text-[#07070D]' : 'bg-white/5 text-white/70 border border-white/10 hover:text-white'
-                )}
-              >
-                {pick(f.label, lang)}
-              </button>
-            ))}
-          </div>
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">{full ? s.allMoreTitle : s.moreTitle}</h2>
+          {full && (
+            <div role="tablist" className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+              {WORK_FILTERS.map((f) => (
+                <button
+                  key={f.key}
+                  role="tab"
+                  aria-selected={filter === f.key}
+                  type="button"
+                  onClick={() => setFilter(f.key)}
+                  className={cn(
+                    'shrink-0 rounded-full px-4 py-2 font-mono-tech text-xs font-bold transition-colors',
+                    filter === f.key ? 'bg-white text-[#07070D]' : 'bg-white/5 text-white/70 border border-white/10 hover:text-white'
+                  )}
+                >
+                  {pick(f.label, lang)}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -183,6 +195,17 @@ export default function Showcase() {
             <ProjectCard key={p.key} project={p} onOpen={onOpen} i={i} />
           ))}
         </div>
+
+        {!full && (
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/work"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
+            >
+              {s.viewAllWork(PROJECTS.length)} <ArrowRight size={16} />
+            </Link>
+          </div>
+        )}
       </div>
 
       {open && <ProjectModal project={open.project} startIndex={open.index} onClose={() => setOpen(null)} />}

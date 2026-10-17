@@ -12,6 +12,7 @@ export const nl = {
     problems: 'Herkenbaar?',
     services: 'Wat ik bouw',
     portfolio: 'Projecten',
+    work: 'Al het werk',
     founder: 'Over',
     contact: 'Contact',
     cta: 'Plan een gesprek',
@@ -143,7 +144,12 @@ export const nl = {
     titleGradient: 'laten zien.',
     lead: (projects, images) =>
       `${projects} projecten en ${images} echte screenshots, rechtstreeks uit de game, Discord en het dashboard. Klik op een project om alles te zien.`,
-    moreTitle: 'Meer werk',
+    allTitleBefore: 'Al het werk, ',
+    allTitleGradient: 'tot in detail.',
+    allMoreTitle: 'Alle projecten',
+    viewAllWork: (n) => `Bekijk al het werk (${n} projecten)`,
+    visitLive: 'Bekijk live',
+    moreTitle: 'Uitgelicht werk',
     viewAll: (n) => `Bekijk alle ${n} beelden`,
     open: 'Bekijk project',
     builtWith: 'Gebouwd met',
@@ -239,6 +245,10 @@ export const nl = {
       title: 'Rubix Studios — Discord bots, Minecraft, AI & software op maat',
       description:
         'Rubix Studios bouwt Discord bots, Minecraft-plugins en -clients, integraties, AI/LLM-oplossingen, automatisering en software op maat. Eén developer, direct contact, eerlijke prijzen.',
+    },
+    work: {
+      title: 'Al het werk — Rubix Studios',
+      description: 'Alle projecten van Rubix Studios met echte screenshots: Minecraft-servers en plugins, Discord bots, websites en platforms.',
     },
     terms: {
       title: 'Algemene voorwaarden — Rubix Studios',

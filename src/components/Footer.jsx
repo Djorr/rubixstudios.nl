@@ -70,7 +70,7 @@ export default function Footer() {
                 );
               })}
             </div>
-            <a href="#contact" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#FF0055] px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink">
+            <a href="/#contact" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#FF0055] px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink">
               {t.footer.cta}
             </a>
           </div>
@@ -86,7 +86,7 @@ export default function Footer() {
               <FileText size={12} /> {t.footer.privacy}
             </a>
           </div>
-          <a href="#top" className="inline-flex items-center gap-2 font-mono-tech text-xs text-white/50 hover:text-white transition-colors">
+          <a href="#" className="inline-flex items-center gap-2 font-mono-tech text-xs text-white/50 hover:text-white transition-colors">
             {t.footer.toTop} <ArrowUp size={14} />
           </a>
         </div>

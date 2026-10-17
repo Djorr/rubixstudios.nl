@@ -9,6 +9,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import Home from './pages/Home';
+import Work from './pages/Work';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 
@@ -40,6 +41,7 @@ const AuthenticatedApp = () => {
     <Routes>
     {/* Add your page Route elements here */}
     <Route path="/" element={<Home />} />
+    <Route path="/work" element={<Work />} />
     <Route path="/algemene-voorwaarden" element={<Terms />} />
     <Route path="/privacybeleid" element={<Privacy />} />
     <Route path="*" element={<PageNotFound />} />

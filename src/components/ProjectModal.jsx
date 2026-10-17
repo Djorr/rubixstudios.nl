@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, X, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Check, ExternalLink } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { pick } from '@/lib/work';
 import { cn } from '@/lib/utils';
@@ -163,10 +163,21 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             ))}
           </ul>
 
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
+            >
+              {t.showcase.visitLive} <ExternalLink size={14} />
+            </a>
+          )}
+
           <a
-            href="#contact"
+            href="/#contact"
             onClick={onClose}
-            className="mt-8 flex items-center justify-center rounded-xl bg-[#FF0055] px-5 py-3.5 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors"
+            className="mt-3 flex items-center justify-center rounded-xl bg-[#FF0055] px-5 py-3.5 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors"
           >
             {t.showcase.cta}
           </a>

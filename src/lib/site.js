@@ -10,11 +10,12 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/company/70387745';
 export const GITHUB_URL = 'https://github.com/djorr';
 
 export const NAV_LINKS = [
-  { key: 'problems', href: '#herkenbaar' },
-  { key: 'services', href: '#diensten' },
-  { key: 'portfolio', href: '#portfolio' },
-  { key: 'founder', href: '#founder' },
-  { key: 'contact', href: '#contact' },
+  { key: 'problems', href: '/#herkenbaar' },
+  { key: 'services', href: '/#diensten' },
+  { key: 'portfolio', href: '/#portfolio' },
+  { key: 'work', href: '/work' },
+  { key: 'founder', href: '/#founder' },
+  { key: 'contact', href: '/#contact' },
 ];
 
 /** Rubix Studios is a one-person studio. */
