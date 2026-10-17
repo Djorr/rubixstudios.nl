@@ -4,7 +4,7 @@ import { nl } from '@/lib/locales/nl';
 
 const DICTIONARIES = { en, nl };
 export const LANGUAGES = ['en', 'nl'];
-const DEFAULT_LANGUAGE = 'nl';
+const DEFAULT_LANGUAGE = 'en';
 const STORAGE_KEY = 'rubix-language';
 
 const I18nContext = createContext(null);

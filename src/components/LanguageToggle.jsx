@@ -15,7 +15,7 @@ export default function LanguageToggle({ className }) {
       )}
     >
       <Languages size={14} className="ml-1.5 text-white/40" aria-hidden="true" />
-      {['nl', 'en'].map((code) => (
+      {['en', 'nl'].map((code) => (
         <button
           key={code}
           type="button"
