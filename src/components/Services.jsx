@@ -1,33 +1,33 @@
 import { motion } from 'framer-motion';
-import { Bot, Globe, Zap, Gamepad2, MessageSquareCode, Layers } from 'lucide-react';
+import { Bot, Zap, Gamepad2, MessageSquareCode, Layers, Plug, Check } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 const SERVICES = [
-  { key: 'saas', icon: Layers, color: '#FF0055', span: 'lg:col-span-2 lg:row-span-2' },
-  { key: 'web', icon: Globe, color: '#00C2A8', span: '' },
-  { key: 'bots', icon: MessageSquareCode, color: '#5865F2', span: '' },
-  { key: 'games', icon: Gamepad2, color: '#1E90FF', span: '' },
+  { key: 'discord', icon: MessageSquareCode, color: '#5865F2', span: 'lg:col-span-2' },
+  { key: 'minecraft', icon: Gamepad2, color: '#32CD32', span: '' },
+  { key: 'ai', icon: Bot, color: '#FF0055', span: '' },
   { key: 'automation', icon: Zap, color: '#FFB400', span: '' },
-  { key: 'ai', icon: Bot, color: '#16A34A', span: 'lg:col-span-2' },
+  { key: 'integrations', icon: Plug, color: '#00C2A8', span: '' },
+  { key: 'software', icon: Layers, color: '#1E90FF', span: 'lg:col-span-3' },
 ];
 
 export default function Services() {
   const t = useT();
 
   return (
-    <section id="diensten" className="relative py-24 sm:py-32 bg-[#FAFBFF]">
+    <section id="diensten" className="relative py-24 sm:py-32 bg-[#0A0A12] border-y border-white/5 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-2xl mb-14">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF0055]">{t.services.eyebrow}</span>
-          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-[#0A0A14] leading-tight">
+        <div className="max-w-3xl mb-14">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#00C2A8]">{t.services.eyebrow}</span>
+          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
             {t.services.titleBefore}
             <span className="text-gradient-rubix">{t.services.titleGradient}</span>
           </h2>
-          <p className="mt-5 text-[#0A0A14]/60 text-lg">{t.services.lead}</p>
+          <p className="mt-5 text-white/60 text-lg">{t.services.lead}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:auto-rows-[220px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {SERVICES.map((s, i) => {
             const Icon = s.icon;
             const copy = t.services.items[s.key];
@@ -37,26 +37,33 @@ export default function Services() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className={cn('group relative rounded-3xl card-soft p-6 overflow-hidden hover:-translate-y-1 transition-all duration-300 hover:shadow-xl', s.span)}
+                transition={{ duration: 0.5, delay: (i % 3) * 0.07 }}
+                className={cn('group relative rounded-3xl card-dark p-6 sm:p-7 overflow-hidden transition-all duration-300 hover:-translate-y-1', s.span)}
               >
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl opacity-25 group-hover:opacity-50 transition-opacity" style={{ background: s.color }} />
+                <div
+                  className="absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity"
+                  style={{ background: s.color }}
+                  aria-hidden="true"
+                />
                 <div className="relative flex flex-col h-full">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${s.color}1a`, color: s.color }}>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${s.color}22`, color: s.color }}>
                       <Icon size={24} />
                     </div>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border" style={{ borderColor: `${s.color}40`, color: s.color }}>
+                    <span className="font-mono-tech text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border" style={{ borderColor: `${s.color}55`, color: s.color }}>
                       {copy.tag}
                     </span>
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-[#0A0A14]">{copy.title}</h3>
-                  <p className="mt-2 text-[#0A0A14]/55 leading-relaxed flex-1">{copy.desc}</p>
-                  <a
-                    href="#contact"
-                    className="mt-4 font-mono-tech text-xs flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ color: s.color }}
-                  >
+                  <h3 className="font-display font-bold text-2xl text-white">{copy.title}</h3>
+                  <p className="mt-2 text-white/60 leading-relaxed">{copy.desc}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {copy.bullets.map((b) => (
+                      <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-white/75">
+                        <Check size={12} style={{ color: s.color }} /> {b}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="#contact" className="mt-6 font-mono-tech text-xs font-bold" style={{ color: s.color }}>
                     {t.services.more}
                   </a>
                 </div>

@@ -4,219 +4,205 @@ export const nl = {
   short: 'NL',
 
   brand: {
-    tagline: 'SaaS · Web · Automatisering',
-    blurb: 'Wij bouwen de toekomst, een blokje per keer. Onze eigen producten, en die van jou.',
+    tagline: 'Software · Bots · Games · AI',
+    blurb: 'Jouw idee, gebouwd tot op het laatste blokje. Van Discord bot tot Minecraft-server en AI-automatisering.',
   },
 
   nav: {
-    services: 'Diensten',
-    story: 'Reis',
-    portfolio: 'Werk',
-    team: 'Team',
+    problems: 'Herkenbaar?',
+    services: 'Wat ik bouw',
+    portfolio: 'Projecten',
+    founder: 'Over',
     contact: 'Contact',
-    cta: 'Start project',
+    cta: 'Plan een gesprek',
     menu: 'Menu',
   },
 
   hero: {
-    badge: 'Een SaaS-studio',
-    line1: 'WIJ BOUWEN',
-    line2: 'SOFTWARE,',
-    lineGradient: 'EEN BLOKJE',
-    line4: 'PER KEER.',
-    lead: {
-      before: 'Rubix Studios is een kleine studio die ',
-      strong: 'SaaS-producten',
-      after: ' ontwerpt, bouwt en draaiende houdt — die van onszelf en die van jou. Licentieplatformen, game-plugins, Discord bots en webapplicaties die ook na de lancering blijven werken.',
+    badge: 'Beschikbaar voor nieuwe projecten',
+    line1: 'Jij hebt het idee.',
+    lineGradient: 'Rubix Studios',
+    line2: 'bouwt het.',
+    lead: 'Discord bots, Minecraft-servers, integraties, AI-automatisering en complete software. Eén developer, direct contact, geen bureau-tarieven — en alles naar het volgende level.',
+    ctaPrimary: 'Vertel je idee',
+    ctaSecondary: 'Bekijk projecten',
+    stats: [
+      { value: '60K+', label: 'Discord-members bediend' },
+      { value: '2017', label: 'Aan het bouwen sinds' },
+      { value: '1-op-1', label: 'Direct met de developer' },
+    ],
+    terminal: {
+      title: 'rubix ~ nieuw-project',
+      lines: [
+        { p: '$', t: 'rubix init "mijn idee"' },
+        { p: '✓', t: 'Discord bot · 60.000 members' },
+        { p: '✓', t: 'Minecraft plugins + custom client' },
+        { p: '✓', t: 'AI-agent gekoppeld aan je tools' },
+        { p: '✓', t: 'Automatisering: 12 uur/week bespaard' },
+        { p: '→', t: 'Live. Volgende level bereikt.' },
+      ],
     },
-    ctaPrimary: 'Start je project',
-    ctaSecondary: 'Bekijk ons werk',
-    facts: ['Eigen producten, live', 'Klein team, direct contact', 'Geen verkooppraatje'],
-    statusLabel: 'Status',
-    statusValue: 'Open voor nieuwe projecten',
-    scroll: 'Scroll',
   },
 
   marquee: [
-    'SAAS PLATFORMEN',
-    'WEBAPPS',
     'DISCORD BOTS',
-    'MINECRAFT PLUGINS',
-    'LICENTIES',
-    'AUTOMATISERING',
+    'MINECRAFT',
+    'CUSTOM CLIENTS',
     'INTEGRATIES',
-    'AI AGENTS',
+    'AI & LLM',
+    'AUTOMATISERING',
+    'WEB APPS',
+    'GAMES',
   ],
 
-  services: {
-    eyebrow: '// Diensten',
-    titleBefore: 'Alles wat we bouwen, in ',
-    titleGradient: 'één studio.',
-    lead: 'Elk blok is een vakgebied. Kies er één, of stapel ze tot een compleet product.',
-    more: 'Vertel me meer →',
+  pain: {
+    eyebrow: '// Herkenbaar?',
+    titleBefore: 'Je hebt een idee. ',
+    titleGradient: 'En dan begint het gedoe.',
+    lead: 'Iedereen met een goed idee loopt tegen dezelfde muren aan. Klinkt dit bekend?',
     items: {
-      saas: {
-        title: 'SaaS-platformen',
-        tag: 'Flagship',
-        desc: 'Multi-tenant producten met facturatie, licenties, dashboards en een publieke API — gebouwd om jaren te draaien, niet om één keer goed te demo’en.',
+      start: {
+        title: 'Je weet niet waar je moet beginnen',
+        desc: 'Het idee zit in je hoofd, maar welke tech, welke stappen, wat eerst? Je blijft hangen in plannen maken.',
       },
-      web: {
-        title: 'Webapps & websites',
-        tag: 'Web',
-        desc: 'Snelle, conversiegerichte websites en volledige webapplicaties.',
+      search: {
+        title: 'Uren googlen naar een developer',
+        desc: 'Fiverr, Discord, freelance-sites… Iedereen belooft alles, niemand laat iets zien wat jij zoekt.',
       },
-      bots: {
+      expensive: {
+        title: 'Developers zijn belachelijk duur',
+        desc: 'Bureaus vragen €100+ per uur en een offerte van tienduizenden euro’s voordat er één regel code staat.',
+      },
+      ghosted: {
+        title: 'Half werk, of je wordt geghost',
+        desc: 'Project half af, developer onbereikbaar. Nu zit je met code die niemand meer snapt.',
+      },
+      manual: {
+        title: 'Alles gaat nog met de hand',
+        desc: 'Copy-pasten tussen systemen, tickets beantwoorden, rollen uitdelen. Elke dag dezelfde klusjes.',
+      },
+      ai: {
+        title: 'AI? Je weet niet hoe je ermee begint',
+        desc: 'Iedereen praat over AI en LLM’s, maar hoe zet je het écht in voor jouw community of bedrijf?',
+      },
+    },
+    turnTitle: 'Daar is Rubix Studios voor.',
+    turnBody: 'Eén developer die meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live — en daarna blijf ik bereikbaar.',
+    turnCta: 'Zo help ik je',
+  },
+
+  services: {
+    eyebrow: '// Wat ik bouw',
+    titleBefore: 'Van Discord tot AI — ',
+    titleGradient: 'ik bouw het voor je.',
+    lead: 'Geen standaardpakketjes. Alles op maat, gebouwd voor jouw community, server of bedrijf.',
+    more: 'Bespreek dit →',
+    items: {
+      discord: {
         title: 'Discord bots',
-        tag: 'Bots',
-        desc: 'Bots die echt werk doen: synchronisatie, commands, rechten en betalingen.',
+        tag: 'Community',
+        desc: 'Tickets, moderatie, verificatie, economie, rollen-sync en betalingen. Gebouwd om tienduizenden members aan te kunnen.',
+        bullets: ['Ticketsystemen', 'Moderatie & verificatie', 'Slash commands & dashboards'],
       },
-      games: {
-        title: 'Game-ontwikkeling',
+      minecraft: {
+        title: 'Minecraft & games',
         tag: 'Games',
-        desc: 'Minecraft-plugins en gamemodes, van 1.7 tot de nieuwste versie.',
+        desc: 'Custom plugins, complete gamemodes, eigen clients, resourcepacks en servers. Van Minetopia tot GTA-in-Minecraft.',
+        bullets: ['Plugins & gamemodes', 'Custom client & accessoires', '1.7 t/m nieuwste versie'],
+      },
+      ai: {
+        title: 'AI & LLM-oplossingen',
+        tag: 'AI',
+        desc: 'AI-agents en chatbots die jouw kennis kennen, vragen beantwoorden en werk uit handen nemen — in jouw toon.',
+        bullets: ['AI-agents & chatbots', 'LLM-koppelingen (GPT, Claude)', 'Slimme support'],
       },
       automation: {
         title: 'Automatisering',
         tag: 'Flow',
-        desc: 'Processen die zichzelf draaien — van facturen tot e-mails.',
+        desc: 'Processen die zichzelf draaien: facturen, e-mails, rapportages, hand-offs. Minder handwerk, minder fouten.',
+        bullets: ['Workflows', 'Rapportages', 'Notificaties'],
       },
-      ai: {
-        title: 'AI agents',
-        tag: 'AI',
-        desc: 'Agents die vragen beantwoorden en werk van je bureau halen, in jouw stijl — gekoppeld aan de systemen die je al gebruikt.',
+      integrations: {
+        title: 'Integraties & API’s',
+        tag: 'Koppelingen',
+        desc: 'Jouw tools laten praten: Discord ↔ webshop, Minecraft ↔ website, CRM ↔ mail. Alles gekoppeld.',
+        bullets: ['REST & webhooks', 'Betalingen', 'Data-sync'],
       },
-    },
-  },
-
-  story: {
-    eyebrow: '// Onze reis',
-    title1: 'Van Minecraft-blokken naar',
-    titleGradient: 'een SaaS-studio.',
-    lead: 'We leerden elkaar kennen op een Minecraft-server en bleven bouwen. Plugins werden websites, websites werden bots, en bots werden de producten die we vandaag draaien.',
-    steps: {
-      origin: { title: 'Gaming-oorsprong', desc: 'We leerden elkaar kennen op een Minecraft-server — via een YouTuber op een online gamingplatform.' },
-      plugins: { title: 'Eerste blokken', desc: 'Onze eerste projecten leefden in de game zelf: plugins en eigen gamemodes voor Minecraft-servers.' },
-      sites: { title: 'Serverwebsites', desc: 'Websites, webshops en statistiekpagina’s voor de communities waar we zelf al in zaten.' },
-      bots: { title: 'Discord bots', desc: 'Bots voor diezelfde communities — moderatie, synchronisatie, commands en betalingen.' },
-      web: { title: 'Het open web op', desc: 'Lead-generatiesites, een live Minecraft-statistiekenplatform en onze eerste AI-applicatie.' },
-      saas: { title: 'SaaS vandaag', desc: 'Bloom Cloud en MatrixPearls: developer-infrastructuur die we zelf bezitten, hosten en elke week verbeteren.' },
-    },
-  },
-
-  portfolio: {
-    eyebrow: '// Werk',
-    titleBefore: 'Gebouwde ',
-    titleGradient: 'blokken',
-    titleAfter: '.',
-    lead: 'De producten die we vandaag draaien, en het werk dat ons hier bracht.',
-    cmsHint: 'Projecten toevoegen? Dat kan in het dashboard → Project',
-    visit: 'Bekijk project',
-    builtBy: 'Gebouwd door',
-    pastTitle: 'Ook gebouwd door de jaren heen',
-    status: {
-      live: 'Live',
-      building: 'In ontwikkeling',
-      shipped: 'Opgeleverd',
-    },
-    projects: {
-      bloom: {
-        title: 'Bloom Cloud',
-        category: 'SaaS',
-        description:
-          'Cloud-infrastructuur voor softwarelicenties. Developers geven licentiesleutels uit, valideren en trekken ze in — hardware-gebonden, tijdelijk of levenslang — en verkopen via een storefront, met een REST API, webhooks, teamrollen, analytics en een Discord bot. Geen VPS, geen setup.',
-      },
-      pearls: {
-        title: 'MatrixPearls',
-        category: 'SaaS',
-        description:
-          'Een betrouwbaarheidssysteem voor ender pearls op Minecraft-servers. De plugin simuleert elke worp zodat landingen voorspelbaar zijn, en het webpanel speelt elke worp terug als 3D-scène. Ondersteunt Minecraft 1.7 tot en met 1.21.',
-      },
-      stairoids: {
-        title: 'Stairoids',
-        category: 'Web',
-        description: 'Een lead-generatiebedrijf, vanaf nul gebouwd en nog altijd draaiend.',
-      },
-    },
-    past: {
-      gamemodes: { title: 'Minecraft-gamemodes', desc: 'Eigen gamemodes en plugins voor grote servers.' },
-      serverSites: { title: 'Serverwebsites & webshops', desc: 'Websites en webshops voor gaming-communities.' },
-      bots: { title: 'Discord bots', desc: 'Moderatie-, sync- en betaalbots voor communities.' },
-      stats: { title: 'Minecraft-statistiekenplatform', desc: 'Live spelersstatistieken, online te bekijken en te delen.' },
-      cropAi: { title: 'Crop AI-applicatie', desc: 'Automatisch croppen én met AI geschreven stukken in één flow.' },
-    },
-  },
-
-  team: {
-    eyebrow: '// Het team',
-    titleBefore: 'Drie eigenaren, ',
-    titleGradient: 'één studio.',
-    lead: 'Een klein, scherp team dat samen is gegroeid — van gaming-buddies naar bouwers. Wij zijn alle drie eigenaar van de studio.',
-    linkedin: 'LinkedIn',
-    members: {
-      lashawn: {
-        role: 'Mede-eigenaar · ICT · Developer',
-        bio: 'Bouwt en draait Bloom Cloud en bouwde MatrixPearls mee. Zit in de backend — licenties, API’s en de onderdelen die niet stuk mogen — en doet PR en klantenservice.',
-      },
-      jaimy: {
-        role: 'Mede-eigenaar · Developer · Topsporter',
-        bio: 'Fullstack developer én topsporter. Bouwde MatrixPearls mee en brengt de focus uit de sport naar software die betrouwbaar blijft.',
-      },
-      thomas: {
-        role: 'Mede-eigenaar · Developer',
-        bio: 'Fullstack developer. Bouwde Stairoids, een lead-generatiebedrijf dat nog altijd goed draait.',
+      software: {
+        title: 'Software & web apps',
+        tag: 'Software',
+        desc: 'Websites, dashboards, SaaS-platformen en interne tools. Snel, schaalbaar en gebouwd om jaren mee te gaan.',
+        bullets: ['Web apps & dashboards', 'SaaS-platformen', 'Websites & webshops'],
       },
     },
   },
 
-  help: {
-    eyebrow: '// Hoe we helpen',
-    titleBefore: 'We staan ',
-    titleGradient: 'open voor projecten.',
-    lead: 'Heb je een idee, of weet je niet waar je moet beginnen? Wij denken met je mee — advies, betere processen, lagere kosten. We verkopen niet, we helpen.',
-    points: {
-      advice: { title: 'Advies, geen verkooppraatje', desc: 'We duwen je niets door de strot. We laten zien wat écht werkt.' },
-      start: { title: 'Weet je niet waar je moet beginnen?', desc: 'Geen probleem. We tekenen samen de route uit voordat er iets gebouwd wordt.' },
-      process: { title: 'Betere processen', desc: 'Wrijving in je workflow? Wij maken het soepel en overzichtelijk.' },
-      ai: { title: 'Meer uit AI halen', desc: 'Van AI-agent tot slimme automatisering — we laten AI voor jou werken.' },
-      cost: { title: 'Lagere kosten', desc: 'Slimmere processen betekenen minder handwerk en minder uitgaven.' },
-      together: { title: 'We doen het samen', desc: 'Van idee tot lancering: jij staat er niet alleen voor.' },
-    },
-    ctaTitle: 'Klaar om je bedrijf future-proof te maken?',
-    ctaButton: 'Start het gesprek',
+  showcase: {
+    eyebrow: '// Projecten',
+    titleBefore: 'Niet praten, ',
+    titleGradient: 'laten zien.',
+    lead: (projects, images) =>
+      `${projects} projecten en ${images} echte screenshots, rechtstreeks uit de game, Discord en het dashboard. Klik op een project om alles te zien.`,
+    moreTitle: 'Meer werk',
+    viewAll: (n) => `Bekijk alle ${n} beelden`,
+    open: 'Bekijk project',
+    builtWith: 'Gebouwd met',
+    cta: 'Ik wil ook zoiets',
+    close: 'Sluiten',
+    prev: 'Vorige afbeelding',
+    next: 'Volgende afbeelding',
+  },
+
+  founder: {
+    eyebrow: '// Achter Rubix Studios',
+    titleBefore: 'Hoi, ik ben ',
+    titleGradient: 'Djorr.',
+    role: 'Founder & Software Engineer',
+    bio: [
+      'Rubix Studios, dat ben ik. Ik programmeer sinds 2017 en begon — zoals zoveel developers — met Minecraft-plugins. Daarna kwamen websites, Discord bots, games in Java, C# en Python, en nu AI en complete software.',
+      'Geen accountmanagers, geen tussenlagen. Je praat direct met degene die jouw project bouwt. Dat houdt het snel, eerlijk en betaalbaar.',
+    ],
+    facts: [
+      { value: '2017', label: 'Eerste commit' },
+      { value: '25+', label: 'Publieke repo’s' },
+      { value: 'NL', label: 'Gevestigd in' },
+    ],
+    stack: ['Java', 'JavaScript', 'TypeScript', 'C#', 'Python', 'PHP', 'React', 'Node.js', 'Discord.js', 'Spigot/Paper', 'LLM’s'],
+    github: 'Bekijk mijn GitHub',
   },
 
   process: {
-    eyebrow: '// Proces',
+    eyebrow: '// Zo werkt het',
     titleBefore: 'Van idee naar live, in ',
-    titleGradient: 'vier blokken.',
+    titleGradient: 'vier stappen.',
     steps: {
-      intro: { title: 'Kennismaking', desc: 'Jij neemt contact op, wij plannen een gesprek. Gratis, vrijblijvend, zonder jargon.' },
-      design: { title: 'Scope & ontwerp', desc: 'Een plan met de juiste blokken: product, web, AI en automatisering.' },
-      build: { title: 'Bouw & koppeling', desc: 'We bouwen, koppelen en testen — transparant en in jouw stijl.' },
-      launch: { title: 'Lancering & onderhoud', desc: 'Live, getest en klaar om te schalen. We blijven je cubebuddy.' },
+      intro: { title: 'Kennismaking', desc: 'Vertel je idee. Gratis gesprek, geen verplichtingen, geen jargon.' },
+      design: { title: 'Plan & prijs', desc: 'Een helder plan met een eerlijke prijs vooraf. Geen verrassingen.' },
+      build: { title: 'Bouwen', desc: 'Ik bouw, jij ziet de voortgang. Tussentijds feedback, altijd bereikbaar.' },
+      launch: { title: 'Live & support', desc: 'Getest, live en klaar om te groeien. Ik blijf beschikbaar voor updates.' },
     },
   },
 
   contact: {
     eyebrow: '// Contact',
-    titleBefore: 'Bouw ',
-    titleGradient: 'jouw project',
-    lead: 'Klik de blokken die je nodig hebt, vertel over je idee en stuur het in. We reageren per mail en plannen een gesprek — hier wordt niets afgerekend.',
-    mailDirect: 'Of mail ons direct op',
+    titleBefore: 'Klaar voor het ',
+    titleGradient: 'volgende level?',
+    lead: 'Kies wat je nodig hebt, vertel over je idee en ik reageer binnen 24 uur. Vrijblijvend — hier wordt niets afgerekend.',
+    mailDirect: 'Of mail direct naar',
     blocks: {
-      'SaaS platform': 'SaaS-platform',
+      'SaaS platform': 'Software / SaaS',
       'Website': 'Website',
       'Discord bot': 'Discord bot',
-      'Game development': 'Game-ontwikkeling',
+      'Game development': 'Minecraft / games',
       'Automation': 'Automatisering',
-      'AI agent': 'AI agent',
+      'AI agent': 'AI / LLM',
     },
     fields: {
       firstName: 'Voornaam *',
       lastName: 'Achternaam *',
       email: 'E-mail *',
       phone: 'Telefoonnummer',
-      message: 'Je vraag of idee *',
+      message: 'Je idee *',
       upload: 'Upload je idee (PDF of Word, optioneel)',
     },
     placeholders: {
@@ -224,16 +210,16 @@ export const nl = {
       lastName: 'Achternaam',
       email: 'naam@bedrijf.nl',
       phone: '06 12 34 56 78',
-      message: 'Vertel wat je wilt bouwen of automatiseren…',
+      message: 'Vertel wat je wilt laten bouwen of automatiseren…',
       upload: 'Klik om een bestand te kiezen',
     },
-    submit: 'Verstuur project',
+    submit: 'Verstuur mijn idee',
     sending: 'Bezig met versturen…',
-    errorRequired: 'Vul voor- en achternaam, e-mail en je vraag in.',
-    errorGeneric: 'Er ging iets mis. Probeer het opnieuw of mail ons direct.',
-    successTitle: 'Bedankt, je blok is binnen! 🎉',
-    successBody: (name, email) => `Top ${name}! Rubix Studios neemt via ${email} contact met je op om een gesprek in te plannen.`,
-    successAgain: 'Nog een project starten',
+    errorRequired: 'Vul voor- en achternaam, e-mail en je idee in.',
+    errorGeneric: 'Er ging iets mis. Probeer het opnieuw of mail direct.',
+    successTitle: 'Top, je idee is binnen! 🎉',
+    successBody: (name, email) => `Bedankt ${name}! Ik neem via ${email} contact met je op om een gesprek in te plannen.`,
+    successAgain: 'Nog een idee insturen',
   },
 
   footer: {
@@ -241,7 +227,7 @@ export const nl = {
     reachTitle: 'Bereikbaar',
     days: 'Maandag t/m vrijdag',
     hours: '09:00 – 17:00',
-    followTitle: 'Volg de studio',
+    followTitle: 'Volg Rubix Studios',
     cta: 'Start je project →',
     terms: 'Algemene voorwaarden',
     privacy: 'Privacybeleid',
@@ -250,9 +236,9 @@ export const nl = {
 
   seo: {
     home: {
-      title: 'Rubix Studios — SaaS-, web- en automatiseringsstudio',
+      title: 'Rubix Studios — Discord bots, Minecraft, AI & software op maat',
       description:
-        'Rubix Studios is een Nederlandse SaaS-studio van drie developers. We bouwen en draaien licentieplatformen, webapps, Discord bots, Minecraft-plugins en automatisering — makers van Bloom Cloud, MatrixPearls en Stairoids.',
+        'Rubix Studios bouwt Discord bots, Minecraft-plugins en -clients, integraties, AI/LLM-oplossingen, automatisering en software op maat. Eén developer, direct contact, eerlijke prijzen.',
     },
     terms: {
       title: 'Algemene voorwaarden — Rubix Studios',

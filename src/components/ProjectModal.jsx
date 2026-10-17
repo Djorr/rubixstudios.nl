@@ -1,0 +1,178 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, X, Check } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
+import { pick } from '@/lib/work';
+import { cn } from '@/lib/utils';
+
+/** Full-screen project viewer: image carousel with thumbnails plus the project write-up. */
+export default function ProjectModal({ project, startIndex = 0, onClose }) {
+  const { lang, t } = useI18n();
+  const [index, setIndex] = useState(startIndex);
+  const touchX = useRef(null);
+  const thumbsRef = useRef(null);
+  const images = project.images;
+  const count = images.length;
+
+  const go = useCallback((delta) => setIndex((i) => (i + delta + count) % count), [count]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [go, onClose]);
+
+  useEffect(() => {
+    thumbsRef.current?.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }, [index]);
+
+  const current = images[index];
+  const highlights = pick(project.highlights, lang);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={pick(project.title, lang)}
+      className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm overflow-y-auto lg:overflow-hidden"
+      onClick={onClose}
+    >
+      <div className="min-h-full lg:h-full flex flex-col lg:flex-row" onClick={(e) => e.stopPropagation()}>
+        {/* Viewer */}
+        <div className="relative flex flex-col lg:flex-1 min-w-0 bg-black">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+            <div className="min-w-0">
+              <div className="font-display font-bold text-white truncate">{pick(project.title, lang)}</div>
+              <div className="font-mono-tech text-[11px] text-white/45">
+                {index + 1} / {count} · {pick(current.cap, lang)}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t.showcase.close}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <div
+            className="relative flex-1 flex items-center justify-center min-h-[42vh] lg:min-h-0 p-2 sm:p-4 select-none"
+            onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (touchX.current == null) return;
+              const dx = e.changedTouches[0].clientX - touchX.current;
+              if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+              touchX.current = null;
+            }}
+          >
+            <img
+              key={current.src}
+              src={current.src}
+              alt={pick(current.cap, lang)}
+              className="max-h-[58vh] lg:max-h-full max-w-full object-contain rounded-lg"
+              style={{ imageRendering: 'auto' }}
+            />
+            {count > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label={t.showcase.prev}
+                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/80"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label={t.showcase.next}
+                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/80"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            )}
+          </div>
+
+          <div ref={thumbsRef} className="flex gap-2 overflow-x-auto px-3 py-3 border-t border-white/10 [scrollbar-width:thin]">
+            {images.map((im, i) => (
+              <button
+                key={im.src}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={pick(im.cap, lang)}
+                className={cn(
+                  'h-14 w-20 sm:h-16 sm:w-24 shrink-0 overflow-hidden rounded-md ring-2 transition',
+                  i === index ? 'ring-white' : 'ring-transparent opacity-50 hover:opacity-100'
+                )}
+              >
+                <img src={im.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Write-up */}
+        <aside className="lg:w-[400px] lg:shrink-0 lg:overflow-y-auto bg-[#0B0B14] border-t lg:border-t-0 lg:border-l border-white/10 p-6">
+          <span
+            className="inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold"
+            style={{ background: `${project.color}22`, color: project.color }}
+          >
+            {pick(project.tag, lang)}
+          </span>
+          <h3 className="mt-3 font-display font-extrabold text-3xl text-white">{pick(project.title, lang)}</h3>
+          <div className="font-mono-tech text-xs text-white/40 mt-1">{project.period}</div>
+          <p className="mt-4 text-white/70 leading-relaxed">{pick(project.summary, lang)}</p>
+
+          {project.stats && (
+            <dl className="mt-5 grid grid-cols-3 gap-2">
+              {project.stats.map((s) => (
+                <div key={s.value} className="rounded-xl bg-white/5 p-3">
+                  <dd className="font-display font-extrabold text-xl" style={{ color: project.color }}>{s.value}</dd>
+                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/45 leading-tight">{pick(s.label, lang)}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {highlights && (
+            <ul className="mt-6 space-y-2.5">
+              {highlights.map((h) => (
+                <li key={h} className="flex gap-2.5 text-sm text-white/75 leading-snug">
+                  <Check size={16} className="shrink-0 mt-0.5" style={{ color: project.color }} /> {h}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-6 font-mono-tech text-[10px] uppercase tracking-widest text-white/40">{t.showcase.builtWith}</div>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {project.stack.map((s) => (
+              <li key={s} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono-tech text-xs text-white/75">{s}</li>
+            ))}
+          </ul>
+
+          <a
+            href="#contact"
+            onClick={onClose}
+            className="mt-8 flex items-center justify-center rounded-xl bg-[#FF0055] px-5 py-3.5 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors"
+          >
+            {t.showcase.cta}
+          </a>
+        </aside>
+      </div>
+    </div>,
+    document.body
+  );
+}

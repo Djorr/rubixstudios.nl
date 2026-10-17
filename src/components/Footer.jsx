@@ -8,55 +8,55 @@ export default function Footer() {
   const t = useT();
 
   return (
-    <footer className="relative border-t border-black/10 bg-white pt-16 pb-8">
+    <footer className="relative border-t border-white/10 bg-[#05050A] pt-16 pb-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-xl overflow-hidden ring-1 ring-black/10">
+              <div className="h-12 w-12 rounded-xl overflow-hidden ring-1 ring-white/15">
                 <Image src={LOGO_URL} alt="Rubix Studios logo" className="h-full w-full object-cover" />
               </div>
               <div>
-                <div className="font-display font-extrabold text-xl text-[#0A0A14]">
+                <div className="font-display font-extrabold text-xl text-white">
                   Rubix<span className="text-[#FF0055]"> Studios</span>
                 </div>
-                <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#0A0A14]/40">
+                <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/40">
                   {t.brand.tagline}
                 </div>
               </div>
             </div>
-            <p className="mt-5 text-[#0A0A14]/50 text-sm max-w-xs leading-relaxed">{t.brand.blurb}</p>
+            <p className="mt-5 text-white/50 text-sm max-w-xs leading-relaxed">{t.brand.blurb}</p>
             <LanguageToggle className="mt-5" />
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-[#0A0A14]/40 mb-4">{t.footer.navTitle}</h4>
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/40 mb-4">{t.footer.navTitle}</h4>
             <ul className="space-y-2.5">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-[#0A0A14]/70 hover:text-[#FF0055] transition-colors text-sm">{t.nav[l.key]}</a>
+                  <a href={l.href} className="text-white/70 hover:text-[#FF0055] transition-colors text-sm">{t.nav[l.key]}</a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-[#0A0A14]/40 mb-4">{t.footer.reachTitle}</h4>
-            <div className="flex items-start gap-3 text-sm text-[#0A0A14]/70">
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/40 mb-4">{t.footer.reachTitle}</h4>
+            <div className="flex items-start gap-3 text-sm text-white/70">
               <Clock size={18} className="text-[#00C2A8] shrink-0 mt-0.5" />
               <div>
                 <div>{t.footer.days}</div>
-                <div className="font-mono-tech text-[#0A0A14]">{t.footer.hours}</div>
+                <div className="font-mono-tech text-white">{t.footer.hours}</div>
               </div>
             </div>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-4 flex items-center gap-3 text-sm text-[#0A0A14]/70 hover:text-[#FF0055] transition-colors">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-4 flex items-center gap-3 text-sm text-white/70 hover:text-[#FF0055] transition-colors">
               <Mail size={18} className="text-[#FF0055] shrink-0" />
               <span className="font-mono-tech">{CONTACT_EMAIL}</span>
             </a>
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-[#0A0A14]/40 mb-4">{t.footer.followTitle}</h4>
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/40 mb-4">{t.footer.followTitle}</h4>
             <div className="flex items-center gap-3">
               {[
                 { icon: Linkedin, href: LINKEDIN_URL, label: 'LinkedIn' },
@@ -64,7 +64,7 @@ export default function Footer() {
               ].map((s) => {
                 const Icon = s.icon;
                 return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center rounded-xl card-soft text-[#0A0A14]/70 hover:text-white hover:bg-[#FF0055] transition-colors">
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center rounded-xl card-dark text-white/70 hover:text-white hover:bg-[#FF0055] transition-colors">
                     <Icon size={18} />
                   </a>
                 );
@@ -76,8 +76,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-tech text-xs text-[#0A0A14]/40">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-tech text-xs text-white/40">
             <span>© {new Date().getFullYear()} Rubix Studios</span>
             <a href="/algemene-voorwaarden" className="hover:text-[#FF0055] transition-colors flex items-center gap-1">
               <FileText size={12} /> {t.footer.terms}
@@ -86,7 +86,7 @@ export default function Footer() {
               <FileText size={12} /> {t.footer.privacy}
             </a>
           </div>
-          <a href="#top" className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#0A0A14]/50 hover:text-[#0A0A14] transition-colors">
+          <a href="#top" className="inline-flex items-center gap-2 font-mono-tech text-xs text-white/50 hover:text-white transition-colors">
             {t.footer.toTop} <ArrowUp size={14} />
           </a>
         </div>

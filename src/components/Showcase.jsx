@@ -1,0 +1,191 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Images, ArrowUpRight, Check } from 'lucide-react';
+import ProjectModal from '@/components/ProjectModal';
+import { useI18n } from '@/lib/i18n';
+import { PROJECTS, WORK_FILTERS, pick } from '@/lib/work';
+import { cn } from '@/lib/utils';
+
+function FeaturedCase({ project, onOpen, flip }) {
+  const { lang, t } = useI18n();
+  const [hero, ...rest] = project.images;
+  const tiles = rest.slice(0, 4);
+  const highlights = pick(project.highlights, lang).slice(0, 4);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.6 }}
+      className="relative card-dark rounded-3xl p-4 sm:p-6 lg:p-8 overflow-hidden"
+    >
+      <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full blur-[100px] opacity-25" style={{ background: project.color }} aria-hidden="true" />
+      <div className={cn('relative grid lg:grid-cols-[1fr_1.15fr] gap-6 lg:gap-10', flip && 'lg:[&>*:first-child]:order-2')}>
+        <div className="flex flex-col">
+          <span
+            className="self-start inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold"
+            style={{ background: `${project.color}22`, color: project.color }}
+          >
+            {pick(project.tag, lang)}
+          </span>
+          <h3 className="mt-4 font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">{pick(project.title, lang)}</h3>
+          <p className="mt-3 text-white/70 leading-relaxed">{pick(project.summary, lang)}</p>
+
+          <ul className="mt-5 space-y-2">
+            {highlights.map((h) => (
+              <li key={h} className="flex gap-2.5 text-sm text-white/75 leading-snug">
+                <Check size={16} className="shrink-0 mt-0.5" style={{ color: project.color }} /> {h}
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-6 grid grid-cols-3 gap-2">
+            {project.stats.map((s) => (
+              <div key={s.value} className="rounded-xl bg-white/5 p-3">
+                <dd className="font-display font-extrabold text-xl sm:text-2xl" style={{ color: project.color }}>{s.value}</dd>
+                <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/45 leading-tight">{pick(s.label, lang)}</dt>
+              </div>
+            ))}
+          </dl>
+
+          <button
+            type="button"
+            onClick={() => onOpen(project, 0)}
+            className="mt-6 lg:mt-auto lg:pt-6 self-start inline-flex items-center gap-2 font-mono-tech text-sm font-bold"
+            style={{ color: project.color }}
+          >
+            <Images size={16} /> {t.showcase.viewAll(project.images.length)} <ArrowUpRight size={14} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-4 grid-rows-[auto_auto] gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => onOpen(project, 0)}
+            className="group col-span-4 relative aspect-[16/10] overflow-hidden rounded-2xl bg-black"
+          >
+            <img src={hero.src} alt={pick(hero.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span className="absolute left-3 bottom-3 rounded-md bg-black/60 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white">{pick(hero.cap, lang)}</span>
+          </button>
+          {tiles.map((im, i) => {
+            const isLast = i === tiles.length - 1;
+            const more = project.images.length - 1 - tiles.length;
+            return (
+              <button
+                key={im.src}
+                type="button"
+                onClick={() => onOpen(project, i + 1)}
+                className="group relative aspect-square overflow-hidden rounded-xl bg-black"
+                aria-label={pick(im.cap, lang)}
+              >
+                <img src={im.src} alt={pick(im.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                {isLast && more > 0 && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/60 font-display font-extrabold text-xl sm:text-2xl text-white">
+                    +{more}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+function ProjectCard({ project, onOpen, i }) {
+  const { lang, t } = useI18n();
+  const cover = project.images[0];
+  return (
+    <motion.button
+      type="button"
+      onClick={() => onOpen(project, 0)}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
+      className="group text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 transition-transform duration-300"
+    >
+      <div className="relative aspect-[16/10] overflow-hidden bg-black">
+        <img src={cover.src} alt={pick(cover.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white">
+          <Images size={12} /> {project.images.length}
+        </span>
+      </div>
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold" style={{ color: project.color }}>{pick(project.tag, lang)}</span>
+          <span className="font-mono-tech text-[10px] text-white/35 shrink-0">{project.period}</span>
+        </div>
+        <h3 className="mt-2 font-display font-bold text-xl text-white">{pick(project.title, lang)}</h3>
+        <p className="mt-1.5 text-sm text-white/55 leading-relaxed line-clamp-3 flex-1">{pick(project.summary, lang)}</p>
+        <span className="mt-4 inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-white/80 group-hover:text-white">
+          {t.showcase.open} <ArrowUpRight size={13} />
+        </span>
+      </div>
+    </motion.button>
+  );
+}
+
+export default function Showcase() {
+  const { lang, t } = useI18n();
+  const s = t.showcase;
+  const [filter, setFilter] = useState('all');
+  const [open, setOpen] = useState(null);
+
+  const onOpen = (project, index) => setOpen({ project, index });
+  const featured = PROJECTS.filter((p) => p.featured);
+  const others = PROJECTS.filter((p) => !p.featured && (filter === 'all' || p.category === filter));
+  const totalImages = PROJECTS.reduce((n, p) => n + p.images.length, 0);
+
+  return (
+    <section id="portfolio" className="relative py-24 sm:py-32 scroll-mt-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="max-w-3xl mb-14">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{s.eyebrow}</span>
+          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+            {s.titleBefore}
+            <span className="text-gradient-rubix">{s.titleGradient}</span>
+          </h2>
+          <p className="mt-5 text-white/60 text-lg">{s.lead(PROJECTS.length, totalImages)}</p>
+        </div>
+
+        <div className="space-y-6">
+          {featured.map((p, i) => (
+            <FeaturedCase key={p.key} project={p} onOpen={onOpen} flip={i % 2 === 1} />
+          ))}
+        </div>
+
+        <div className="mt-16 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white">{s.moreTitle}</h3>
+          <div role="tablist" className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+            {WORK_FILTERS.map((f) => (
+              <button
+                key={f.key}
+                role="tab"
+                aria-selected={filter === f.key}
+                type="button"
+                onClick={() => setFilter(f.key)}
+                className={cn(
+                  'shrink-0 rounded-full px-4 py-2 font-mono-tech text-xs font-bold transition-colors',
+                  filter === f.key ? 'bg-white text-[#07070D]' : 'bg-white/5 text-white/70 border border-white/10 hover:text-white'
+                )}
+              >
+                {pick(f.label, lang)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {others.map((p, i) => (
+            <ProjectCard key={p.key} project={p} onOpen={onOpen} i={i} />
+          ))}
+        </div>
+      </div>
+
+      {open && <ProjectModal project={open.project} startIndex={open.index} onClose={() => setOpen(null)} />}
+    </section>
+  );
+}

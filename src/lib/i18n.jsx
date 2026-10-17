@@ -1,10 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { en } from '@/lib/locales/en';
 import { nl } from '@/lib/locales/nl';
 
 const DICTIONARIES = { en, nl };
 export const LANGUAGES = ['en', 'nl'];
-const DEFAULT_LANGUAGE = 'en';
+const DEFAULT_LANGUAGE = 'nl';
 const STORAGE_KEY = 'rubix-language';
 
 const I18nContext = createContext(null);

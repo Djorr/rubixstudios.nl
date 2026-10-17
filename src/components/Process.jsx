@@ -12,11 +12,11 @@ export default function Process() {
   const t = useT();
 
   return (
-    <section id="proces" className="relative py-24 sm:py-32 bg-[#F5F6FC]">
+    <section id="proces" className="relative py-24 sm:py-32 bg-transparent scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-2xl mb-14">
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#1E90FF]">{t.process.eyebrow}</span>
-          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-[#0A0A14] leading-tight">
+          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-tight">
             {t.process.titleBefore}
             <span className="text-gradient-rubix">{t.process.titleGradient}</span>
           </h2>
@@ -32,16 +32,16 @@ export default function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="relative card-soft rounded-3xl p-6 overflow-hidden group hover:-translate-y-1 transition-transform duration-300"
+                className="relative card-dark rounded-3xl p-6 overflow-hidden group hover:-translate-y-1 transition-transform duration-300"
               >
-                <div className="absolute -bottom-12 -right-8 font-display font-extrabold text-[7rem] leading-none opacity-[0.06]" style={{ color: s.color }}>
+                <div className="absolute -bottom-12 -right-8 font-display font-extrabold text-[7rem] leading-none opacity-[0.12]" style={{ color: s.color }}>
                   {s.n}
                 </div>
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl font-display font-extrabold text-lg text-white" style={{ background: s.color }}>
                   {s.n}
                 </div>
-                <h3 className="mt-5 font-display font-bold text-xl text-[#0A0A14]">{copy.title}</h3>
-                <p className="mt-2 text-[#0A0A14]/55 leading-relaxed relative">{copy.desc}</p>
+                <h3 className="mt-5 font-display font-bold text-xl text-white">{copy.title}</h3>
+                <p className="mt-2 text-white/55 leading-relaxed relative">{copy.desc}</p>
               </motion.div>
             );
           })}

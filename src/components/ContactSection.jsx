@@ -89,13 +89,13 @@ export default function ContactSection() {
 
   if (status === 'success') {
     return (
-      <section id="contact" className="relative py-24 sm:py-32 bg-white">
+      <section id="contact" className="relative py-24 sm:py-32 scroll-mt-20">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center">
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-[#16A34A] text-white glow-green">
             <Check size={40} />
           </motion.div>
-          <h2 className="mt-6 font-display font-extrabold text-4xl text-[#0A0A14]">{t.contact.successTitle}</h2>
-          <p className="mt-3 text-[#0A0A14]/60 text-lg">{t.contact.successBody(form.first_name, form.email)}</p>
+          <h2 className="mt-6 font-display font-extrabold text-4xl text-white">{t.contact.successTitle}</h2>
+          <p className="mt-3 text-white/60 text-lg">{t.contact.successBody(form.first_name, form.email)}</p>
           <button
             onClick={() => {
               setStatus('idle');
@@ -103,7 +103,7 @@ export default function ContactSection() {
               setForm(EMPTY_FORM);
               setFile(null);
             }}
-            className="mt-8 inline-flex items-center gap-2 rounded-xl card-soft px-6 py-3 font-mono-tech text-sm font-bold text-[#0A0A14] hover:bg-white transition-colors"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl card-dark px-6 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
           >
             {t.contact.successAgain}
           </button>
@@ -113,20 +113,20 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 bg-[#FAFBFF] overflow-hidden">
+    <section id="contact" className="relative py-24 sm:py-32 overflow-hidden scroll-mt-20">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-[#FF0055]/10 blur-[120px]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-[#FF0055]/15 blur-[120px]" />
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF0055]">{t.contact.eyebrow}</span>
-          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-[#0A0A14] leading-tight">
+          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-tight">
             {t.contact.titleBefore}
             <span className="text-gradient-rubix">{t.contact.titleGradient}</span>
           </h2>
-          <p className="mt-4 text-[#0A0A14]/60 text-lg">{t.contact.lead}</p>
-          <p className="mt-3 font-mono-tech text-sm text-[#0A0A14]/50">
+          <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
+          <p className="mt-3 font-mono-tech text-sm text-white/50">
             {t.contact.mailDirect}{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF0055] hover:underline inline-flex items-center gap-1">
               <Mail size={13} /> {CONTACT_EMAIL}
@@ -134,7 +134,7 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="card-soft rounded-3xl p-6 sm:p-10">
+        <form onSubmit={onSubmit} className="card-dark rounded-3xl p-6 sm:p-10">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
             {SERVICE_BLOCKS.map((b) => {
               const Icon = ICONS[b.icon];
@@ -147,7 +147,7 @@ export default function ContactSection() {
                   aria-pressed={active}
                   className={cn(
                     'flex flex-col items-center gap-2 rounded-2xl p-4 border-2 transition-all duration-200 text-center',
-                    active ? 'border-transparent text-white' : 'border-black/10 text-[#0A0A14]/70 hover:border-black/25 bg-white'
+                    active ? 'border-transparent text-white' : 'border-white/10 text-white/70 hover:border-white/25 bg-white/5'
                   )}
                   style={active ? { background: b.color } : {}}
                 >
@@ -179,7 +179,7 @@ export default function ContactSection() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 rows={4}
-                className="w-full rounded-xl bg-[#F5F6FC] border border-black/10 px-4 py-3 text-[#0A0A14] placeholder-[#0A0A14]/30 focus:outline-none focus:border-[#FF0055] transition-colors resize-none"
+                className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#FF0055] transition-colors resize-none"
                 placeholder={t.contact.placeholders.message}
               />
             </Field>
@@ -189,18 +189,18 @@ export default function ContactSection() {
             <Field label={t.contact.fields.upload}>
               {file ? (
                 <div className="flex items-center justify-between rounded-xl bg-[#FF0055]/8 border border-[#FF0055]/20 px-4 py-3">
-                  <div className="flex items-center gap-2 text-[#0A0A14]">
+                  <div className="flex items-center gap-2 text-white">
                     <FileText size={18} className="text-[#FF0055]" />
                     <span className="text-sm font-medium truncate max-w-[240px]">{file.name}</span>
                   </div>
-                  <button type="button" onClick={() => setFile(null)} className="text-[#0A0A14]/50 hover:text-[#FF0055]">
+                  <button type="button" onClick={() => setFile(null)} className="text-white/50 hover:text-[#FF0055]">
                     <X size={18} />
                   </button>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-black/15 bg-[#F5F6FC] px-4 py-8 cursor-pointer hover:border-[#FF0055] hover:bg-white transition-colors">
-                  <Upload size={22} className="text-[#0A0A14]/40" />
-                  <span className="font-mono-tech text-xs text-[#0A0A14]/50">{t.contact.placeholders.upload}</span>
+                <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/5 px-4 py-8 cursor-pointer hover:border-[#FF0055] hover:bg-white/10 transition-colors">
+                  <Upload size={22} className="text-white/40" />
+                  <span className="font-mono-tech text-xs text-white/50">{t.contact.placeholders.upload}</span>
                   <input
                     type="file"
                     accept=".pdf,.doc,.docx"
@@ -234,7 +234,7 @@ export default function ContactSection() {
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0A0A14]/50 mb-1.5 block">{label}</span>
+      <span className="font-mono-tech text-xs uppercase tracking-wider text-white/50 mb-1.5 block">{label}</span>
       {children}
     </label>
   );
@@ -247,7 +247,7 @@ function Input({ value, onChange, type = 'text', placeholder }) {
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full rounded-xl bg-[#F5F6FC] border border-black/10 px-4 py-3 text-[#0A0A14] placeholder-[#0A0A14]/30 focus:outline-none focus:border-[#FF0055] transition-colors"
+      className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#FF0055] transition-colors"
     />
   );
 }

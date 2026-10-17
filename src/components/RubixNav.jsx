@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import LanguageToggle from '@/components/LanguageToggle';
 import { useT } from '@/lib/i18n';
@@ -13,7 +13,8 @@ export default function RubixNav() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -22,30 +23,30 @@ export default function RubixNav() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
           className={cn(
-            'flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300',
-            scrolled ? 'glass shadow-lg shadow-black/5' : 'bg-transparent'
+            'flex items-center justify-between rounded-2xl px-3 sm:px-4 py-2.5 transition-all duration-300',
+            scrolled || open ? 'glass-dark shadow-lg shadow-black/40' : 'bg-transparent'
           )}
         >
-          <a href="#top" className="flex items-center gap-3 group">
-            <div className="relative h-11 w-11 rounded-xl overflow-hidden ring-1 ring-black/10 shadow-md">
+          <a href="#top" className="flex items-center gap-3 min-w-0">
+            <div className="relative h-10 w-10 shrink-0 rounded-xl overflow-hidden ring-1 ring-white/15">
               <Image src={LOGO_URL} alt="Rubix Studios logo" className="h-full w-full object-cover" />
             </div>
-            <div className="leading-none">
-              <span className="block font-display font-extrabold text-lg tracking-tight text-[#0A0A14]">
+            <div className="leading-none min-w-0">
+              <span className="block font-display font-extrabold text-lg tracking-tight text-white">
                 Rubix<span className="text-[#FF0055]"> Studios</span>
               </span>
-              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#0A0A14]/45">
+              <span className="hidden sm:block whitespace-nowrap font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/40">
                 {t.brand.tagline}
               </span>
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="px-3.5 py-2 rounded-lg font-mono-tech text-sm text-[#0A0A14]/65 hover:text-[#0A0A14] hover:bg-black/5 transition-colors"
+                className="px-3 py-2 rounded-lg font-mono-tech text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
               >
                 {t.nav[l.key]}
               </a>
@@ -55,14 +56,14 @@ export default function RubixNav() {
               href="#contact"
               className="ml-2 inline-flex items-center gap-2 rounded-lg bg-[#FF0055] px-4 py-2 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink"
             >
-              {t.nav.cta} →
+              {t.nav.cta} <ArrowRight size={14} />
             </a>
           </nav>
 
-          <div className="md:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-2">
             <LanguageToggle />
             <button
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg glass text-[#0A0A14]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white"
               onClick={() => setOpen((v) => !v)}
               aria-label={t.nav.menu}
               aria-expanded={open}
@@ -73,13 +74,13 @@ export default function RubixNav() {
         </div>
 
         {open && (
-          <div className="md:hidden mt-2 glass rounded-2xl p-3 flex flex-col gap-1 shadow-lg">
+          <div className="xl:hidden mt-2 glass-dark rounded-2xl p-3 flex flex-col gap-1 shadow-lg shadow-black/40">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-lg font-mono-tech text-sm text-[#0A0A14]/80 hover:bg-black/5"
+                className="px-4 py-3 rounded-lg font-mono-tech text-sm text-white/80 hover:bg-white/5"
               >
                 {t.nav[l.key]}
               </a>
@@ -87,9 +88,9 @@ export default function RubixNav() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="mt-1 inline-flex items-center justify-center rounded-lg bg-[#FF0055] px-4 py-3 font-mono-tech text-sm font-bold text-white"
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF0055] px-4 py-3 font-mono-tech text-sm font-bold text-white"
             >
-              {t.nav.cta} →
+              {t.nav.cta} <ArrowRight size={14} />
             </a>
           </div>
         )}
