@@ -12,7 +12,6 @@ export const GITHUB_URL = 'https://github.com/djorr';
 export const NAV_LINKS = [
   { key: 'problems', href: '/#herkenbaar' },
   { key: 'services', href: '/#diensten' },
-  { key: 'portfolio', href: '/#portfolio' },
   { key: 'work', href: '/work' },
   { key: 'founder', href: '/#founder' },
   { key: 'contact', href: '/#contact' },

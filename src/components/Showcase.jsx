@@ -158,9 +158,11 @@ export default function Showcase({ full = false }) {
   const [open, setOpen] = useState(null);
 
   const onOpen = (project, index) => setOpen({ project, index });
-  const featured = BY_COMMITS.filter((p) => p.featured);
-  const pool = full ? BY_COMMITS : BY_COMMITS.filter((p) => LANDING_KEYS.includes(p.key));
-  const others = pool.filter((p) => !p.featured && (!full || filter === 'all' || p.category === filter));
+  // The landing page shows nine blocks; /work shows the big case studies plus everything else.
+  const featured = full ? BY_COMMITS.filter((p) => p.featured) : [];
+  const others = full
+    ? BY_COMMITS.filter((p) => !p.featured && (filter === 'all' || p.category === filter))
+    : BY_COMMITS.filter((p) => LANDING_KEYS.includes(p.key));
   const totalImages = PROJECTS.reduce((n, p) => n + p.images.length, 0);
   const Heading = full ? 'h1' : 'h2';
 
@@ -176,13 +178,15 @@ export default function Showcase({ full = false }) {
           <p className="mt-5 text-white/60 text-lg">{s.lead(PROJECTS.length, totalImages)}</p>
         </div>
 
-        <div className="space-y-6">
-          {featured.map((p, i) => (
-            <FeaturedCase key={p.key} project={p} onOpen={onOpen} flip={i % 2 === 1} />
-          ))}
-        </div>
+        {full && (
+          <div className="space-y-6 mb-16">
+            {featured.map((p, i) => (
+              <FeaturedCase key={p.key} project={p} onOpen={onOpen} flip={i % 2 === 1} />
+            ))}
+          </div>
+        )}
 
-        <div className="mt-16 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">{full ? s.allMoreTitle : s.moreTitle}</h2>
           {full && (
             <div role="tablist" className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
