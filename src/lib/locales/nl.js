@@ -56,6 +56,12 @@ export const nl = {
     'GAMES',
   ],
 
+  partners: {
+    eyebrow: '// Vertrouwd door',
+    title: 'Partners die op mij bouwen',
+    hint: 'Beweeg over een logo om te pauzeren, klik om te bekijken.',
+  },
+
   pain: {
     eyebrow: '// Herkenbaar?',
     titleBefore: 'Je hebt een idee. ',

@@ -37,3 +37,50 @@ export const SERVICE_BLOCKS = [
   { key: 'Automation', icon: 'automation', color: '#FFB400' },
   { key: 'AI agent', icon: 'ai', color: '#16A34A' },
 ];
+
+/**
+ * Clients and partners shown in the "trusted by" strip.
+ * `review` is optional and must be a real quote from that partner: { nl, en }.
+ */
+export const PARTNERS = [
+  {
+    key: 'sololegends',
+    name: 'SoloLegends',
+    logo: '/partners/sololegends.webp',
+    url: 'https://www.youtube.com/@sololegends8869',
+    color: '#FF0055',
+    tag: { nl: 'YouTube & Minecraft', en: 'YouTube & Minecraft' },
+  },
+  {
+    key: 'patroxwarez',
+    name: 'PatroxWarez',
+    logo: '/partners/patroxwarez.webp',
+    url: 'https://www.youtube.com/@PatroxWarezOficial',
+    color: '#1E90FF',
+    tag: { nl: 'YouTube', en: 'YouTube' },
+  },
+  {
+    key: 'zoutepopcorn',
+    name: 'ZoutePopcorn',
+    logo: '/partners/zoutepopcorn.webp',
+    url: 'https://www.youtube.com/@ZoutePopcorn',
+    color: '#FFD600',
+    tag: { nl: 'YouTube', en: 'YouTube' },
+  },
+  {
+    key: 'turtlemc',
+    name: 'TurtleMC',
+    logo: null,
+    url: null,
+    color: '#22C55E',
+    tag: { nl: 'Minecraft-netwerk', en: 'Minecraft network' },
+  },
+  {
+    key: 'drivin2solutions',
+    name: 'Drivin2Solutions',
+    logo: '/partners/drivin2solutions.webp',
+    url: 'https://driven2solutions.nl',
+    color: '#2563EB',
+    tag: { nl: 'Rijschoolplatform', en: 'Driving school platform' },
+  },
+];

@@ -56,6 +56,12 @@ export const en = {
     'GAMES',
   ],
 
+  partners: {
+    eyebrow: '// Trusted by',
+    title: 'Partners who build with me',
+    hint: 'Hover a logo to pause, click to visit.',
+  },
+
   pain: {
     eyebrow: '// Sound familiar?',
     titleBefore: 'You have an idea. ',

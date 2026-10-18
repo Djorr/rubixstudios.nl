@@ -2,6 +2,7 @@ import Seo from '@/components/Seo';
 import RubixNav from '@/components/RubixNav';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
+import Partners from '@/components/Partners';
 import PainPoints from '@/components/PainPoints';
 import Services from '@/components/Services';
 import Showcase from '@/components/Showcase';
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <Partners />
         <PainPoints />
         <Services />
         <Showcase />
