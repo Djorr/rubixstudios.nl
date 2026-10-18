@@ -70,7 +70,6 @@ export const PARTNERS = [
   {
     key: 'turtlemc',
     name: 'TurtleMC',
-    // Still frame from the TurtleMC trailer until the real logo is available.
     logo: '/partners/turtlemc.webp',
     url: null,
     color: '#22C55E',
