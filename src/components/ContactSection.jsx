@@ -16,7 +16,8 @@ import {
   X,
 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { useT } from '@/lib/i18n';
+import CallPicker, { formatCall } from '@/components/CallPicker';
+import { useI18n } from '@/lib/i18n';
 import { CONTACT_EMAIL, SERVICE_BLOCKS } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -37,8 +38,13 @@ async function notifyStudio(lead) {
     await base44.integrations.Core.SendEmail({
       to: CONTACT_EMAIL,
       from_name: 'Rubix Studios website',
-      subject: `New project request — ${lead.first_name} ${lead.last_name}`,
+      subject: lead.call_label
+        ? `Call-verzoek ${lead.call_label} — ${lead.first_name} ${lead.last_name}`
+        : `New project request — ${lead.first_name} ${lead.last_name}`,
       body: [
+        ...(lead.call_label
+          ? [`Gevraagde call: ${lead.call_label} (Nederlandse tijd) — nog bevestigen per mail aan ${lead.email}`, '']
+          : []),
         `Name: ${lead.first_name} ${lead.last_name}`,
         `E-mail: ${lead.email}`,
         `Phone: ${lead.phone || '—'}`,
@@ -54,7 +60,8 @@ async function notifyStudio(lead) {
 }
 
 export default function ContactSection() {
-  const t = useT();
+  const { lang, t } = useI18n();
+  const [call, setCall] = useState({ day: '', time: '' });
   const [selected, setSelected] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [file, setFile] = useState(null);
@@ -77,9 +84,15 @@ export default function ContactSection() {
         const up = await base44.integrations.Core.UploadFile({ file });
         file_url = up.file_url;
       }
-      const lead = { ...form, services: selected, file_url };
+      const callLabel = call.day && call.time ? formatCall(call, 'nl') : '';
+      const lead = {
+        ...form,
+        services: selected,
+        file_url,
+        ...(callLabel ? { call_requested: `${call.day} ${call.time}` } : {}),
+      };
       await base44.entities.Lead.create(lead);
-      await notifyStudio(lead);
+      await notifyStudio({ ...lead, call_label: callLabel });
       setStatus('success');
     } catch {
       setError(t.contact.errorGeneric);
@@ -95,13 +108,18 @@ export default function ContactSection() {
             <Check size={40} />
           </motion.div>
           <h2 className="mt-6 font-display font-extrabold text-4xl text-white">{t.contact.successTitle}</h2>
-          <p className="mt-3 text-white/60 text-lg">{t.contact.successBody(form.first_name, form.email)}</p>
+          <p className="mt-3 text-white/60 text-lg">
+            {call.day && call.time
+              ? t.contact.call.success(form.first_name, formatCall(call, lang), form.email)
+              : t.contact.successBody(form.first_name, form.email)}
+          </p>
           <button
             onClick={() => {
               setStatus('idle');
               setSelected([]);
               setForm(EMPTY_FORM);
               setFile(null);
+              setCall({ day: '', time: '' });
             }}
             className="mt-8 inline-flex items-center gap-2 rounded-xl card-dark px-6 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
           >
@@ -210,6 +228,10 @@ export default function ContactSection() {
                 </label>
               )}
             </Field>
+          </div>
+
+          <div className="mt-6">
+            <CallPicker value={call} onChange={setCall} />
           </div>
 
           {error && <p className="mt-4 text-sm text-[#FF0055] font-mono-tech">{error}</p>}

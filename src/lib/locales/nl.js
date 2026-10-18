@@ -219,6 +219,15 @@ export const nl = {
       message: 'Vertel wat je wilt laten bouwen of automatiseren…',
       upload: 'Klik om een bestand te kiezen',
     },
+    call: {
+      title: 'Plan direct een kennismakingscall',
+      lead: 'Kies een dag en tijd die jou uitkomt (optioneel). Ik bevestig de call per mail.',
+      note: 'Geen moment gekozen? Dan neem ik per mail contact op om iets te plannen.',
+      chosen: (when) => `Gekozen: ${when}. Na het versturen bevestig ik dit per mail.`,
+      clear: 'Wissen',
+      success: (name, when, email) =>
+        `Bedankt ${name}! Je verzoek voor een call op ${when} is verstuurd. Ik bevestig het zo snel mogelijk via ${email}.`,
+    },
     submit: 'Verstuur mijn idee',
     sending: 'Bezig met versturen…',
     errorRequired: 'Vul voor- en achternaam, e-mail en je idee in.',

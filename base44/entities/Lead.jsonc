@@ -36,6 +36,10 @@
         "type": "string"
       }
     },
+    "call_requested": {
+      "type": "string",
+      "description": "Optional intro-call slot the requester picked, as 'YYYY-MM-DD HH:mm' Dutch time. Still needs confirming by e-mail."
+    },
     "file_url": {
       "type": "string",
       "description": "URL of an optional PDF or Word document describing the idea."

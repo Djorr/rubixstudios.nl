@@ -219,6 +219,15 @@ export const en = {
       message: 'Tell me what you want built or automated…',
       upload: 'Click to choose a file',
     },
+    call: {
+      title: 'Book an intro call right away',
+      lead: 'Pick a day and time that suits you (optional). I will confirm the call by e-mail.',
+      note: 'No time picked? Then I will e-mail you to plan one.',
+      chosen: (when) => `Picked: ${when}. After sending, I will confirm it by e-mail.`,
+      clear: 'Clear',
+      success: (name, when, email) =>
+        `Thanks ${name}! Your request for a call on ${when} has been sent. I will confirm it as soon as possible via ${email}.`,
+    },
     submit: 'Send my idea',
     sending: 'Sending…',
     errorRequired: 'Please fill in your first and last name, e-mail and idea.',
