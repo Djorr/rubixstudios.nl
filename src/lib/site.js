@@ -5,6 +5,10 @@ export const LOGO_URL =
 
 export const CONTACT_EMAIL = 'contact@rubixstudios.nl';
 
+// Where contact-form notifications are sent. Temporarily a separate inbox;
+// set back to CONTACT_EMAIL when contact@rubixstudios.nl should receive them again.
+export const LEAD_INBOX = 'kifzsolutions@gmail.com';
+
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/70387745';
 
 export const GITHUB_URL = 'https://github.com/djorr';

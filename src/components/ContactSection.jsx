@@ -18,7 +18,7 @@ import {
 import { base44 } from '@/api/base44Client';
 import CallPicker, { formatCall } from '@/components/CallPicker';
 import { useI18n } from '@/lib/i18n';
-import { CONTACT_EMAIL, SERVICE_BLOCKS } from '@/lib/site';
+import { CONTACT_EMAIL, LEAD_INBOX, SERVICE_BLOCKS } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const ICONS = {
@@ -36,7 +36,7 @@ const EMPTY_FORM = { first_name: '', last_name: '', email: '', phone: '', messag
 async function notifyStudio(lead) {
   try {
     await base44.integrations.Core.SendEmail({
-      to: CONTACT_EMAIL,
+      to: LEAD_INBOX,
       from_name: 'Rubix Studios website',
       subject: lead.call_label
         ? `Call-verzoek ${lead.call_label}: ${lead.first_name} ${lead.last_name}`
