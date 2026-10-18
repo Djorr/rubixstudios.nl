@@ -165,6 +165,12 @@ export const en = {
     next: 'Next image',
   },
 
+  reviews: {
+    eyebrow: '// What clients say',
+    titleBefore: 'In their ',
+    titleGradient: 'own words.',
+  },
+
   founder: {
     eyebrow: '// Behind Rubix Studios',
     titleBefore: 'Hi, I’m La‑Shawn. Everyone knows me as ',

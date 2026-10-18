@@ -7,6 +7,7 @@ import PainPoints from '@/components/PainPoints';
 import Services from '@/components/Services';
 import Showcase from '@/components/Showcase';
 import Founder from '@/components/Founder';
+import Testimonials from '@/components/Testimonials';
 import Process from '@/components/Process';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -23,6 +24,7 @@ export default function Home() {
         <Partners />
         <Services />
         <Showcase />
+        <Testimonials />
         <Founder />
         <Process />
         <ContactSection />

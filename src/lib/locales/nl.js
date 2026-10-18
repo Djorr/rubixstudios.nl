@@ -165,6 +165,12 @@ export const nl = {
     next: 'Volgende afbeelding',
   },
 
+  reviews: {
+    eyebrow: '// Wat klanten zeggen',
+    titleBefore: 'In hun ',
+    titleGradient: 'eigen woorden.',
+  },
+
   founder: {
     eyebrow: '// Achter Rubix Studios',
     titleBefore: 'Hoi, ik ben La‑Shawn. Iedereen kent me als ',

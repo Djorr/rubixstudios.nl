@@ -88,3 +88,43 @@ export const PARTNERS = [
     tag: { nl: 'Rijschoolplatform', en: 'Driving school platform' },
   },
 ];
+
+/**
+ * Client reviews for the landing page. Wording is drafted from what each client said;
+ * set `approved: true` only after that client has read and approved their quote.
+ */
+export const TESTIMONIALS = [
+  {
+    key: 'bugss',
+    name: 'Bugss',
+    role: { nl: 'Eigenaar, CashVille', en: 'Owner, CashVille' },
+    logo: null,
+    approved: false,
+    quote: {
+      en: 'I came to Djorr with an idea, and within three days there was already something standing. It looked so good I couldn’t believe my eyes. He built all of CashVille in two weeks, something I expected to take months, if not years. After all these years of working together he keeps getting better. He really knows what he’s doing, and we’re incredibly happy with him.',
+      nl: 'Ik kwam bij Djorr met een idee en binnen drie dagen stond er al iets. Het zag er zo goed uit dat ik mijn ogen niet kon geloven. Hij heeft heel CashVille in twee weken neergezet, iets waarvan ik dacht dat het maanden, zo niet jaren zou duren. Na al die jaren samenwerken wordt hij nog steeds beter. Hij weet echt wat hij doet en we zijn ontzettend blij met hem.',
+    },
+  },
+  {
+    key: 'sololegends',
+    name: 'SoloLegends',
+    role: { nl: 'YouTube-creator', en: 'YouTube creator' },
+    logo: '/partners/sololegends.webp',
+    approved: false,
+    quote: {
+      en: 'Holy damn, I didn’t know this was even possible.',
+      nl: 'Holy damn, ik wist niet eens dat dit mogelijk was.',
+    },
+  },
+  {
+    key: 'bart',
+    name: 'Bart',
+    role: { nl: 'ZoutePopcorn', en: 'ZoutePopcorn' },
+    logo: '/partners/zoutepopcorn.webp',
+    approved: false,
+    quote: {
+      en: 'Djorr started with us as a system administrator, not a developer, but he was full of creative ideas. Waiting on developers took too long, so he decided to learn it himself. It wasn’t easy: plenty of ups and downs, and plenty of people telling him he’d never make it. Look at him now. He has built so much great work, and you can see how much he enjoys it.',
+      nl: 'Djorr begon bij ons als systeembeheerder, niet als developer, maar hij zat vol creatieve ideeën. Wachten op developers duurde te lang, dus besloot hij het zelf te leren. Dat ging niet vanzelf: veel ups en downs, en genoeg mensen die zeiden dat het hem nooit zou lukken. Kijk hem nu. Hij heeft zoveel vets gebouwd, en je ziet hoeveel plezier hij erin heeft.',
+    },
+  },
+];
