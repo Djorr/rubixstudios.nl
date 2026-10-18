@@ -97,7 +97,7 @@ export const TESTIMONIALS = [
   {
     key: 'bugss',
     name: 'Bugss',
-    role: { nl: 'Eigenaar, CashVille', en: 'Owner, CashVille' },
+    role: { nl: 'Eigenaar van CashVille', en: 'Owner of CashVille' },
     logo: '/partners/cashville.webp',
     approved: true,
     quote: {
@@ -107,9 +107,9 @@ export const TESTIMONIALS = [
   },
   {
     key: 'sololegends',
-    name: 'SoloLegends',
-    role: { nl: 'YouTube-creator', en: 'YouTube creator' },
-    logo: '/partners/sololegends.webp',
+    name: 'PatroxWarez',
+    role: { nl: 'Eigenaar van SoloLegends · YouTube-creator', en: 'Owner of SoloLegends · YouTube creator' },
+    logo: '/partners/patroxwarez.webp',
     approved: true,
     quote: {
       en: 'It started with ChunkHoppers, a plugin Djorr built: hoppers that pick up every item in a chunk. It worked so well that I asked him to work for me and build abilities for my server. He made one after another, like a grenade you throw that, in a set radius, turns everyone invisible, lets them deal extra damage to each other or sets them on fire. Holy damn, I didn’t know this was even possible in Minecraft.',
@@ -119,7 +119,7 @@ export const TESTIMONIALS = [
   {
     key: 'bart',
     name: 'Bart',
-    role: { nl: 'ZoutePopcorn', en: 'ZoutePopcorn' },
+    role: { nl: 'Eigenaar van ZoutePopcorn · YouTube-creator', en: 'Owner of ZoutePopcorn · YouTube creator' },
     logo: '/partners/zoutepopcorn.webp',
     approved: true,
     quote: {
