@@ -1,4 +1,4 @@
-# Rubix Studios — https://rubixstudios.nl
+# Rubix Studios: https://rubixstudios.nl
 User-agent: *
 Allow: /
 

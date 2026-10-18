@@ -29,6 +29,7 @@ export default function Founder() {
                 <div className="mt-5 flex items-center justify-between gap-3">
                   <div>
                     <div className="font-display font-extrabold text-2xl text-white">{FOUNDER.name}</div>
+                    <div className="font-mono-tech text-xs text-white/50">{FOUNDER.realName}</div>
                     <div className="font-mono-tech text-xs uppercase tracking-wider text-[#FF4D85]">{f.role}</div>
                   </div>
                   <a
@@ -55,7 +56,7 @@ export default function Founder() {
               <p key={para.slice(0, 24)} className="mt-5 text-white/65 text-lg leading-relaxed">{para}</p>
             ))}
 
-            <dl className="mt-8 grid grid-cols-3 gap-3">
+            <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {f.facts.map((fact) => (
                 <div key={fact.label} className="card-dark rounded-2xl p-4">
                   <dd className="font-display font-extrabold text-2xl sm:text-3xl text-white">{fact.value}</dd>
@@ -64,7 +65,19 @@ export default function Founder() {
               ))}
             </dl>
 
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <p className="mt-3 font-mono-tech text-[11px] text-white/40">{f.factsNote}</p>
+
+            <div className="mt-8 font-mono-tech text-[10px] uppercase tracking-widest text-white/40">{f.languagesTitle}</div>
+            <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {f.languages.map((l) => (
+                <li key={l.name} className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2">
+                  <span className="font-mono-tech text-xs font-bold text-white">{l.name}</span>
+                  <span className="font-mono-tech text-[11px] text-white/45">{f.repos(l.repos)}</span>
+                </li>
+              ))}
+            </ul>
+
+            <ul className="mt-4 flex flex-wrap gap-2">
               {f.stack.map((s) => (
                 <li key={s} className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono-tech text-xs text-white/75">{s}</li>
               ))}

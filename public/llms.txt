@@ -1,55 +1,48 @@
 # Rubix Studios
 
-> Rubix Studios is a Dutch SaaS studio. We design, build and run our own software
-> products, and we build them for other companies: licensing platforms, web
-> applications, Discord bots, Minecraft plugins and automation.
+> Rubix Studios is a Dutch one-person software studio run by La-Shawn (Djorr), founder and
+> software engineer. It builds custom Discord bots, Minecraft servers, plugins,
+> launchers and clients, integrations, AI and LLM solutions, automation, websites
+> and SaaS platforms.
 
 The site is available in English (default) and Dutch. Contact runs through a form
-on the homepage and by e-mail; nothing is paid for on this site — a request leads
-to a call.
+on the homepage and by e-mail. Visitors can request an intro call at a time that
+suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
-## Who we are
+## Who
 
-Three owners, all developers:
+- **La-Shawn, known as Djorr**: founder and software engineer. Programming since 2017, starting with
+  Minecraft plugins, then websites, Discord bots, games and now AI and complete software.
+  GitHub: https://github.com/djorr
 
-- **La-Shawn** — co-owner, IT and fullstack developer. Builds and runs Bloom Cloud,
-  co-built MatrixPearls, and handles PR and support.
-  LinkedIn: https://www.linkedin.com/in/la-shawn-p-671a63131/
-- **Jaimy** — co-owner, fullstack developer and competitive athlete. Co-built MatrixPearls.
-  LinkedIn: https://www.linkedin.com/in/jaimy-putter-845659181/
-- **Thomas** — co-owner, fullstack developer. Built Stairoids.
-  LinkedIn: https://www.linkedin.com/in/thomas-berrens-4698141a4/
+## Selected work
 
-We met on a Minecraft server and started with plugins and gamemodes, then server
-websites and webstores, then Discord bots, then lead-generation sites and a
-Minecraft statistics platform. Today we build and run SaaS products.
+- **CashVille**: a complete Dutch roleplay server in Minecraft ("GTA in Minecraft"),
+  with its own launcher, client, resource pack, police, phone, banking, casino and vehicles.
+- **BioVerse**: a community Discord bot for a server with 60,000+ members, built around
+  pixel-art avatars and profiles.
+- **Bloom Cloud**: a software licensing platform with a Discord bot.
+- **MatrixPearls**: an ender pearl reliability system with a 3D replay web panel.
+- **Drivin2Solutions**: an all-in-one platform for driving schools (https://driven2solutions.nl).
+- **TurtleMC, Kunai, SwiftPvP**: plugins and cores for HCF/UHCF networks.
+- **MT-Grinding, Linguify, Billify, Dynamic Shop**: Minecraft server plugins.
+- **Invitree, DM Request**: Discord bots.
 
-## Products we run
-
-- **Bloom Cloud** (https://bloomcloud.pro/) — live. Cloud infrastructure for software
-  licensing, built for developers: issue, validate, activate, suspend and revoke licence
-  keys (hardware-locked, time-limited or lifetime), sell through a storefront, and wire it
-  up through a REST API, webhooks and a Discord bot. Team roles and analytics included.
-  Its users build Minecraft plugins, desktop apps, games, Discord bots, web apps and
-  developer tools. No VPS and no server setup required.
-- **MatrixPearls** (https://www.matrixpearls.com/) — in development. An ender pearl
-  reliability system for Minecraft servers: a plugin that simulates every throw so
-  landings are predictable, plus a web panel that replays each throw as a 3D scene.
-  Supports Minecraft 1.7 through 1.21.
-- **Stairoids** (https://www.stairoids.com/) — live. A lead-generation business.
+All projects with screenshots: https://rubixstudios.nl/work
 
 ## Services
 
-- SaaS platforms — multi-tenant products with billing, licensing, dashboards and a public API
-- Web apps and websites
-- Discord bots — sync, slash commands, permissions, payments
-- Game development — Minecraft plugins and gamemodes, 1.7 up to the latest release
-- Automation — invoices, e-mails, hand-offs
-- AI agents — wired into the systems a company already uses
+- Discord bots: tickets, moderation, verification, economy, role sync, payments
+- Minecraft and games: plugins, gamemodes, servers, launchers, clients, resource packs
+- AI and LLM solutions: agents and chatbots wired into existing tools
+- Automation: invoices, e-mails, reports, hand-offs
+- Integrations and APIs
+- Software and web apps
 
 ## Pages
 
 - Homepage: https://rubixstudios.nl/
+- All work: https://rubixstudios.nl/work
 - Terms and conditions: https://rubixstudios.nl/algemene-voorwaarden
 - Privacy policy: https://rubixstudios.nl/privacybeleid
 
@@ -57,4 +50,4 @@ Minecraft statistics platform. Today we build and run SaaS products.
 
 - E-mail: contact@rubixstudios.nl
 - LinkedIn: https://www.linkedin.com/company/70387745
-- Hours: Monday to Friday, 09:00–17:00 (Europe/Amsterdam)
+- Hours: Monday to Friday, 09:00-17:00 (Europe/Amsterdam)

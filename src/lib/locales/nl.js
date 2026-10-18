@@ -24,7 +24,7 @@ export const nl = {
     line1: 'Jij hebt het idee.',
     lineGradient: 'Rubix Studios',
     line2: 'bouwt het.',
-    lead: 'Discord bots, Minecraft-servers, integraties, AI-automatisering en complete software. Eén developer, direct contact, geen bureau-tarieven — en alles naar het volgende level.',
+    lead: 'Discord bots, Minecraft-servers, integraties, AI-automatisering en complete software. Eén developer, direct contact, geen bureau-tarieven, en alles naar het volgende level.',
     ctaPrimary: 'Vertel je idee',
     ctaSecondary: 'Bekijk projecten',
     stats: [
@@ -88,13 +88,13 @@ export const nl = {
       },
     },
     turnTitle: 'Daar is Rubix Studios voor.',
-    turnBody: 'Eén developer die meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live — en daarna blijf ik bereikbaar.',
+    turnBody: 'Eén developer die meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live, en daarna blijf ik bereikbaar.',
     turnCta: 'Zo help ik je',
   },
 
   services: {
     eyebrow: '// Wat ik bouw',
-    titleBefore: 'Van Discord tot AI — ',
+    titleBefore: 'Van Discord tot AI: ',
     titleGradient: 'ik bouw het voor je.',
     lead: 'Geen standaardpakketjes. Alles op maat, gebouwd voor jouw community, server of bedrijf.',
     more: 'Bespreek dit →',
@@ -114,7 +114,7 @@ export const nl = {
       ai: {
         title: 'AI & LLM-oplossingen',
         tag: 'AI',
-        desc: 'AI-agents en chatbots die jouw kennis kennen, vragen beantwoorden en werk uit handen nemen — in jouw toon.',
+        desc: 'AI-agents en chatbots die jouw kennis kennen, vragen beantwoorden en werk uit handen nemen, in jouw toon.',
         bullets: ['AI-agents & chatbots', 'LLM-koppelingen (GPT, Claude)', 'Slimme support'],
       },
       automation: {
@@ -161,19 +161,34 @@ export const nl = {
 
   founder: {
     eyebrow: '// Achter Rubix Studios',
-    titleBefore: 'Hoi, ik ben ',
+    titleBefore: 'Hoi, ik ben La‑Shawn. Iedereen kent me als ',
     titleGradient: 'Djorr.',
     role: 'Founder & Software Engineer',
     bio: [
-      'Rubix Studios, dat ben ik. Ik programmeer sinds 2017 en begon — zoals zoveel developers — met Minecraft-plugins. Daarna kwamen websites, Discord bots, games in Java, C# en Python, en nu AI en complete software.',
+      'Rubix Studios, dat ben ik. Ik programmeer sinds 2017 en begon, zoals zoveel developers, met Minecraft-plugins. Daarna kwamen websites, Discord bots, games, launchers en nu AI en complete software.',
       'Geen accountmanagers, geen tussenlagen. Je praat direct met degene die jouw project bouwt. Dat houdt het snel, eerlijk en betaalbaar.',
     ],
     facts: [
       { value: '2017', label: 'Eerste commit' },
-      { value: '25+', label: 'Publieke repo’s' },
-      { value: 'NL', label: 'Gevestigd in' },
+      { value: '215', label: 'Repo’s op GitHub' },
+      { value: '178', label: 'Privé (klantwerk)' },
+      { value: '10', label: 'Organisaties' },
     ],
-    stack: ['Java', 'JavaScript', 'TypeScript', 'C#', 'Python', 'PHP', 'React', 'Node.js', 'Discord.js', 'Spigot/Paper', 'LLM’s'],
+    factsNote: '37 publieke en 178 privé-repo’s, inclusief alle organisaties. De meeste projecten zijn voor klanten en daarom niet openbaar.',
+    languagesTitle: 'Talen in mijn repo’s',
+    repos: (n) => `${n} repo${n === 1 ? '' : '’s'}`,
+    languages: [
+      { name: 'Java', repos: 101 },
+      { name: 'JavaScript', repos: 31 },
+      { name: 'TypeScript', repos: 18 },
+      { name: 'Python', repos: 8 },
+      { name: 'Vue', repos: 4 },
+      { name: 'PHP', repos: 3 },
+      { name: 'C#', repos: 2 },
+      { name: 'Kotlin', repos: 1 },
+      { name: 'Lua', repos: 1 },
+    ],
+    stack: ['React', 'Node.js', 'Next.js', 'Discord.js', 'Spigot/Paper', 'Fabric', 'Tauri', 'Docker', 'MySQL', 'PostgreSQL', 'LLM’s'],
     github: 'Bekijk mijn GitHub',
   },
 
@@ -193,7 +208,7 @@ export const nl = {
     eyebrow: '// Contact',
     titleBefore: 'Klaar voor het ',
     titleGradient: 'volgende level?',
-    lead: 'Kies wat je nodig hebt, vertel over je idee en ik reageer binnen 24 uur. Vrijblijvend — hier wordt niets afgerekend.',
+    lead: 'Kies wat je nodig hebt, vertel over je idee en ik reageer binnen 24 uur. Vrijblijvend, hier wordt niets afgerekend.',
     mailDirect: 'Of mail direct naar',
     blocks: {
       'SaaS platform': 'Software / SaaS',
@@ -241,7 +256,7 @@ export const nl = {
     navTitle: 'Navigatie',
     reachTitle: 'Bereikbaar',
     days: 'Maandag t/m vrijdag',
-    hours: '09:00 – 17:00',
+    hours: '09:00 - 17:00',
     followTitle: 'Volg Rubix Studios',
     cta: 'Start je project →',
     terms: 'Algemene voorwaarden',
@@ -251,20 +266,20 @@ export const nl = {
 
   seo: {
     home: {
-      title: 'Rubix Studios — Discord bots, Minecraft, AI & software op maat',
+      title: 'Rubix Studios | Discord bots, Minecraft, AI & software op maat',
       description:
         'Rubix Studios bouwt Discord bots, Minecraft-plugins en -clients, integraties, AI/LLM-oplossingen, automatisering en software op maat. Eén developer, direct contact, eerlijke prijzen.',
     },
     work: {
-      title: 'Al het werk — Rubix Studios',
+      title: 'Al het werk | Rubix Studios',
       description: 'Alle projecten van Rubix Studios met echte screenshots: Minecraft-servers en plugins, Discord bots, websites en platforms.',
     },
     terms: {
-      title: 'Algemene voorwaarden — Rubix Studios',
+      title: 'Algemene voorwaarden | Rubix Studios',
       description: 'De algemene voorwaarden die gelden voor elke offerte, aanbieding en overeenkomst met Rubix Studios.',
     },
     privacy: {
-      title: 'Privacybeleid — Rubix Studios',
+      title: 'Privacybeleid | Rubix Studios',
       description: 'Hoe Rubix Studios de persoonsgegevens uit het contactformulier verzamelt, gebruikt en beschermt.',
     },
   },

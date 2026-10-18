@@ -239,11 +239,11 @@ export const PROJECTS = [
     title: 'MatrixPearls',
     category: 'minecraft',
     tag: { nl: 'Plugin + 3D-webpanel', en: 'Plugin + 3D web panel' },
-    period: '2020 – 2026',
+    period: '2020 - 2026',
     color: '#A855F7',
     summary: {
-      nl: 'Een betrouwbaarheidssysteem voor enderpearls (1.7 – 1.20.4). Elke worp wordt opgeslagen als 3D-scène die je terugkijkt in het webpanel, inclusief wat de plugin besliste en waarom.',
-      en: 'An ender pearl reliability system (1.7 – 1.20.4). Every throw is stored as a 3D scene you replay in the web panel, including what the plugin decided and why.',
+      nl: 'Een betrouwbaarheidssysteem voor enderpearls (1.7 - 1.20.4). Elke worp wordt opgeslagen als 3D-scène die je terugkijkt in het webpanel, inclusief wat de plugin besliste en waarom.',
+      en: 'An ender pearl reliability system (1.7 - 1.20.4). Every throw is stored as a 3D scene you replay in the web panel, including what the plugin decided and why.',
     },
     stack: ['Java', 'Nuxt', 'Three.js', 'Docker'],
     images: [
@@ -260,7 +260,7 @@ export const PROJECTS = [
     title: 'TurtleMC',
     category: 'minecraft',
     tag: { nl: 'OP UHCF-netwerk', en: 'OP UHCF network' },
-    period: '2021 – 2023',
+    period: '2021 - 2023',
     color: '#22C55E',
     summary: {
       nl: 'Twee jaar lang de plugins voor TurtleMC: de Spartacus-core, custom enchants, crates, lobby, tutorialserver, anti-VPN en een Discord-ticketbot.',
@@ -426,7 +426,7 @@ export const PROJECTS = [
     title: { nl: 'Kunai, SwiftPvP & UHCF', en: 'Kunai, SwiftPvP & UHCF' },
     category: 'minecraft',
     tag: { nl: 'HCF-netwerken', en: 'HCF networks' },
-    period: '2020 – 2023',
+    period: '2020 - 2023',
     color: '#EF4444',
     summary: {
       nl: 'UHCF-cores, queues, lobby’s en add-ons voor Kunai Network, SwiftPvP en moderne Lazarus-servers.',

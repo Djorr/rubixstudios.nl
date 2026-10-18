@@ -24,7 +24,7 @@ export const en = {
     line1: 'You have the idea.',
     lineGradient: 'Rubix Studios',
     line2: 'builds it.',
-    lead: 'Discord bots, Minecraft servers, integrations, AI automation and complete software. One developer, direct contact, no agency rates — and everything taken to the next level.',
+    lead: 'Discord bots, Minecraft servers, integrations, AI automation and complete software. One developer, direct contact, no agency rates, and everything taken to the next level.',
     ctaPrimary: 'Tell me your idea',
     ctaSecondary: 'See the work',
     stats: [
@@ -88,13 +88,13 @@ export const en = {
       },
     },
     turnTitle: 'That’s what Rubix Studios is for.',
-    turnBody: 'One developer who thinks along, tells you honestly what it costs and just builds it. From idea to live — and I stay reachable afterwards.',
+    turnBody: 'One developer who thinks along, tells you honestly what it costs and just builds it. From idea to live, and I stay reachable afterwards.',
     turnCta: 'How I help',
   },
 
   services: {
     eyebrow: '// What I build',
-    titleBefore: 'From Discord to AI — ',
+    titleBefore: 'From Discord to AI: ',
     titleGradient: 'I build it for you.',
     lead: 'No off-the-shelf packages. Everything custom, built for your community, server or business.',
     more: 'Discuss this →',
@@ -114,7 +114,7 @@ export const en = {
       ai: {
         title: 'AI & LLM solutions',
         tag: 'AI',
-        desc: 'AI agents and chatbots that know your knowledge, answer questions and take work off your plate — in your tone.',
+        desc: 'AI agents and chatbots that know your knowledge, answer questions and take work off your plate, in your tone.',
         bullets: ['AI agents & chatbots', 'LLM integrations (GPT, Claude)', 'Smart support'],
       },
       automation: {
@@ -161,19 +161,34 @@ export const en = {
 
   founder: {
     eyebrow: '// Behind Rubix Studios',
-    titleBefore: 'Hi, I’m ',
+    titleBefore: 'Hi, I’m La‑Shawn. Everyone knows me as ',
     titleGradient: 'Djorr.',
     role: 'Founder & Software Engineer',
     bio: [
-      'Rubix Studios is me. I’ve been programming since 2017 and started — like so many developers — with Minecraft plugins. Then came websites, Discord bots, games in Java, C# and Python, and now AI and complete software.',
+      'Rubix Studios is me. I’ve been programming since 2017 and started, like so many developers, with Minecraft plugins. Then came websites, Discord bots, games, launchers and now AI and complete software.',
       'No account managers, no middle layers. You talk directly to the person building your project. That keeps it fast, honest and affordable.',
     ],
     facts: [
       { value: '2017', label: 'First commit' },
-      { value: '25+', label: 'Public repos' },
-      { value: 'NL', label: 'Based in' },
+      { value: '215', label: 'Repos on GitHub' },
+      { value: '178', label: 'Private (client work)' },
+      { value: '10', label: 'Organisations' },
     ],
-    stack: ['Java', 'JavaScript', 'TypeScript', 'C#', 'Python', 'PHP', 'React', 'Node.js', 'Discord.js', 'Spigot/Paper', 'LLMs'],
+    factsNote: '37 public and 178 private repos, including every organisation. Most projects are for clients and therefore not public.',
+    languagesTitle: 'Languages in my repos',
+    repos: (n) => `${n} repo${n === 1 ? '' : 's'}`,
+    languages: [
+      { name: 'Java', repos: 101 },
+      { name: 'JavaScript', repos: 31 },
+      { name: 'TypeScript', repos: 18 },
+      { name: 'Python', repos: 8 },
+      { name: 'Vue', repos: 4 },
+      { name: 'PHP', repos: 3 },
+      { name: 'C#', repos: 2 },
+      { name: 'Kotlin', repos: 1 },
+      { name: 'Lua', repos: 1 },
+    ],
+    stack: ['React', 'Node.js', 'Next.js', 'Discord.js', 'Spigot/Paper', 'Fabric', 'Tauri', 'Docker', 'MySQL', 'PostgreSQL', 'LLMs'],
     github: 'View my GitHub',
   },
 
@@ -193,7 +208,7 @@ export const en = {
     eyebrow: '// Contact',
     titleBefore: 'Ready for the ',
     titleGradient: 'next level?',
-    lead: 'Pick what you need, tell me about your idea and I’ll reply within 24 hours. No obligation — nothing is paid for here.',
+    lead: 'Pick what you need, tell me about your idea and I’ll reply within 24 hours. No obligation, nothing is paid for here.',
     mailDirect: 'Or mail directly at',
     blocks: {
       'SaaS platform': 'Software / SaaS',
@@ -241,7 +256,7 @@ export const en = {
     navTitle: 'Navigation',
     reachTitle: 'Reach me',
     days: 'Monday to Friday',
-    hours: '09:00 – 17:00',
+    hours: '09:00 - 17:00',
     followTitle: 'Follow Rubix Studios',
     cta: 'Start your project →',
     terms: 'Terms & conditions',
@@ -251,20 +266,20 @@ export const en = {
 
   seo: {
     home: {
-      title: 'Rubix Studios — Custom Discord bots, Minecraft, AI & software',
+      title: 'Rubix Studios | Custom Discord bots, Minecraft, AI & software',
       description:
         'Rubix Studios builds Discord bots, Minecraft plugins and clients, integrations, AI/LLM solutions, automation and custom software. One developer, direct contact, fair prices.',
     },
     work: {
-      title: 'All work — Rubix Studios',
+      title: 'All work | Rubix Studios',
       description: 'Every Rubix Studios project with real screenshots: Minecraft servers and plugins, Discord bots, websites and platforms.',
     },
     terms: {
-      title: 'Terms & Conditions — Rubix Studios',
+      title: 'Terms & Conditions | Rubix Studios',
       description: 'The terms and conditions that apply to every quote, offer and agreement with Rubix Studios.',
     },
     privacy: {
-      title: 'Privacy Policy — Rubix Studios',
+      title: 'Privacy Policy | Rubix Studios',
       description: 'How Rubix Studios collects, uses and protects the personal data you send through the contact form.',
     },
   },

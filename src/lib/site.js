@@ -20,6 +20,8 @@ export const NAV_LINKS = [
 /** Rubix Studios is a one-person studio. */
 export const FOUNDER = {
   name: 'Djorr',
+  // First name only, by request; Djorr is the nickname everyone uses.
+  realName: 'La-Shawn',
   github: GITHUB_URL,
   avatar: 'https://github.com/djorr.png',
   // First commit on GitHub; used for "years building" counters.

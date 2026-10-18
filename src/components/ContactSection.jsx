@@ -39,17 +39,17 @@ async function notifyStudio(lead) {
       to: CONTACT_EMAIL,
       from_name: 'Rubix Studios website',
       subject: lead.call_label
-        ? `Call-verzoek ${lead.call_label} — ${lead.first_name} ${lead.last_name}`
-        : `New project request — ${lead.first_name} ${lead.last_name}`,
+        ? `Call-verzoek ${lead.call_label}: ${lead.first_name} ${lead.last_name}`
+        : `New project request: ${lead.first_name} ${lead.last_name}`,
       body: [
         ...(lead.call_label
-          ? [`Gevraagde call: ${lead.call_label} (Nederlandse tijd) — nog bevestigen per mail aan ${lead.email}`, '']
+          ? [`Gevraagde call: ${lead.call_label} (Nederlandse tijd), nog bevestigen per mail aan ${lead.email}`, '']
           : []),
         `Name: ${lead.first_name} ${lead.last_name}`,
         `E-mail: ${lead.email}`,
-        `Phone: ${lead.phone || '—'}`,
-        `Services: ${lead.services.length ? lead.services.join(', ') : '—'}`,
-        `Attachment: ${lead.file_url || '—'}`,
+        `Phone: ${lead.phone || '-'}`,
+        `Services: ${lead.services.length ? lead.services.join(', ') : '-'}`,
+        `Attachment: ${lead.file_url || '-'}`,
         '',
         lead.message,
       ].join('\n'),
