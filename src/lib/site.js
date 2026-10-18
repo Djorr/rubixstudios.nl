@@ -98,7 +98,7 @@ export const TESTIMONIALS = [
     key: 'bugss',
     name: 'Bugss',
     role: { nl: 'Eigenaar, CashVille', en: 'Owner, CashVille' },
-    logo: null,
+    logo: '/partners/cashville.webp',
     approved: true,
     quote: {
       en: 'I came to Djorr with an idea, and within three days there was already something standing. It looked so good I couldn’t believe my eyes. He built all of CashVille in two weeks, something I expected to take months, if not years. After all these years of working together he keeps getting better. He really knows what he’s doing, and we’re incredibly happy with him.',
@@ -112,8 +112,8 @@ export const TESTIMONIALS = [
     logo: '/partners/sololegends.webp',
     approved: true,
     quote: {
-      en: 'Holy damn, I didn’t know this was even possible.',
-      nl: 'Holy damn, ik wist niet eens dat dit mogelijk was.',
+      en: 'It started with ChunkHoppers, a plugin Djorr built: hoppers that pick up every item in a chunk. It worked so well that I asked him to work for me and build abilities for my server. He made one after another, like a grenade you throw that, in a set radius, turns everyone invisible, lets them deal extra damage to each other or sets them on fire. Holy damn, I didn’t know this was even possible in Minecraft.',
+      nl: 'Het begon met ChunkHoppers, een plugin die Djorr had gemaakt: hoppers die alle items in een chunk oppakken. Dat werkte zo goed dat ik hem vroeg om voor mij te werken en abilities voor mijn server te bouwen. Hij maakte de ene na de andere, zoals een granaat die je gooit en die iedereen binnen een bepaalde radius onzichtbaar maakt, extra schade laat doen of in brand zet. Holy damn, ik wist niet eens dat dit mogelijk was in Minecraft.',
     },
   },
   {
