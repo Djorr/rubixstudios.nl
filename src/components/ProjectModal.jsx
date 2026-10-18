@@ -177,6 +177,12 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             </ul>
           )}
 
+          {project.note && (
+            <p className="mt-6 rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3 py-2 text-xs text-[#FCD34D]">
+              {pick(project.note, lang)}
+            </p>
+          )}
+
           <div className="mt-6 font-mono-tech text-[10px] uppercase tracking-widest text-white/40">{t.showcase.builtWith}</div>
           <ul className="mt-2 flex flex-wrap gap-2">
             {project.stack.map((s) => (

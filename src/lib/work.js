@@ -459,6 +459,50 @@ export const PROJECTS = [
     images: [],
   },
   {
+    key: 'daybreak',
+    commits: 214,
+    title: 'Daybreak Trader',
+    category: 'software',
+    tag: { nl: 'AI-tradingbot · MetaTrader 5', en: 'AI trading bot · MetaTrader 5' },
+    period: '2026',
+    color: '#F59E0B',
+    summary: {
+      nl: 'Een AI-tradingbot voor MetaTrader 5 die goud en crypto analyseert: een scanner met drie checks, een analyse per 15 minuten, nieuws en een vooruitblik. Signalen gaan live naar een Telegram-groep en een eigen web-app, met een member-site eromheen.',
+      en: 'An AI trading bot for MetaTrader 5 that analyses gold and crypto: a three-check scanner, a 15-minute analysis, news and an outlook. Signals go live to a Telegram group and its own web app, with a member site around it.',
+    },
+    highlights: {
+      nl: [
+        'Scanner: alleen advies als alle drie de checks dezelfde kant op wijzen',
+        'Telegram-signalen met entry, stop loss en drie take profits, die zichzelf bijwerken',
+        'Web-app met advies, grafiek met zones, vooruitblik en nieuwsanalyse',
+        'Harde veiligheidslimieten, noodstop en draait standaard op een demo-account',
+        'Member-site met invites, 2FA, abonnementen en een helpcentrum',
+        'Elke wijziging getest met walk-forward-backtests',
+      ],
+      en: [
+        'Scanner: advice only when all three checks point the same way',
+        'Telegram signals with entry, stop loss and three take profits that update themselves',
+        'Web app with advice, a chart with zones, an outlook and news analysis',
+        'Hard safety limits, an emergency stop, and a demo account by default',
+        'Member site with invites, 2FA, subscriptions and a help centre',
+        'Every change tested with walk-forward backtests',
+      ],
+    },
+    note: {
+      nl: 'Software-project. Geen financieel advies en geen beloofde resultaten.',
+      en: 'Software project. Not financial advice and no promised results.',
+    },
+    stack: ['Python', 'MetaTrader 5', 'FastAPI', 'SQLite', 'Telegram Bot API', 'Stripe'],
+    images: [
+      img('daybreak', 'app-advies', 'Web-app: één advies per markt', 'Web app: one piece of advice per market'),
+      img('daybreak', 'app-scanner', 'Scanner over alle markten', 'Scanner across all markets'),
+      img('daybreak', 'app-grafiek', 'Grafiek met EMA’s en zones', 'Chart with EMAs and zones'),
+      img('daybreak', 'app-nieuws', 'Vooruitblik en nieuwsanalyse', 'Outlook and news analysis'),
+      img('daybreak', 'site-hero', 'De member-site', 'The member site'),
+      img('daybreak', 'site-steps', 'Zo werkt het voor leden', 'How it works for members'),
+    ],
+  },
+  {
     key: 'drivin2solutions',
     commits: 342,
     url: 'https://driven2solutions.nl',
@@ -510,4 +554,4 @@ export const PROJECTS = [
 export const BY_COMMITS = [...PROJECTS].sort((a, b) => (b.commits || 0) - (a.commits || 0));
 
 /** The landing page shows these; the rest lives on /work. */
-export const LANDING_KEYS = ['crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'drivin2solutions', 'turtlemc', 'mt-grinding', 'ruyazo', 'invitree'];
+export const LANDING_KEYS = ['crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'drivin2solutions', 'turtlemc', 'mt-grinding', 'ruyazo', 'daybreak'];
