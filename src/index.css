@@ -171,3 +171,28 @@ html { scroll-behavior: smooth; }
   .marquee-track, .partners-track, .cube-spin, .float-a, .float-b, .float-c, .pulse-glow, .partners-track { animation: marquee 40s linear infinite; }
 .blink { animation: none; }
 }
+
+/*
+ * Phones: drop the large filter: blur() glows and backdrop blurs. iOS Safari runs out of
+ * GPU memory on them, which shows up as a white or very slow page. The solid fallbacks
+ * keep the same look without the cost.
+ */
+@media (max-width: 767px) {
+  .blur-\[100px\],
+  .blur-\[120px\],
+  .blur-\[140px\],
+  .blur-3xl,
+  .blur-2xl,
+  .blur-xl {
+    display: none !important;
+  }
+  .glass-dark,
+  .backdrop-blur,
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .glass-dark {
+    background: rgba(10, 10, 18, 0.96);
+  }
+}

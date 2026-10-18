@@ -11,6 +11,15 @@ export default function Hero() {
   return (
     <section id="top" className="relative isolate min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 sm:pb-20">
       <div className="absolute inset-0 -z-10 grid-bg-dark" />
+      {/* Phones get gradients instead of the blurred glows below (see index.css). */}
+      <div
+        className="absolute inset-0 -z-10 md:hidden"
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(circle at 0% 0%, rgba(255,0,85,0.28), transparent 55%), radial-gradient(circle at 100% 45%, rgba(30,144,255,0.22), transparent 55%), radial-gradient(circle at 30% 100%, rgba(0,194,168,0.16), transparent 55%)',
+        }}
+      />
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[#FF0055]/25 blur-[140px]" />
         <div className="absolute top-1/3 -right-40 h-[32rem] w-[32rem] rounded-full bg-[#1E90FF]/20 blur-[140px]" />

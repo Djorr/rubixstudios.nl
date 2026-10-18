@@ -14,16 +14,11 @@ import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const { authError, navigateToLogin } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
-  }
+  // Every route on this site is public, so render straight away instead of showing a
+  // spinner until the public-settings and auth checks finish (two round trips, slow on
+  // phones). Auth errors below still apply once those checks are done.
 
   // Handle authentication errors
   if (authError) {
