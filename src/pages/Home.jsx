@@ -18,9 +18,9 @@ export default function Home() {
       <RubixNav />
       <main>
         <Hero />
+        <PainPoints />
         <Marquee />
         <Partners />
-        <PainPoints />
         <Services />
         <Showcase />
         <Founder />
