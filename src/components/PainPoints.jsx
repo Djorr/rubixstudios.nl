@@ -1,14 +1,14 @@
 import { motion } from 'framer-motion';
-import { HelpCircle, Search, Euro, Ghost, Hand, BrainCircuit, ArrowDown } from 'lucide-react';
+import { HelpCircle, Hourglass, Globe, Euro, Ghost, CalendarX, ArrowRight } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 
 const ITEMS = [
+  { key: 'waiting', icon: Hourglass },
+  { key: 'none', icon: Globe },
   { key: 'start', icon: HelpCircle },
-  { key: 'search', icon: Search },
   { key: 'expensive', icon: Euro },
+  { key: 'slow', icon: CalendarX },
   { key: 'ghosted', icon: Ghost },
-  { key: 'manual', icon: Hand },
-  { key: 'ai', icon: BrainCircuit },
 ];
 
 export default function PainPoints() {
@@ -71,10 +71,10 @@ export default function PainPoints() {
               <p className="mt-3 text-white/65 text-base sm:text-lg max-w-2xl">{p.turnBody}</p>
             </div>
             <a
-              href="#diensten"
+              href="#contact"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-mono-tech text-sm font-bold text-[#07070D] hover:bg-white/90 transition-colors shrink-0"
             >
-              {p.turnCta} <ArrowDown size={16} />
+              {p.turnCta} <ArrowRight size={16} />
             </a>
           </div>
         </motion.div>

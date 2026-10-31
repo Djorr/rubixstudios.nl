@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import { useT } from '@/lib/i18n';
 
 const STEPS = [
-  { key: 'intro', n: '01', color: '#FF0055' },
-  { key: 'design', n: '02', color: '#FFB400' },
+  { key: 'call', n: '01', color: '#FF0055' },
+  { key: 'plan', n: '02', color: '#FFB400' },
   { key: 'build', n: '03', color: '#00C2A8' },
   { key: 'launch', n: '04', color: '#1E90FF' },
 ];

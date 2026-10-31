@@ -1,15 +1,15 @@
 import { motion } from 'framer-motion';
-import { Bot, Zap, Gamepad2, MessageSquareCode, Layers, Plug, Check } from 'lucide-react';
+import { Bot, Zap, Gamepad2, MessageSquareCode, Layers, Globe, Check } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 const SERVICES = [
-  { key: 'discord', icon: MessageSquareCode, color: '#5865F2', span: 'lg:col-span-2' },
+  { key: 'website', icon: Globe, color: '#FF0055', span: 'sm:col-span-2' },
+  { key: 'software', icon: Layers, color: '#1E90FF', span: '' },
+  { key: 'discord', icon: MessageSquareCode, color: '#5865F2', span: '' },
   { key: 'minecraft', icon: Gamepad2, color: '#32CD32', span: '' },
-  { key: 'ai', icon: Bot, color: '#FF0055', span: '' },
-  { key: 'automation', icon: Zap, color: '#FFB400', span: '' },
-  { key: 'integrations', icon: Plug, color: '#00C2A8', span: '' },
-  { key: 'software', icon: Layers, color: '#1E90FF', span: 'lg:col-span-3' },
+  { key: 'ai', icon: Bot, color: '#00C2A8', span: '' },
+  { key: 'automation', icon: Zap, color: '#FFB400', span: 'sm:col-span-2 lg:col-span-3' },
 ];
 
 export default function Services() {

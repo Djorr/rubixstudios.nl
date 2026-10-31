@@ -5,9 +5,12 @@ export const LOGO_URL =
 
 export const CONTACT_EMAIL = 'contact@rubixstudios.nl';
 
-// Where contact-form notifications are sent. Temporarily a separate inbox;
-// set back to CONTACT_EMAIL when contact@rubixstudios.nl should receive them again.
-export const LEAD_INBOX = 'kifzsolutions@gmail.com';
+// Where call requests from the contact form are sent.
+export const LEAD_INBOX = CONTACT_EMAIL;
+
+/** Promises made across the site; keep copy in the locales in sync with these. */
+export const DELIVERY_WEEKS = 2;
+export const CALL_MINUTES = '15-30';
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/70387745';
 
@@ -34,8 +37,8 @@ export const FOUNDER = {
 
 /** Canonical service keys stored on the Lead entity; labels are translated. */
 export const SERVICE_BLOCKS = [
-  { key: 'SaaS platform', icon: 'saas', color: '#FF0055' },
-  { key: 'Website', icon: 'web', color: '#00C2A8' },
+  { key: 'Website', icon: 'web', color: '#FF0055' },
+  { key: 'SaaS platform', icon: 'saas', color: '#00C2A8' },
   { key: 'Discord bot', icon: 'bot', color: '#5865F2' },
   { key: 'Game development', icon: 'game', color: '#1E90FF' },
   { key: 'Automation', icon: 'automation', color: '#FFB400' },

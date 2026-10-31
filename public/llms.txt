@@ -1,13 +1,16 @@
 # Rubix Studios
 
-> Rubix Studios is a Dutch one-person software studio run by La-Shawn (Djorr), founder and
-> software engineer. It builds custom Discord bots, Minecraft servers, plugins,
-> launchers and clients, integrations, AI and LLM solutions, automation, websites
-> and SaaS platforms.
+> Rubix Studios is a Dutch one-person studio run by La-Shawn (Djorr), founder and
+> software engineer. It builds websites, web apps and software, usually live within
+> two weeks, and also Discord bots, Minecraft servers, plugins, launchers and
+> clients, integrations, AI and LLM solutions and automation.
 
-The site is available in English (default) and Dutch. Contact runs through a form
-on the homepage and by e-mail. Visitors can request an intro call at a time that
-suits them; it is confirmed by e-mail. Nothing is paid for on this site.
+The site is available in English (default) and Dutch. Every project starts with a
+free intro call of 15 to 30 minutes. Visitors request that call through the form on
+the homepage: they leave their phone number and say when they want to be called
+(as soon as possible, or a working day and time between 09:00 and 17:00 Dutch
+time). The request is e-mailed to contact@rubixstudios.nl and confirmed by e-mail;
+nothing is booked automatically. Nothing is paid for on this site.
 
 ## Who
 
@@ -32,12 +35,12 @@ All projects with screenshots: https://rubixstudios.nl/work
 
 ## Services
 
+- Websites: new websites, redesigns, webshops, landing pages and changes to existing sites, usually live within two weeks
+- Web apps and software: dashboards, client portals, SaaS platforms, internal tools
 - Discord bots: tickets, moderation, verification, economy, role sync, payments
 - Minecraft and games: plugins, gamemodes, servers, launchers, clients, resource packs
 - AI and LLM solutions: agents and chatbots wired into existing tools
-- Automation: invoices, e-mails, reports, hand-offs
-- Integrations and APIs
-- Software and web apps
+- Automation and integrations: invoices, e-mails, reports, hand-offs, APIs
 
 ## Pages
 

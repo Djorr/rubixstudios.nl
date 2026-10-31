@@ -60,11 +60,11 @@ export default function Hero() {
               </a>
             </div>
 
-            <dl className="mt-12 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg">
+            <dl className="mt-12 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl">
               {h.stats.map((s) => (
                 <div key={s.label} className="border-l border-white/10 pl-3 sm:pl-4">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display font-extrabold text-2xl sm:text-3xl text-white">{s.value}</dd>
+                  <dd className="font-display font-extrabold text-xl sm:text-3xl text-white whitespace-nowrap">{s.value}</dd>
                   <dd className="mt-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/45 leading-snug">{s.label}</dd>
                 </div>
               ))}

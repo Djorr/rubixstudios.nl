@@ -1,7 +1,7 @@
 {
   "name": "Lead",
   "type": "object",
-  "description": "A project request sent through the contact form on rubixstudios.nl. Each lead is also e-mailed to contact@rubixstudios.nl.",
+  "description": "A call request sent through the contact form on rubixstudios.nl: the visitor says when they want to be called. Each lead is also e-mailed to contact@rubixstudios.nl.",
   "properties": {
     "first_name": {
       "type": "string",
@@ -14,15 +14,15 @@
     "email": {
       "type": "string",
       "format": "email",
-      "description": "E-mail address we reply to when planning the intro call."
+      "description": "E-mail address the call confirmation is sent to."
     },
     "phone": {
       "type": "string",
-      "description": "Optional phone number."
+      "description": "Phone number to call the requester on."
     },
     "message": {
       "type": "string",
-      "description": "The question or project idea, in the requester's own words."
+      "description": "What the requester wants to talk about, in their own words."
     },
     "description": {
       "type": "string",
@@ -38,7 +38,7 @@
     },
     "call_requested": {
       "type": "string",
-      "description": "Optional intro-call slot the requester picked, as 'YYYY-MM-DD HH:mm' Dutch time. Still needs confirming by e-mail."
+      "description": "When the requester wants to be called: 'asap' or a slot as 'YYYY-MM-DD HH:mm' Dutch time. Confirmed by e-mail."
     },
     "file_url": {
       "type": "string",

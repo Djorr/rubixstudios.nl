@@ -8,7 +8,7 @@ import {
   Layers,
   MessageSquareCode,
   Mail,
-  Send,
+  PhoneCall,
   Check,
   Loader2,
   Upload,
@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import CallPicker, { formatCall } from '@/components/CallPicker';
+import CallPicker, { EMPTY_CALL, formatCall, isCallComplete } from '@/components/CallPicker';
 import { useI18n } from '@/lib/i18n';
 import { CONTACT_EMAIL, LEAD_INBOX, SERVICE_BLOCKS } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -32,27 +32,34 @@ const ICONS = {
 
 const EMPTY_FORM = { first_name: '', last_name: '', email: '', phone: '', message: '' };
 
+/** The studio's own e-mail about a call request (always in Dutch; the studio is Dutch). */
+export function buildCallMail(lead) {
+  const name = `${lead.first_name} ${lead.last_name}`;
+  const when = lead.call_label === 'asap' ? 'zo snel mogelijk' : lead.call_label;
+  return {
+    subject: `Belafspraak ${when}: ${name}`,
+    body: [
+      `${name} wil gebeld worden: ${when}${lead.call_label === 'asap' ? ' (eerstvolgende werkdag)' : ' (Nederlandse tijd)'}.`,
+      `Bel naar: ${lead.phone}`,
+      `Bevestig per mail aan: ${lead.email}`,
+      '',
+      `Onderwerp: ${lead.services.length ? lead.services.join(', ') : '-'}`,
+      `Bijlage: ${lead.file_url || '-'}`,
+      '',
+      'Waar het over moet gaan:',
+      lead.message,
+    ].join('\n'),
+  };
+}
+
 /** Best-effort notification; a failure here must not fail the submission. */
 async function notifyStudio(lead) {
   try {
+    const mail = buildCallMail(lead);
     await base44.integrations.Core.SendEmail({
       to: LEAD_INBOX,
       from_name: 'Rubix Studios website',
-      subject: lead.call_label
-        ? `Call-verzoek ${lead.call_label}: ${lead.first_name} ${lead.last_name}`
-        : `New project request: ${lead.first_name} ${lead.last_name}`,
-      body: [
-        ...(lead.call_label
-          ? [`Gevraagde call: ${lead.call_label} (Nederlandse tijd), nog bevestigen per mail aan ${lead.email}`, '']
-          : []),
-        `Name: ${lead.first_name} ${lead.last_name}`,
-        `E-mail: ${lead.email}`,
-        `Phone: ${lead.phone || '-'}`,
-        `Services: ${lead.services.length ? lead.services.join(', ') : '-'}`,
-        `Attachment: ${lead.file_url || '-'}`,
-        '',
-        lead.message,
-      ].join('\n'),
+      ...mail,
     });
   } catch {
     // The lead is already stored; the studio can still pick it up from the dashboard.
@@ -61,7 +68,7 @@ async function notifyStudio(lead) {
 
 export default function ContactSection() {
   const { lang, t } = useI18n();
-  const [call, setCall] = useState({ day: '', time: '' });
+  const [call, setCall] = useState(EMPTY_CALL);
   const [selected, setSelected] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [file, setFile] = useState(null);
@@ -73,8 +80,12 @@ export default function ContactSection() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (!form.first_name || !form.last_name || !form.email || !form.message) {
+    if (!form.first_name || !form.last_name || !form.email || !form.phone.trim() || !form.message) {
       setError(t.contact.errorRequired);
+      return;
+    }
+    if (!isCallComplete(call)) {
+      setError(t.contact.errorCall);
       return;
     }
     setStatus('loading');
@@ -84,15 +95,15 @@ export default function ContactSection() {
         const up = await base44.integrations.Core.UploadFile({ file });
         file_url = up.file_url;
       }
-      const callLabel = call.day && call.time ? formatCall(call, 'nl') : '';
+      const asap = call.mode === 'asap';
       const lead = {
         ...form,
         services: selected,
         file_url,
-        ...(callLabel ? { call_requested: `${call.day} ${call.time}` } : {}),
+        call_requested: asap ? 'asap' : `${call.day} ${call.time}`,
       };
       await base44.entities.Lead.create(lead);
-      await notifyStudio({ ...lead, call_label: callLabel });
+      await notifyStudio({ ...lead, call_label: asap ? 'asap' : formatCall(call, 'nl') });
       setStatus('success');
     } catch {
       setError(t.contact.errorGeneric);
@@ -109,9 +120,9 @@ export default function ContactSection() {
           </motion.div>
           <h2 className="mt-6 font-display font-extrabold text-4xl text-white">{t.contact.successTitle}</h2>
           <p className="mt-3 text-white/60 text-lg">
-            {call.day && call.time
-              ? t.contact.call.success(form.first_name, formatCall(call, lang), form.email)
-              : t.contact.successBody(form.first_name, form.email)}
+            {call.mode === 'asap'
+              ? t.contact.successAsap(form.first_name, form.phone)
+              : t.contact.successBody(form.first_name, formatCall(call, lang), form.phone)}
           </p>
           <button
             onClick={() => {
@@ -119,7 +130,7 @@ export default function ContactSection() {
               setSelected([]);
               setForm(EMPTY_FORM);
               setFile(null);
-              setCall({ day: '', time: '' });
+              setCall(EMPTY_CALL);
             }}
             className="mt-8 inline-flex items-center gap-2 rounded-xl card-dark px-6 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
           >
@@ -144,15 +155,28 @@ export default function ContactSection() {
             <span className="text-gradient-rubix">{t.contact.titleGradient}</span>
           </h2>
           <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
-          <p className="mt-3 font-mono-tech text-sm text-white/50">
-            {t.contact.mailDirect}{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF0055] hover:underline inline-flex items-center gap-1">
-              <Mail size={13} /> {CONTACT_EMAIL}
-            </a>
-          </p>
         </div>
 
+        <ol className="grid sm:grid-cols-3 gap-3 mb-8">
+          {t.contact.steps.map((step, i) => (
+            <li key={step.title} className="card-dark rounded-2xl p-4 flex items-start gap-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF0055] font-display font-extrabold text-sm text-white">
+                {i + 1}
+              </span>
+              <span>
+                <span className="block font-display font-bold text-white leading-snug">{step.title}</span>
+                <span className="block mt-1 text-sm text-white/55 leading-relaxed">{step.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
         <form onSubmit={onSubmit} className="card-dark rounded-3xl p-6 sm:p-10">
+          <div className="mb-6">
+            <CallPicker value={call} onChange={setCall} />
+          </div>
+
+          <span className="font-mono-tech text-xs uppercase tracking-wider text-white/50 mb-1.5 block">{t.contact.blocksLabel}</span>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
             {SERVICE_BLOCKS.map((b) => {
               const Icon = ICONS[b.icon];
@@ -187,7 +211,7 @@ export default function ContactSection() {
               <Input type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder={t.contact.placeholders.email} />
             </Field>
             <Field label={t.contact.fields.phone}>
-              <Input value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} placeholder={t.contact.placeholders.phone} />
+              <Input type="tel" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} placeholder={t.contact.placeholders.phone} />
             </Field>
           </div>
 
@@ -230,10 +254,6 @@ export default function ContactSection() {
             </Field>
           </div>
 
-          <div className="mt-6">
-            <CallPicker value={call} onChange={setCall} />
-          </div>
-
           {error && <p className="mt-4 text-sm text-[#FF0055] font-mono-tech">{error}</p>}
 
           <button
@@ -244,9 +264,16 @@ export default function ContactSection() {
             {status === 'loading' ? (
               <><Loader2 size={18} className="animate-spin" /> {t.contact.sending}</>
             ) : (
-              <>{t.contact.submit} <Send size={16} /></>
+              <>{t.contact.submit} <PhoneCall size={16} /></>
             )}
           </button>
+
+          <p className="mt-4 text-center font-mono-tech text-sm text-white/50">
+            {t.contact.mailDirect}{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF0055] hover:underline inline-flex items-center gap-1">
+              <Mail size={13} /> {CONTACT_EMAIL}
+            </a>
+          </p>
         </form>
       </div>
     </section>
