@@ -22,6 +22,27 @@ export default function Process() {
           </h2>
         </div>
 
+        <motion.ol
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 flex flex-col sm:flex-row gap-2.5 sm:gap-1.5"
+          aria-label={t.process.timeline.label}
+        >
+          {t.process.timeline.segments.map((seg) => (
+            <li key={seg.day} className="flex items-center gap-3 sm:block min-w-0 sm:[flex:var(--w)]" style={{ '--w': seg.weight }}>
+              <div className="h-2 w-10 shrink-0 sm:w-auto rounded-full" style={{ background: seg.color }} />
+              <div className="flex items-baseline gap-2 sm:block sm:mt-2 min-w-0">
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider shrink-0" style={{ color: seg.color }}>
+                  {t.process.timeline.dayPrefix} {seg.day}
+                </span>
+                <span className="block font-display font-bold text-xs sm:text-sm text-white truncate">{seg.title}</span>
+              </div>
+            </li>
+          ))}
+        </motion.ol>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {STEPS.map((s, i) => {
             const copy = t.process.steps[s.key];

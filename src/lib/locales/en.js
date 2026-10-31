@@ -32,16 +32,13 @@ export const en = {
       { value: '1 person', label: 'No agency, no middle layer' },
       { value: '15-30 min', label: 'Free intro call' },
     ],
-    terminal: {
-      title: 'rubix ~ new-website',
-      lines: [
-        { p: '$', t: 'rubix init "my website"' },
-        { p: '✓', t: 'Day 0 · 20-minute call' },
-        { p: '✓', t: 'Day 1 · plan, advice and fixed price' },
-        { p: '✓', t: 'Day 2-12 · design and build, you follow along' },
-        { p: '✓', t: 'Day 13 · tested on mobile and desktop' },
-        { p: '→', t: 'Day 14 · live on your domain.' },
-      ],
+    preview: {
+      url: 'yourbusiness.com',
+      callNote: '15-30 min',
+      stages: ['Call', 'Plan', 'Design', 'Build', 'Live'],
+      days: ['Day 0', 'Day 1', 'Day 3', 'Day 10', 'Day 14'],
+      live: 'Live',
+      mobile: 'The same site on your phone',
     },
   },
 
@@ -144,6 +141,27 @@ export const en = {
     },
   },
 
+  deliverables: {
+    eyebrow: '// What you get',
+    titleBefore: 'No forty-page proposal. ',
+    titleGradient: 'Just a website that works.',
+    lead: 'This is included in every website I build. No upsells, no fine print.',
+    priceLabel: 'How it works',
+    priceTitle: 'One fixed price, agreed up front.',
+    priceBody: 'After the call you get a plan with one price. That is it. No hourly billing, no surprises afterwards.',
+    cta: 'Book a call',
+    items: {
+      design: { title: 'Custom design', desc: 'Not a template everyone has. A design that fits your business and your brand.' },
+      mobile: { title: 'Perfect on phone and desktop', desc: 'Most of your visitors are on their phone. The site is built for that first.' },
+      seo: { title: 'Findable on Google', desc: 'Fast loading, clean structure and the right copy, so customers find you.' },
+      contact: { title: 'Contact that works', desc: 'A form, a WhatsApp button or a call request: visitors can reach you easily.' },
+      domain: { title: 'Domain & hosting sorted', desc: 'I handle the domain, hosting and SSL. Nothing technical on your plate.' },
+      edit: { title: 'Easy to edit yourself', desc: 'Change texts and photos yourself. Or send them to me and I do it.' },
+      speed: { title: 'Live within 2 weeks', desc: 'A fixed schedule from day 0 to day 14. You follow along in between.' },
+      support: { title: 'I stay reachable afterwards', desc: 'Questions or a change? You message or e-mail me, not a helpdesk.' },
+    },
+  },
+
   showcase: {
     eyebrow: '// Work',
     titleBefore: 'Less talk, ',
@@ -208,6 +226,17 @@ export const en = {
     eyebrow: '// How it works',
     titleBefore: 'From a call to live, in ',
     titleGradient: 'four steps.',
+    timeline: {
+      label: 'Timeline from day 0 to day 14',
+      dayPrefix: 'Day',
+      segments: [
+        { day: '0', title: 'Intro call', weight: 2, color: '#FF0055' },
+        { day: '1', title: 'Plan & price', weight: 2, color: '#FFB400' },
+        { day: '2-12', title: 'Design & build', weight: 7, color: '#00C2A8' },
+        { day: '13', title: 'Testing', weight: 2, color: '#1E90FF' },
+        { day: '14', title: 'Live', weight: 2, color: '#32CD32' },
+      ],
+    },
     steps: {
       call: {
         title: 'Intro call',

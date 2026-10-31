@@ -32,16 +32,13 @@ export const nl = {
       { value: '1 persoon', label: 'Geen bureau, geen tussenlaag' },
       { value: '15-30 min', label: 'Gratis belafspraak' },
     ],
-    terminal: {
-      title: 'rubix ~ nieuwe-website',
-      lines: [
-        { p: '$', t: 'rubix init "mijn website"' },
-        { p: '✓', t: 'Dag 0 · belafspraak van 20 minuten' },
-        { p: '✓', t: 'Dag 1 · plan, advies en vaste prijs' },
-        { p: '✓', t: 'Dag 2-12 · ontwerp en bouw, jij kijkt mee' },
-        { p: '✓', t: 'Dag 13 · getest op mobiel en desktop' },
-        { p: '→', t: 'Dag 14 · live op jouw domein.' },
-      ],
+    preview: {
+      url: 'jouwbedrijf.nl',
+      callNote: '15-30 min',
+      stages: ['Gesprek', 'Plan', 'Ontwerp', 'Bouw', 'Live'],
+      days: ['Dag 0', 'Dag 1', 'Dag 3', 'Dag 10', 'Dag 14'],
+      live: 'Live',
+      mobile: 'Dezelfde site op je telefoon',
     },
   },
 
@@ -144,6 +141,27 @@ export const nl = {
     },
   },
 
+  deliverables: {
+    eyebrow: '// Dit krijg je',
+    titleBefore: 'Geen offerte van veertig pagina’s. ',
+    titleGradient: 'Gewoon een website die werkt.',
+    lead: 'Dit zit standaard in elke website die ik bouw. Geen upsells, geen kleine lettertjes.',
+    priceLabel: 'Hoe het werkt',
+    priceTitle: 'Eén vaste prijs, vooraf afgesproken.',
+    priceBody: 'Na de belafspraak krijg je een plan met één prijs. Daar blijft het bij. Geen uurtje-factuurtje, geen verrassingen achteraf.',
+    cta: 'Plan een belafspraak',
+    items: {
+      design: { title: 'Ontwerp op maat', desc: 'Geen template die iedereen heeft. Een ontwerp dat past bij jouw bedrijf, in jouw huisstijl.' },
+      mobile: { title: 'Perfect op telefoon én desktop', desc: 'Het grootste deel van je bezoekers zit op z’n telefoon. Daar is de site op gebouwd.' },
+      seo: { title: 'Vindbaar in Google', desc: 'Snelle laadtijd, nette structuur en de juiste teksten, zodat klanten je vinden.' },
+      contact: { title: 'Contact dat werkt', desc: 'Formulier, WhatsApp-knop of belafspraak: bezoekers kunnen je makkelijk bereiken.' },
+      domain: { title: 'Domein & hosting geregeld', desc: 'Ik regel domein, hosting en SSL. Jij hoeft niets technisch te doen.' },
+      edit: { title: 'Zelf aan te passen', desc: 'Teksten en foto’s wijzig je zelf. Of je stuurt het naar mij en ik doe het.' },
+      speed: { title: 'Binnen 2 weken live', desc: 'Een vaste planning van dag 0 tot dag 14. Jij kijkt tussendoor mee.' },
+      support: { title: 'Daarna blijf ik bereikbaar', desc: 'Vragen of een aanpassing? Je appt of mailt gewoon met mij, niet met een helpdesk.' },
+    },
+  },
+
   showcase: {
     eyebrow: '// Projecten',
     titleBefore: 'Niet praten, ',
@@ -208,6 +226,17 @@ export const nl = {
     eyebrow: '// Zo werkt het',
     titleBefore: 'Van belletje naar live, in ',
     titleGradient: 'vier stappen.',
+    timeline: {
+      label: 'Tijdlijn van dag 0 tot dag 14',
+      dayPrefix: 'Dag',
+      segments: [
+        { day: '0', title: 'Belafspraak', weight: 2, color: '#FF0055' },
+        { day: '1', title: 'Plan & prijs', weight: 2, color: '#FFB400' },
+        { day: '2-12', title: 'Ontwerp & bouw', weight: 7, color: '#00C2A8' },
+        { day: '13', title: 'Testen', weight: 2, color: '#1E90FF' },
+        { day: '14', title: 'Live', weight: 2, color: '#32CD32' },
+      ],
+    },
     steps: {
       call: {
         title: 'Belafspraak',

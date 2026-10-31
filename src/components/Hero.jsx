@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import BuildPreview from '@/components/BuildPreview';
 import { useT } from '@/lib/i18n';
-
-const LINE_COLOR = { $: '#FFD600', '✓': '#32CD32', '→': '#FF0055' };
 
 export default function Hero() {
   const t = useT();
@@ -75,35 +74,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
-            className="relative"
+            className="relative mt-6 lg:mt-0 pb-8"
           >
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#FF0055]/30 via-[#1E90FF]/20 to-[#00C2A8]/30 blur-2xl" aria-hidden="true" />
-            <div className="relative rounded-2xl border border-white/10 bg-[#0C0C16]/90 shadow-2xl shadow-black/60 overflow-hidden">
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-                <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-                <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-                <span className="ml-3 font-mono-tech text-xs text-white/40 truncate">{h.terminal.title}</span>
-              </div>
-              <div className="p-5 sm:p-6 font-mono-tech text-[13px] sm:text-sm space-y-3">
-                {h.terminal.lines.map((l, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + i * 0.35, duration: 0.3 }}
-                    className="flex gap-3"
-                  >
-                    <span style={{ color: LINE_COLOR[l.p] }} className="shrink-0 font-bold">{l.p}</span>
-                    <span className={i === h.terminal.lines.length - 1 ? 'text-white font-bold' : 'text-white/75'}>{l.t}</span>
-                  </motion.div>
-                ))}
-                <div className="flex gap-3 text-white/40">
-                  <span className="text-[#FFD600]">$</span>
-                  <span className="blink">▍</span>
-                </div>
-              </div>
-            </div>
+            <BuildPreview />
           </motion.div>
         </div>
       </div>

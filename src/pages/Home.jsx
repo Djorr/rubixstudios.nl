@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Partners from '@/components/Partners';
 import PainPoints from '@/components/PainPoints';
+import Deliverables from '@/components/Deliverables';
 import Services from '@/components/Services';
 import Showcase from '@/components/Showcase';
 import Founder from '@/components/Founder';
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <PainPoints />
+        <Deliverables />
         <Marquee />
         <Partners />
         <Services />

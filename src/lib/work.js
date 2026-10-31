@@ -593,5 +593,5 @@ export const PROJECTS = [
 /** Projects sorted by commits, most first. */
 export const BY_COMMITS = [...PROJECTS].sort((a, b) => (b.commits || 0) - (a.commits || 0));
 
-/** The landing page shows these; the rest lives on /work. */
-export const LANDING_KEYS = ['crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'drivin2solutions', 'turtlemc', 'mt-grinding', 'ruyazo', 'daybreak'];
+/** The landing page shows these, in this order (websites first); the rest lives on /work. */
+export const LANDING_KEYS = ['drivin2solutions', 'ruyazo', 'daybreak', 'crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'turtlemc', 'mt-grinding'];
