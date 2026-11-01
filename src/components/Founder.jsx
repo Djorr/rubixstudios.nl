@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Github, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, ArrowUpRight } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { useT } from '@/lib/i18n';
 import { FOUNDER } from '@/lib/site';
@@ -32,15 +32,26 @@ export default function Founder() {
                     <div className="font-mono-tech text-xs text-white/50">{FOUNDER.realName}</div>
                     <div className="font-mono-tech text-xs uppercase tracking-wider text-[#FF4D85]">{f.role}</div>
                   </div>
-                  <a
-                    href={FOUNDER.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={f.github}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white hover:text-[#07070D] transition-colors"
-                  >
-                    <Github size={20} />
-                  </a>
+                  <div className="flex gap-2">
+                    <a
+                      href={FOUNDER.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={f.linkedin}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-[#0A66C2] hover:border-transparent transition-colors"
+                    >
+                      <Linkedin size={20} />
+                    </a>
+                    <a
+                      href={FOUNDER.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={f.github}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white hover:text-[#07070D] transition-colors"
+                    >
+                      <Github size={20} />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -83,14 +94,24 @@ export default function Founder() {
               ))}
             </ul>
 
-            <a
-              href={FOUNDER.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
-            >
-              <Github size={16} /> {f.github} <ArrowUpRight size={14} />
-            </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={FOUNDER.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-[#0b74dd] transition-colors"
+              >
+                <Linkedin size={16} /> {f.linkedin} <ArrowUpRight size={14} />
+              </a>
+              <a
+                href={FOUNDER.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
+              >
+                <Github size={16} /> {f.github} <ArrowUpRight size={14} />
+              </a>
+            </div>
           </motion.div>
         </div>
       </div>

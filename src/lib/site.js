@@ -27,6 +27,7 @@ export const FOUNDER = {
   // First name only, by request; Djorr is the nickname everyone uses.
   realName: 'La-Shawn',
   github: GITHUB_URL,
+  linkedin: 'https://www.linkedin.com/in/la-shawn-pufflijk/',
   avatar: '/team/la-shawn.webp',
   // First commit on GitHub; used for "years building" counters.
   since: 2017,

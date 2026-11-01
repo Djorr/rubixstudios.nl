@@ -202,6 +202,7 @@ export const nl = {
     ],
     stack: ['React', 'Node.js', 'Next.js', 'Discord.js', 'Spigot/Paper', 'Fabric', 'Tauri', 'Docker', 'MySQL', 'PostgreSQL', 'LLM’s'],
     github: 'Bekijk mijn GitHub',
+    linkedin: 'Connect op LinkedIn',
   },
 
   process: {

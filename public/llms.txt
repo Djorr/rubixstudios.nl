@@ -13,6 +13,7 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
 - **La-Shawn, known as Djorr**: founder and software engineer. Programming since 2017, starting with
   Minecraft plugins, then websites, Discord bots, games and now AI and complete software.
+  LinkedIn: https://www.linkedin.com/in/la-shawn-pufflijk/
   GitHub: https://github.com/djorr
 
 ## Selected work
