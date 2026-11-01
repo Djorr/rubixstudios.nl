@@ -38,7 +38,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.07 }}
-                className={cn('group relative rounded-3xl card-dark p-6 sm:p-7 overflow-hidden transition-all duration-300 hover:-translate-y-1', s.span)}
+                className={cn('group relative rounded-3xl card-dark p-6 sm:p-7 overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20', s.span)}
               >
                 <div
                   className="absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity"
@@ -48,7 +48,7 @@ export default function Services() {
                 <div className="relative flex flex-col h-full">
                   <div className="flex items-center justify-between mb-5">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${s.color}22`, color: s.color }}>
-                      <Icon size={24} />
+                      <Icon size={24} aria-hidden="true" />
                     </div>
                     <span className="font-mono-tech text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border" style={{ borderColor: `${s.color}55`, color: s.color }}>
                       {copy.tag}
@@ -63,7 +63,12 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <a href="#contact" className="mt-6 font-mono-tech text-xs font-bold" style={{ color: s.color }}>
+                  <a
+                    href="#contact"
+                    className="mt-6 self-start font-mono-tech text-xs font-bold hover:underline underline-offset-4"
+                    style={{ color: s.color }}
+                    aria-label={`${t.services.more} ${copy.title}`}
+                  >
                     {t.services.more}
                   </a>
                 </div>

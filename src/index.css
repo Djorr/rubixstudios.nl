@@ -167,9 +167,29 @@ html { scroll-behavior: smooth; }
 .partners-track { animation: marquee 40s linear infinite; }
 .blink { animation: blink 1s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
+/*
+ * Reduced motion: stop the decorative loops. The marquee tracks keep a very slow drift
+ * so the duplicated items still make sense, everything else stands still.
+ */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track, .partners-track, .cube-spin, .float-a, .float-b, .float-c, .pulse-glow, .partners-track { animation: marquee 40s linear infinite; }
-.blink { animation: none; }
+  .marquee-track, .partners-track { animation-duration: 120s; }
+  .cube-spin, .float-a, .float-b, .float-c, .pulse-glow, .blink, .animate-ping { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Keyboard focus: one visible pink ring everywhere, mouse clicks stay clean. */
+:focus-visible {
+  outline: 2px solid #FF0055;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-offset: 0;
+}
+.focus-ring-inset:focus-visible {
+  outline-offset: -2px;
 }
 
 /*

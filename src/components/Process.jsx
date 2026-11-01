@@ -32,16 +32,19 @@ export default function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="relative card-dark rounded-3xl p-6 overflow-hidden group hover:-translate-y-1 transition-transform duration-300"
+                className="relative card-dark rounded-3xl p-6 overflow-hidden group hover:-translate-y-1 hover:border-white/20 transition-[transform,border-color] duration-300"
               >
-                <div className="absolute -bottom-12 -right-8 font-display font-extrabold text-[7rem] leading-none opacity-[0.12]" style={{ color: s.color }}>
+                <div className="absolute -bottom-12 -right-8 font-display font-extrabold text-[7rem] leading-none opacity-[0.12] select-none" style={{ color: s.color }} aria-hidden="true">
                   {s.n}
                 </div>
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl font-display font-extrabold text-lg text-white" style={{ background: s.color }}>
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl font-display font-extrabold text-lg text-white" style={{ background: s.color }} aria-hidden="true">
                   {s.n}
                 </div>
-                <h3 className="mt-5 font-display font-bold text-xl text-white">{copy.title}</h3>
-                <p className="mt-2 text-white/55 leading-relaxed relative">{copy.desc}</p>
+                <h3 className="mt-5 font-display font-bold text-xl text-white">
+                  <span className="sr-only">{s.n}. </span>
+                  {copy.title}
+                </h3>
+                <p className="mt-2 text-white/60 leading-relaxed relative">{copy.desc}</p>
               </motion.div>
             );
           })}

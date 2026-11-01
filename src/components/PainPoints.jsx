@@ -42,15 +42,15 @@ export default function PainPoints() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                className="group relative card-dark rounded-3xl p-6 sm:p-7 hover:border-[#FF0055]/40 transition-colors duration-300"
+                className="group relative card-dark rounded-3xl p-6 sm:p-7 hover:border-[#FF0055]/40 hover:-translate-y-1 transition-[transform,border-color] duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF0055]/10 text-[#FF4D85] ring-1 ring-[#FF0055]/25">
-                    <Icon size={20} />
+                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF0055]/10 text-[#FF4D85] ring-1 ring-[#FF0055]/25 transition-colors duration-300 group-hover:bg-[#FF0055]/20">
+                    <Icon size={20} aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-lg text-white leading-snug">{copy.title}</h3>
-                    <p className="mt-2 text-sm text-white/55 leading-relaxed">{copy.desc}</p>
+                    <p className="mt-2 text-sm text-white/60 leading-relaxed">{copy.desc}</p>
                   </div>
                 </div>
               </motion.div>
@@ -72,9 +72,9 @@ export default function PainPoints() {
             </div>
             <a
               href="#diensten"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-mono-tech text-sm font-bold text-[#07070D] hover:bg-white/90 transition-colors shrink-0"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-mono-tech text-sm font-bold text-[#07070D] hover:bg-white/90 transition-colors shrink-0"
             >
-              {p.turnCta} <ArrowDown size={16} />
+              {p.turnCta} <ArrowDown size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5" />
             </a>
           </div>
         </motion.div>

@@ -31,6 +31,8 @@ const ICONS = {
 };
 
 const EMPTY_FORM = { first_name: '', last_name: '', email: '', phone: '', message: '' };
+const REQUIRED = ['first_name', 'last_name', 'email', 'message'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Best-effort notification; a failure here must not fail the submission. */
 async function notifyStudio(lead) {
@@ -67,16 +69,31 @@ export default function ContactSection() {
   const [file, setFile] = useState(null);
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [invalid, setInvalid] = useState([]);
 
   const toggle = (k) => setSelected((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
+  const update = (key) => (v) => {
+    setForm((f) => ({ ...f, [key]: v }));
+    if (invalid.length) setInvalid((list) => list.filter((k) => k !== key));
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (!form.first_name || !form.last_name || !form.email || !form.message) {
+    const missing = REQUIRED.filter((k) => !form[k].trim());
+    if (missing.length) {
+      setInvalid(missing);
       setError(t.contact.errorRequired);
+      document.getElementById(`contact-${missing[0]}`)?.focus();
       return;
     }
+    if (!EMAIL_RE.test(form.email.trim())) {
+      setInvalid(['email']);
+      setError(t.contact.errorEmail);
+      document.getElementById('contact-email')?.focus();
+      return;
+    }
+    setInvalid([]);
     setStatus('loading');
     try {
       let file_url = null;
@@ -119,8 +136,10 @@ export default function ContactSection() {
               setSelected([]);
               setForm(EMPTY_FORM);
               setFile(null);
+              setInvalid([]);
               setCall({ day: '', time: '' });
             }}
+            type="button"
             className="mt-8 inline-flex items-center gap-2 rounded-xl card-dark px-6 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
           >
             {t.contact.successAgain}
@@ -144,15 +163,15 @@ export default function ContactSection() {
             <span className="text-gradient-rubix">{t.contact.titleGradient}</span>
           </h2>
           <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
-          <p className="mt-3 font-mono-tech text-sm text-white/50">
+          <p className="mt-3 font-mono-tech text-sm text-white/60">
             {t.contact.mailDirect}{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF0055] hover:underline inline-flex items-center gap-1">
-              <Mail size={13} /> {CONTACT_EMAIL}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF4D85] hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
+              <Mail size={13} aria-hidden="true" /> {CONTACT_EMAIL}
             </a>
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="card-dark rounded-3xl p-6 sm:p-10">
+        <form onSubmit={onSubmit} noValidate className="card-dark rounded-3xl p-6 sm:p-10">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
             {SERVICE_BLOCKS.map((b) => {
               const Icon = ICONS[b.icon];
@@ -165,11 +184,11 @@ export default function ContactSection() {
                   aria-pressed={active}
                   className={cn(
                     'flex flex-col items-center gap-2 rounded-2xl p-4 border-2 transition-all duration-200 text-center',
-                    active ? 'border-transparent text-white' : 'border-white/10 text-white/70 hover:border-white/25 bg-white/5'
+                    active ? 'border-transparent text-white shadow-lg shadow-black/30' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white bg-white/5'
                   )}
                   style={active ? { background: b.color } : {}}
                 >
-                  <Icon size={22} />
+                  <Icon size={22} aria-hidden="true" />
                   <span className="font-mono-tech text-xs font-bold">{t.contact.blocks[b.key]}</span>
                 </button>
               );
@@ -177,55 +196,64 @@ export default function ContactSection() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
-            <Field label={t.contact.fields.firstName}>
-              <Input value={form.first_name} onChange={(v) => setForm({ ...form, first_name: v })} placeholder={t.contact.placeholders.firstName} />
+            <Field id="contact-first_name" label={t.contact.fields.firstName}>
+              <Input id="contact-first_name" name="given-name" autoComplete="given-name" invalid={invalid.includes('first_name')} value={form.first_name} onChange={update('first_name')} placeholder={t.contact.placeholders.firstName} />
             </Field>
-            <Field label={t.contact.fields.lastName}>
-              <Input value={form.last_name} onChange={(v) => setForm({ ...form, last_name: v })} placeholder={t.contact.placeholders.lastName} />
+            <Field id="contact-last_name" label={t.contact.fields.lastName}>
+              <Input id="contact-last_name" name="family-name" autoComplete="family-name" invalid={invalid.includes('last_name')} value={form.last_name} onChange={update('last_name')} placeholder={t.contact.placeholders.lastName} />
             </Field>
-            <Field label={t.contact.fields.email}>
-              <Input type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder={t.contact.placeholders.email} />
+            <Field id="contact-email" label={t.contact.fields.email}>
+              <Input id="contact-email" type="email" name="email" autoComplete="email" inputMode="email" invalid={invalid.includes('email')} value={form.email} onChange={update('email')} placeholder={t.contact.placeholders.email} />
             </Field>
-            <Field label={t.contact.fields.phone}>
-              <Input value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} placeholder={t.contact.placeholders.phone} />
+            <Field id="contact-phone" label={t.contact.fields.phone}>
+              <Input id="contact-phone" type="tel" name="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={update('phone')} placeholder={t.contact.placeholders.phone} />
             </Field>
           </div>
 
           <div className="mt-4">
-            <Field label={t.contact.fields.message}>
+            <Field id="contact-message" label={t.contact.fields.message}>
               <textarea
+                id="contact-message"
+                name="message"
                 value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                rows={4}
-                className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#FF0055] transition-colors resize-none"
+                onChange={(e) => update('message')(e.target.value)}
+                rows={5}
+                aria-invalid={invalid.includes('message') || undefined}
+                className={cn(INPUT_CLASS, 'resize-y min-h-[8rem]', invalid.includes('message') && INVALID_CLASS)}
                 placeholder={t.contact.placeholders.message}
               />
             </Field>
           </div>
 
           <div className="mt-4">
-            <Field label={t.contact.fields.upload}>
+            <Field id="contact-file" label={t.contact.fields.upload}>
               {file ? (
-                <div className="flex items-center justify-between rounded-xl bg-[#FF0055]/8 border border-[#FF0055]/20 px-4 py-3">
-                  <div className="flex items-center gap-2 text-white">
-                    <FileText size={18} className="text-[#FF0055]" />
-                    <span className="text-sm font-medium truncate max-w-[240px]">{file.name}</span>
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FF0055]/8 border border-[#FF0055]/20 px-4 py-3">
+                  <div className="flex items-center gap-2 text-white min-w-0">
+                    <FileText size={18} className="text-[#FF0055] shrink-0" aria-hidden="true" />
+                    <span className="text-sm font-medium truncate">{file.name}</span>
                   </div>
-                  <button type="button" onClick={() => setFile(null)} className="text-white/50 hover:text-[#FF0055]">
+                  <button
+                    type="button"
+                    onClick={() => setFile(null)}
+                    aria-label={t.contact.removeFile}
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                  >
                     <X size={18} />
                   </button>
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/5 px-4 py-8 cursor-pointer hover:border-[#FF0055] hover:bg-white/10 transition-colors">
-                  <Upload size={22} className="text-white/40" />
-                  <span className="font-mono-tech text-xs text-white/50">{t.contact.placeholders.upload}</span>
+                <div className="relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/5 px-4 py-8 hover:border-[#FF0055] hover:bg-white/10 focus-within:border-[#FF0055] transition-colors">
+                  <Upload size={22} className="text-white/50" aria-hidden="true" />
+                  <span className="font-mono-tech text-xs text-white/60">{t.contact.placeholders.upload}</span>
                   <input
+                    id="contact-file"
                     type="file"
                     accept=".pdf,.doc,.docx"
-                    className="hidden"
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                     onChange={(e) => setFile(e.target.files?.[0] || null)}
                   />
-                </label>
+                </div>
               )}
             </Field>
           </div>
@@ -234,12 +262,14 @@ export default function ContactSection() {
             <CallPicker value={call} onChange={setCall} />
           </div>
 
-          {error && <p className="mt-4 text-sm text-[#FF0055] font-mono-tech">{error}</p>}
+          <p role="alert" aria-live="polite" className={cn('font-mono-tech text-sm text-[#FF4D85]', error ? 'mt-4' : 'sr-only')}>
+            {error}
+          </p>
 
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink disabled:opacity-60"
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink disabled:opacity-60 disabled:cursor-wait"
           >
             {status === 'loading' ? (
               <><Loader2 size={18} className="animate-spin" /> {t.contact.sending}</>
@@ -253,23 +283,31 @@ export default function ContactSection() {
   );
 }
 
-function Field({ label, children }) {
+const INPUT_CLASS =
+  'w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/35 transition-colors hover:border-white/20 focus:outline-none focus:border-[#FF0055] focus:ring-2 focus:ring-[#FF0055]/30';
+const INVALID_CLASS = 'border-[#FF0055]/70 bg-[#FF0055]/5';
+
+function Field({ id, label, children }) {
   return (
-    <label className="block">
-      <span className="font-mono-tech text-xs uppercase tracking-wider text-white/50 mb-1.5 block">{label}</span>
+    <div>
+      <label htmlFor={id} className="font-mono-tech text-xs uppercase tracking-wider text-white/60 mb-1.5 block">
+        {label}
+      </label>
       {children}
-    </label>
+    </div>
   );
 }
 
-function Input({ value, onChange, type = 'text', placeholder }) {
+function Input({ value, onChange, type = 'text', placeholder, invalid = false, ...rest }) {
   return (
     <input
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-[#FF0055] transition-colors"
+      aria-invalid={invalid || undefined}
+      className={cn(INPUT_CLASS, invalid && INVALID_CLASS)}
+      {...rest}
     />
   );
 }

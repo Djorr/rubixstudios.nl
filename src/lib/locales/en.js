@@ -17,6 +17,7 @@ export const en = {
     contact: 'Contact',
     cta: 'Book a call',
     menu: 'Menu',
+    skip: 'Skip to content',
   },
 
   hero: {
@@ -163,6 +164,8 @@ export const en = {
     close: 'Close',
     prev: 'Previous image',
     next: 'Next image',
+    filterLabel: 'Filter projects',
+    imageCount: (n) => `${n} image${n === 1 ? '' : 's'}`,
   },
 
   reviews: {
@@ -259,6 +262,8 @@ export const en = {
     submit: 'Send my idea',
     sending: 'Sending…',
     errorRequired: 'Please fill in your first and last name, e-mail and idea.',
+    errorEmail: 'That e-mail address does not look right. Check it and try again.',
+    removeFile: 'Remove file',
     errorGeneric: 'Something went wrong. Try again, or mail directly.',
     successTitle: 'Nice, your idea landed! 🎉',
     successBody: (name, email) => `Thanks ${name}! I’ll get back to you at ${email} to plan a call.`,

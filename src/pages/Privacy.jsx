@@ -19,7 +19,7 @@ export default function Privacy() {
     <div className="relative min-h-screen bg-[#FAFBFF] text-[#0A0A14]">
       <Seo titleKey="privacy" path="/privacybeleid" />
       <RubixNav />
-      <main className="mx-auto max-w-3xl px-4 sm:px-6 pt-32 pb-20">
+      <main id="main" className="mx-auto max-w-3xl px-4 sm:px-6 pt-32 pb-20">
         <a href="/" className="inline-flex items-center gap-2 font-mono-tech text-sm text-[#0A0A14]/60 hover:text-[#FF0055] transition-colors mb-6">
           <ArrowLeft size={16} /> Terug naar de site
         </a>

@@ -13,7 +13,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-xl overflow-hidden ring-1 ring-white/15">
+              <div className="h-12 w-12 shrink-0 rounded-xl overflow-hidden ring-1 ring-white/15">
                 <Image src={LOGO_URL} alt="Rubix Studios logo" className="h-full w-full object-cover" />
               </div>
               <div>
@@ -30,7 +30,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/40 mb-4">{t.footer.navTitle}</h4>
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/55 mb-4">{t.footer.navTitle}</h4>
             <ul className="space-y-2.5">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
@@ -41,7 +41,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/40 mb-4">{t.footer.reachTitle}</h4>
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/55 mb-4">{t.footer.reachTitle}</h4>
             <div className="flex items-start gap-3 text-sm text-white/70">
               <Clock size={18} className="text-[#00C2A8] shrink-0 mt-0.5" />
               <div>
@@ -56,15 +56,21 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/40 mb-4">{t.footer.followTitle}</h4>
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-white/55 mb-4">{t.footer.followTitle}</h4>
             <div className="flex items-center gap-3">
               {[
-                { icon: Linkedin, href: LINKEDIN_URL, label: 'LinkedIn' },
-                { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'E-mail' },
+                { icon: Linkedin, href: LINKEDIN_URL, label: 'LinkedIn', external: true },
+                { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'E-mail', external: false },
               ].map((s) => {
                 const Icon = s.icon;
                 return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center rounded-xl card-dark text-white/70 hover:text-white hover:bg-[#FF0055] transition-colors">
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    aria-label={s.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl card-dark text-white/70 hover:text-white hover:bg-[#FF0055] hover:border-transparent transition-colors"
+                  >
                     <Icon size={18} />
                   </a>
                 );
@@ -77,7 +83,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-tech text-xs text-white/40">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-tech text-xs text-white/55">
             <span>© {new Date().getFullYear()} Rubix Studios</span>
             <a href="/algemene-voorwaarden" className="hover:text-[#FF0055] transition-colors flex items-center gap-1">
               <FileText size={12} /> {t.footer.terms}
@@ -86,7 +92,7 @@ export default function Footer() {
               <FileText size={12} /> {t.footer.privacy}
             </a>
           </div>
-          <a href="#" className="inline-flex items-center gap-2 font-mono-tech text-xs text-white/50 hover:text-white transition-colors">
+          <a href="#top" className="inline-flex items-center gap-2 font-mono-tech text-xs text-white/60 hover:text-white transition-colors">
             {t.footer.toTop} <ArrowUp size={14} />
           </a>
         </div>

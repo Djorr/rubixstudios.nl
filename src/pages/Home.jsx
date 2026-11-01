@@ -17,7 +17,7 @@ export default function Home() {
     <div className="relative min-h-screen bg-ink text-white overflow-x-hidden">
       <Seo titleKey="home" path="/" />
       <RubixNav />
-      <main>
+      <main id="main">
         <Hero />
         <PainPoints />
         <Marquee />

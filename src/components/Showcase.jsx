@@ -48,7 +48,7 @@ function FeaturedCase({ project, onOpen, flip }) {
             {project.stats.map((s) => (
               <div key={s.value} className="rounded-xl bg-white/5 p-3">
                 <dd className="font-display font-extrabold text-xl sm:text-2xl" style={{ color: project.color }}>{s.value}</dd>
-                <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/45 leading-tight">{pick(s.label, lang)}</dt>
+                <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/55 leading-tight">{pick(s.label, lang)}</dt>
               </div>
             ))}
           </dl>
@@ -56,10 +56,10 @@ function FeaturedCase({ project, onOpen, flip }) {
           <button
             type="button"
             onClick={() => onOpen(project, 0)}
-            className="mt-6 lg:mt-auto lg:pt-6 self-start inline-flex items-center gap-2 font-mono-tech text-sm font-bold"
+            className="mt-6 lg:mt-auto lg:pt-6 self-start inline-flex items-center gap-2 font-mono-tech text-sm font-bold hover:underline underline-offset-4"
             style={{ color: project.color }}
           >
-            <Images size={16} /> {t.showcase.viewAll(project.images.length)} <ArrowUpRight size={14} />
+            <Images size={16} aria-hidden="true" /> {t.showcase.viewAll(project.images.length)} <ArrowUpRight size={14} aria-hidden="true" />
           </button>
         </div>
 
@@ -69,7 +69,7 @@ function FeaturedCase({ project, onOpen, flip }) {
             onClick={() => onOpen(project, 0)}
             className="group col-span-4 relative aspect-[16/10] overflow-hidden rounded-2xl bg-black"
           >
-            <img src={hero.src} alt={pick(hero.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img src={hero.src} alt={pick(hero.cap, lang)} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <span className="absolute left-3 bottom-3 rounded-md bg-black/60 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white">{pick(hero.cap, lang)}</span>
           </button>
           {tiles.map((im, i) => {
@@ -83,7 +83,7 @@ function FeaturedCase({ project, onOpen, flip }) {
                 className="group relative aspect-square overflow-hidden rounded-xl bg-black"
                 aria-label={pick(im.cap, lang)}
               >
-                <img src={im.src} alt={pick(im.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                <img src={im.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                 {isLast && more > 0 && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/60 font-display font-extrabold text-xl sm:text-2xl text-white">
                     +{more}
@@ -110,14 +110,14 @@ function ProjectCard({ project, onOpen, i }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-      className="group text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 transition-transform duration-300"
+      className="group text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 hover:border-white/20 transition-[transform,border-color] duration-300 focus-ring-inset"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-black">
         {cover ? (
           <>
-            <img src={cover.src} alt={pick(cover.cap, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white">
-              <Images size={12} /> {project.images.length}
+            <img src={cover.src} alt={pick(cover.cap, lang)} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur px-2 py-1 font-mono-tech text-[11px] text-white" aria-label={t.showcase.imageCount(project.images.length)}>
+              <Images size={12} aria-hidden="true" /> {project.images.length}
             </span>
           </>
         ) : (
@@ -132,7 +132,7 @@ function ProjectCard({ project, onOpen, i }) {
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold" style={{ color: project.color }}>{pick(project.tag, lang)}</span>
-          <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] text-white/35 shrink-0">
+          <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] text-white/55 shrink-0">
             {project.url && (
               <span className="inline-flex items-center gap-1 text-[#32CD32]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#32CD32]" /> Live
@@ -142,9 +142,9 @@ function ProjectCard({ project, onOpen, i }) {
           </span>
         </div>
         <h3 className="mt-2 font-display font-bold text-xl text-white">{pick(project.title, lang)}</h3>
-        <p className="mt-1.5 text-sm text-white/55 leading-relaxed line-clamp-3 flex-1">{pick(project.summary, lang)}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-white/80 group-hover:text-white">
-          {t.showcase.open} <ArrowUpRight size={13} />
+        <p className="mt-1.5 text-sm text-white/60 leading-relaxed line-clamp-3 flex-1">{pick(project.summary, lang)}</p>
+        <span className="mt-4 inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-white/80 group-hover:text-white transition-colors">
+          {t.showcase.open} <ArrowUpRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </span>
       </div>
     </motion.button>
@@ -189,17 +189,16 @@ export default function Showcase({ full = false }) {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">{full ? s.allMoreTitle : s.moreTitle}</h2>
           {full && (
-            <div role="tablist" className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+            <div role="group" aria-label={s.filterLabel} className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 [scrollbar-width:thin]">
               {WORK_FILTERS.map((f) => (
                 <button
                   key={f.key}
-                  role="tab"
-                  aria-selected={filter === f.key}
+                  aria-pressed={filter === f.key}
                   type="button"
                   onClick={() => setFilter(f.key)}
                   className={cn(
-                    'shrink-0 rounded-full px-4 py-2 font-mono-tech text-xs font-bold transition-colors',
-                    filter === f.key ? 'bg-white text-[#07070D]' : 'bg-white/5 text-white/70 border border-white/10 hover:text-white'
+                    'shrink-0 rounded-full px-4 py-2 font-mono-tech text-xs font-bold border transition-colors',
+                    filter === f.key ? 'bg-white border-white text-[#07070D]' : 'bg-white/5 text-white/70 border-white/10 hover:text-white hover:border-white/25'
                   )}
                 >
                   {pick(f.label, lang)}

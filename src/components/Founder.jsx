@@ -71,19 +71,19 @@ export default function Founder() {
               {f.facts.map((fact) => (
                 <div key={fact.label} className="card-dark rounded-2xl p-4">
                   <dd className="font-display font-extrabold text-2xl sm:text-3xl text-white">{fact.value}</dd>
-                  <dt className="mt-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/45">{fact.label}</dt>
+                  <dt className="mt-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/55">{fact.label}</dt>
                 </div>
               ))}
             </dl>
 
-            <p className="mt-3 font-mono-tech text-[11px] text-white/40">{f.factsNote}</p>
+            <p className="mt-3 font-mono-tech text-[11px] text-white/55">{f.factsNote}</p>
 
-            <div className="mt-8 font-mono-tech text-[10px] uppercase tracking-widest text-white/40">{f.languagesTitle}</div>
+            <div className="mt-8 font-mono-tech text-[10px] uppercase tracking-widest text-white/55">{f.languagesTitle}</div>
             <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
               {f.languages.map((l) => (
                 <li key={l.name} className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2">
                   <span className="font-mono-tech text-xs font-bold text-white">{l.name}</span>
-                  <span className="font-mono-tech text-[11px] text-white/45">{f.repos(l.repos)}</span>
+                  <span className="font-mono-tech text-[11px] text-white/55">{f.repos(l.repos)}</span>
                 </li>
               ))}
             </ul>

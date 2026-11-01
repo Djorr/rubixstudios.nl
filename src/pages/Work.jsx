@@ -8,7 +8,7 @@ export default function Work() {
     <div className="relative min-h-screen bg-ink text-white overflow-x-hidden">
       <Seo titleKey="work" path="/work" />
       <RubixNav />
-      <main>
+      <main id="main">
         <Showcase full />
       </main>
       <Footer />

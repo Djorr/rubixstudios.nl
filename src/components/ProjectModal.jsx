@@ -11,29 +11,63 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
   const [index, setIndex] = useState(startIndex);
   const touchX = useRef(null);
   const thumbsRef = useRef(null);
+  const dialogRef = useRef(null);
   const images = project.images;
   const count = images.length;
+  const titleId = `project-${project.key}-title`;
 
   const go = useCallback((delta) => setIndex((i) => (i + delta + count) % count), [count]);
+
+  // Lock page scroll, move focus into the dialog (close button) and give it back on close.
+  useEffect(() => {
+    const opener = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.querySelector('button[data-close]')?.focus();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      if (opener instanceof HTMLElement) opener.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') go(1);
       if (e.key === 'ArrowLeft') go(-1);
+      // Keep Tab inside the dialog while it is open.
+      if (e.key === 'Tab') {
+        const dialog = dialogRef.current;
+        const items = Array.from(dialog?.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') || []);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const outside = !dialog.contains(document.activeElement);
+        if (e.shiftKey && (document.activeElement === first || outside)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || outside)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [go, onClose]);
 
   useEffect(() => {
     thumbsRef.current?.children[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }, [index]);
+
+  // Preload the neighbours so arrowing through the carousel does not flash.
+  useEffect(() => {
+    if (count < 2) return;
+    [images[(index + 1) % count], images[(index - 1 + count) % count]].forEach((im) => {
+      const img = new window.Image();
+      img.src = im.src;
+    });
+  }, [index, images, count]);
 
   const current = images[index];
   const hasImages = count > 0;
@@ -41,9 +75,10 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
 
   return createPortal(
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={pick(project.title, lang)}
+      aria-labelledby={titleId}
       className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm overflow-y-auto lg:overflow-hidden"
       onClick={onClose}
     >
@@ -57,15 +92,16 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
           <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
             <div className="min-w-0">
               <div className="font-display font-bold text-white truncate">{pick(project.title, lang)}</div>
-              <div className="font-mono-tech text-[11px] text-white/45">
+              <div className="font-mono-tech text-[11px] text-white/55" aria-live="polite">
                 {index + 1} / {count} · {pick(current.cap, lang)}
               </div>
             </div>
             <button
               type="button"
+              data-close
               onClick={onClose}
               aria-label={t.showcase.close}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors"
             >
               <X size={20} />
             </button>
@@ -85,8 +121,8 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
               key={current.src}
               src={current.src}
               alt={pick(current.cap, lang)}
+              decoding="async"
               className="max-h-[58vh] lg:max-h-full max-w-full object-contain rounded-lg"
-              style={{ imageRendering: 'auto' }}
             />
             {count > 1 && (
               <>
@@ -94,7 +130,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
                   type="button"
                   onClick={() => go(-1)}
                   aria-label={t.showcase.prev}
-                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/80"
+                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/80 transition-colors"
                 >
                   <ChevronLeft size={22} />
                 </button>
@@ -102,7 +138,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
                   type="button"
                   onClick={() => go(1)}
                   aria-label={t.showcase.next}
-                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/80"
+                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/80 transition-colors"
                 >
                   <ChevronRight size={22} />
                 </button>
@@ -117,9 +153,10 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={pick(im.cap, lang)}
+                aria-current={i === index || undefined}
                 className={cn(
                   'h-14 w-20 sm:h-16 sm:w-24 shrink-0 overflow-hidden rounded-md ring-2 transition',
-                  i === index ? 'ring-white' : 'ring-transparent opacity-50 hover:opacity-100'
+                  i === index ? 'ring-white' : 'ring-transparent opacity-50 hover:opacity-100 focus-visible:opacity-100'
                 )}
               >
                 <img src={im.src} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -139,9 +176,10 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
           {!hasImages && (
             <button
               type="button"
+              data-close
               onClick={onClose}
               aria-label={t.showcase.close}
-              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors"
             >
               <X size={20} />
             </button>
@@ -152,8 +190,8 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
           >
             {pick(project.tag, lang)}
           </span>
-          <h3 className="mt-3 font-display font-extrabold text-3xl text-white">{pick(project.title, lang)}</h3>
-          <div className="font-mono-tech text-xs text-white/40 mt-1">{project.period}</div>
+          <h3 id={titleId} className="mt-3 font-display font-extrabold text-3xl text-white">{pick(project.title, lang)}</h3>
+          <div className="font-mono-tech text-xs text-white/55 mt-1">{project.period}</div>
           <p className="mt-4 text-white/70 leading-relaxed">{pick(project.summary, lang)}</p>
 
           {project.stats && (
@@ -161,7 +199,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
               {project.stats.map((s) => (
                 <div key={s.value} className="rounded-xl bg-white/5 p-3">
                   <dd className="font-display font-extrabold text-xl" style={{ color: project.color }}>{s.value}</dd>
-                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/45 leading-tight">{pick(s.label, lang)}</dt>
+                  <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/55 leading-tight">{pick(s.label, lang)}</dt>
                 </div>
               ))}
             </dl>
@@ -183,7 +221,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             </p>
           )}
 
-          <div className="mt-6 font-mono-tech text-[10px] uppercase tracking-widest text-white/40">{t.showcase.builtWith}</div>
+          <div className="mt-6 font-mono-tech text-[10px] uppercase tracking-widest text-white/55">{t.showcase.builtWith}</div>
           <ul className="mt-2 flex flex-wrap gap-2">
             {project.stack.map((s) => (
               <li key={s} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono-tech text-xs text-white/75">{s}</li>

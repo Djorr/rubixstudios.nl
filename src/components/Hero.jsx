@@ -48,9 +48,9 @@ export default function Hero() {
             <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-3">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink"
               >
-                {h.ctaPrimary} <ArrowRight size={16} />
+                {h.ctaPrimary} <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#portfolio"
@@ -65,7 +65,7 @@ export default function Hero() {
                 <div key={s.label} className="border-l border-white/10 pl-3 sm:pl-4">
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-display font-extrabold text-2xl sm:text-3xl text-white">{s.value}</dd>
-                  <dd className="mt-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/45 leading-snug">{s.label}</dd>
+                  <dd className="mt-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/55 leading-snug">{s.label}</dd>
                 </div>
               ))}
             </dl>
@@ -79,7 +79,7 @@ export default function Hero() {
           >
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#FF0055]/30 via-[#1E90FF]/20 to-[#00C2A8]/30 blur-2xl" aria-hidden="true" />
             <div className="relative rounded-2xl border border-white/10 bg-[#0C0C16]/90 shadow-2xl shadow-black/60 overflow-hidden">
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3" aria-hidden="true">
                 <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
                 <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
                 <span className="h-3 w-3 rounded-full bg-[#28C840]" />
@@ -98,7 +98,7 @@ export default function Hero() {
                     <span className={i === h.terminal.lines.length - 1 ? 'text-white font-bold' : 'text-white/75'}>{l.t}</span>
                   </motion.div>
                 ))}
-                <div className="flex gap-3 text-white/40">
+                <div className="flex gap-3 text-white/40" aria-hidden="true">
                   <span className="text-[#FFD600]">$</span>
                   <span className="blink">▍</span>
                 </div>

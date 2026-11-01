@@ -53,21 +53,21 @@ export default function CallPicker({ value, onChange }) {
           </div>
           <div>
             <div className="font-display font-bold text-white">{c.title}</div>
-            <p className="text-sm text-white/55">{c.lead}</p>
+            <p className="text-sm text-white/60">{c.lead}</p>
           </div>
         </div>
         {value.day && (
           <button
             type="button"
             onClick={() => onChange({ day: '', time: '' })}
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono-tech text-xs text-white/50 hover:text-white hover:bg-white/10"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono-tech text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X size={14} /> {c.clear}
           </button>
         )}
       </div>
 
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+      <div role="group" aria-label={c.title} className="mt-4 flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 [scrollbar-width:thin]">
         {days.map((d) => {
           const key = isoDay(d);
           const active = value.day === key;
@@ -77,9 +77,10 @@ export default function CallPicker({ value, onChange }) {
               type="button"
               onClick={() => onChange({ day: key, time: value.day === key ? value.time : '' })}
               aria-pressed={active}
+              aria-label={d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
               className={cn(
                 'shrink-0 w-16 rounded-xl border px-2 py-2 text-center transition-colors',
-                active ? 'border-transparent bg-[#FF0055] text-white' : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25'
+                active ? 'border-transparent bg-[#FF0055] text-white' : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25 hover:text-white'
               )}
             >
               <div className="font-mono-tech text-[10px] uppercase">{d.toLocaleDateString(locale, { weekday: 'short' })}</div>
@@ -102,7 +103,7 @@ export default function CallPicker({ value, onChange }) {
                 aria-pressed={active}
                 className={cn(
                   'rounded-lg border py-2 font-mono-tech text-xs font-bold transition-colors',
-                  active ? 'border-transparent bg-white text-[#07070D]' : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25'
+                  active ? 'border-transparent bg-white text-[#07070D]' : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25 hover:text-white'
                 )}
               >
                 {s}
@@ -112,7 +113,7 @@ export default function CallPicker({ value, onChange }) {
         </div>
       )}
 
-      <p className="mt-3 font-mono-tech text-[11px] text-white/40">
+      <p aria-live="polite" className="mt-3 font-mono-tech text-[11px] text-white/55">
         {value.day && value.time ? c.chosen(formatCall(value, lang)) : c.note}
       </p>
     </div>

@@ -17,6 +17,7 @@ export const nl = {
     contact: 'Contact',
     cta: 'Plan een gesprek',
     menu: 'Menu',
+    skip: 'Ga naar de inhoud',
   },
 
   hero: {
@@ -163,6 +164,8 @@ export const nl = {
     close: 'Sluiten',
     prev: 'Vorige afbeelding',
     next: 'Volgende afbeelding',
+    filterLabel: 'Projecten filteren',
+    imageCount: (n) => `${n} afbeelding${n === 1 ? '' : 'en'}`,
   },
 
   reviews: {
@@ -259,6 +262,8 @@ export const nl = {
     submit: 'Verstuur mijn idee',
     sending: 'Bezig met versturen…',
     errorRequired: 'Vul voor- en achternaam, e-mail en je idee in.',
+    errorEmail: 'Dat e-mailadres lijkt niet te kloppen. Controleer het en probeer opnieuw.',
+    removeFile: 'Bestand verwijderen',
     errorGeneric: 'Er ging iets mis. Probeer het opnieuw of mail direct.',
     successTitle: 'Top, je idee is binnen! 🎉',
     successBody: (name, email) => `Bedankt ${name}! Ik neem via ${email} contact met je op om een gesprek in te plannen.`,

@@ -28,13 +28,13 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="card-dark rounded-3xl p-6 sm:p-7 flex flex-col"
+              className="card-dark rounded-3xl p-6 sm:p-7 flex flex-col hover:border-white/20 transition-colors duration-300"
             >
               <Quote size={26} className="text-[#FFD600]" aria-hidden="true" />
               <blockquote className="mt-4 text-white/80 leading-relaxed flex-1">{r.quote[lang] || r.quote.en}</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
                 {r.logo ? (
-                  <img src={r.logo} alt="" className="h-11 w-11 rounded-xl object-cover" />
+                  <img src={r.logo} alt="" width="44" height="44" loading="lazy" decoding="async" className="h-11 w-11 rounded-xl object-cover" />
                 ) : (
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 font-display font-extrabold text-white">
                     {r.name.slice(0, 1)}
@@ -42,7 +42,7 @@ export default function Testimonials() {
                 )}
                 <div>
                   <div className="font-display font-bold text-white">{r.name}</div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-white/45">{r.role[lang] || r.role.en}</div>
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-white/55">{r.role[lang] || r.role.en}</div>
                 </div>
               </figcaption>
             </motion.figure>
