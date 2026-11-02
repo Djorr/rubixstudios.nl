@@ -27,6 +27,8 @@ nothing is booked automatically. Nothing is paid for on this site.
 - **Bloom Cloud**: a software licensing platform with a Discord bot.
 - **MatrixPearls**: an ender pearl reliability system with a 3D replay web panel.
 - **Drivin2Solutions**: an all-in-one platform for driving schools (https://driven2solutions.nl).
+- **Bien Fitness**: a complete redesign concept for the website of a gym in Amsterdam
+  Zuidoost, built on own initiative, not commissioned (https://bienfitness.vercel.app/).
 - **TurtleMC, Kunai, SwiftPvP**: plugins and cores for HCF/UHCF networks.
 - **MT-Grinding, Linguify, Billify, Dynamic Shop**: Minecraft server plugins.
 - **Invitree, DM Request**: Discord bots.

@@ -543,6 +543,51 @@ export const PROJECTS = [
     ],
   },
   {
+    key: 'bienfitness',
+    url: 'https://bienfitness.vercel.app/',
+    title: 'Bien Fitness',
+    category: 'web',
+    tag: { nl: 'Redesign-concept · Sportschool', en: 'Redesign concept · Gym' },
+    period: '2026',
+    color: '#E11D2E',
+    summary: {
+      nl: 'Een volledig nieuw ontwerp voor de website van Bien Fitness, een sportschool in Amsterdam Zuidoost. Niet in opdracht, maar uit eigen inspiratie: ik zag wat de site kon zijn en bouwde het. Van hero met prijs tot lesrooster, abonnementen, trainers, reviews en een cookiebanner die netjes werkt.',
+      en: 'A complete new design for the website of Bien Fitness, a gym in Amsterdam Zuidoost. Not commissioned, but built from my own inspiration: I saw what the site could be and built it. From a hero with pricing to a class schedule, memberships, trainers, reviews and a cookie banner that behaves.',
+    },
+    highlights: {
+      nl: [
+        'Hero die meteen verkoopt: prijs, openingstijden, Google-score en twee knoppen',
+        'Lid worden in drie stappen en een proefles boeken zonder inschrijving',
+        'Abonnementen, lesrooster per dag en trainers in één overzicht',
+        'Echte Google-reviews, Instagram-feed en veelgestelde vragen',
+        'Snel, mobile-first en gebouwd om zelf bij te houden',
+      ],
+      en: [
+        'A hero that sells right away: price, opening hours, Google rating and two buttons',
+        'Join in three steps and book a trial class without signing up',
+        'Memberships, a day-by-day class schedule and trainers in one overview',
+        'Real Google reviews, an Instagram feed and an FAQ',
+        'Fast, mobile-first and built to be maintained by the owner',
+      ],
+    },
+    note: {
+      nl: 'Eigen initiatief: dit redesign is niet in opdracht van Bien Fitness gemaakt. Zo laat ik zien wat ik voor een bestaande website kan betekenen.',
+      en: 'Own initiative: this redesign was not commissioned by Bien Fitness. It shows what I can do for an existing website.',
+    },
+    stack: ['Astro', 'HTML', 'CSS', 'JavaScript', 'Vercel'],
+    images: [
+      img('bienfitness', 'site-hero', 'De nieuwe homepage', 'The new homepage'),
+      img('bienfitness', 'site-lidmaatschap', 'Lid worden in drie stappen', 'Joining in three steps'),
+      img('bienfitness', 'site-proefles', 'Een proefles boeken', 'Booking a trial class'),
+      img('bienfitness', 'site-voordelen', 'De voordelen van de sportschool', 'What the gym offers'),
+      img('bienfitness', 'site-abonnementen', 'Abonnementen', 'Memberships'),
+      img('bienfitness', 'site-lesrooster', 'Lesrooster per dag', 'Class schedule per day'),
+      img('bienfitness', 'site-trainers', 'De trainers', 'The trainers'),
+      img('bienfitness', 'site-reviews', 'Google-reviews van leden', 'Google reviews from members'),
+      img('bienfitness', 'site-mobiel', 'Op de telefoon', 'On the phone'),
+    ],
+  },
+  {
     key: 'drivin2solutions',
     commits: 342,
     url: 'https://driven2solutions.nl',
@@ -594,4 +639,4 @@ export const PROJECTS = [
 export const BY_COMMITS = [...PROJECTS].sort((a, b) => (b.commits || 0) - (a.commits || 0));
 
 /** The landing page shows these, in this order (websites first); the rest lives on /work. */
-export const LANDING_KEYS = ['drivin2solutions', 'ruyazo', 'daybreak', 'crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'turtlemc', 'mt-grinding'];
+export const LANDING_KEYS = ['bienfitness', 'drivin2solutions', 'ruyazo', 'daybreak', 'crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'turtlemc'];
