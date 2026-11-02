@@ -574,7 +574,7 @@ export const PROJECTS = [
       nl: 'Eigen initiatief: dit redesign is niet in opdracht van Bien Fitness gemaakt. Zo laat ik zien wat ik voor een bestaande website kan betekenen.',
       en: 'Own initiative: this redesign was not commissioned by Bien Fitness. It shows what I can do for an existing website.',
     },
-    stack: ['Astro', 'HTML', 'CSS', 'JavaScript', 'Vercel'],
+    stack: ['Base44', 'HTML', 'CSS', 'JavaScript', 'Vercel'],
     images: [
       img('bienfitness', 'site-hero', 'De nieuwe homepage', 'The new homepage'),
       img('bienfitness', 'site-lidmaatschap', 'Lid worden in drie stappen', 'Joining in three steps'),
