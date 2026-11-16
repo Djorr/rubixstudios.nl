@@ -77,11 +77,23 @@ export default function ContactSection() {
   const [error, setError] = useState('');
   const [invalid, setInvalid] = useState([]);
 
-  // An idea typed in the hero lands in the message field.
+  // An idea typed in the hero lands in the message field, with the matching services ticked.
   useEffect(() => {
-    const fill = (text) => {
-      if (!text) return;
-      setForm((f) => ({ ...f, message: text }));
+    const known = SERVICE_BLOCKS.map((b) => b.key);
+    const fill = (payload) => {
+      if (!payload) return;
+      let data = payload;
+      if (typeof payload === 'string') {
+        try {
+          data = JSON.parse(payload);
+        } catch {
+          data = null;
+        }
+      }
+      if (!data || typeof data !== 'object') data = { message: String(payload) };
+      if (data.message) setForm((f) => ({ ...f, message: String(data.message) }));
+      const services = (Array.isArray(data.services) ? data.services : []).filter((k) => known.includes(k));
+      if (services.length) setSelected((p) => [...new Set([...p, ...services])]);
       try {
         window.sessionStorage.removeItem(IDEA_STORAGE_KEY);
       } catch {

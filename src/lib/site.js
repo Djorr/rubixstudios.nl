@@ -13,7 +13,10 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/company/70387745';
 
 export const GITHUB_URL = 'https://github.com/djorr';
 
-/** The idea typed in the hero travels to the contact form through these. */
+/**
+ * The idea typed in the hero travels to the contact form through these.
+ * The payload is { message, services } (services are SERVICE_BLOCKS keys).
+ */
 export const IDEA_EVENT = 'rubix:idea';
 export const IDEA_STORAGE_KEY = 'rubix-idea';
 
@@ -50,6 +53,16 @@ export const SERVICE_BLOCKS = [
   { key: 'Discord bot', icon: 'bot', color: '#5865F2' },
   { key: 'Game development', icon: 'game', color: '#16A34A' },
 ];
+
+/** Which contact form block belongs to each expertise the AI analyser can suggest. */
+export const SERVICE_FOR_EXPERTISE = {
+  branding: 'Branding',
+  web: 'Website',
+  software: 'Automation',
+  marketing: 'Online marketing',
+  content: 'Content creation',
+  ai: 'AI agent',
+};
 
 /**
  * Clients and partners shown in the "trusted by" strip.
