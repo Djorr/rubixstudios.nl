@@ -22,8 +22,8 @@ export default function Home() {
         <PainPoints />
         <Marquee />
         <Partners />
-        <Services />
         <Showcase />
+        <Services />
         <Testimonials />
         <Founder />
         <Process />
