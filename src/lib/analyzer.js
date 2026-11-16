@@ -73,6 +73,11 @@ function underLimit() {
   return true;
 }
 
+/** Answers of this visit, so switching language back and forth does not ask (or count) twice. */
+const cache = new Map();
+const cacheKey = ({ text, kind, lang }) => `${lang}|${kind}|${text.trim()}`;
+export const isCached = (args) => cache.has(cacheKey(args));
+
 const clean = (v, max) => String(v ?? '').replace(/[–—]/g, ',').trim().slice(0, max);
 
 /**
@@ -81,6 +86,8 @@ const clean = (v, max) => String(v ?? '').replace(/[–—]/g, ',').trim().slice
  * Throws an Error with message 'limit' when the daily cap is reached, or on any failure.
  */
 export async function analyzeIdea({ text, kind, lang }) {
+  const key = cacheKey({ text, kind, lang });
+  if (cache.has(key)) return cache.get(key);
   if (!underLimit()) throw new Error('limit');
   const res = await base44.integrations.Core.InvokeLLM({
     prompt: buildPrompt({ text: text.slice(0, IDEA_MAX), kind, lang }),
@@ -93,10 +100,12 @@ export async function analyzeIdea({ text, kind, lang }) {
     .map((s) => ({ expertise: s.expertise, title: clean(s.title, 80), description: clean(s.description, 400) }));
   const summary = clean(data?.summary, 400);
   if (!summary) throw new Error('empty');
-  return {
+  const out = {
     onTopic: Boolean(data?.on_topic) && solutions.length > 0,
     summary,
     solutions,
     firstStep: clean(data?.first_step, 300),
   };
+  cache.set(key, out);
+  return out;
 }

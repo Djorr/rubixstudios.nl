@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp, ArrowRight, Bot, Check, Clapperboard, Globe, Loader2, Megaphone, Palette, RotateCcw, Sparkles, Zap } from 'lucide-react';
 import Cube3D from '@/components/three/Cube3D';
-import { IDEA_MAX, IDEA_MIN, analyzeIdea } from '@/lib/analyzer';
+import { IDEA_MAX, IDEA_MIN, analyzeIdea, isCached } from '@/lib/analyzer';
 import { EXPERTISES } from '@/lib/cube';
 import { useI18n } from '@/lib/i18n';
 import { IDEA_EVENT, IDEA_STORAGE_KEY, SERVICE_FOR_EXPERTISE } from '@/lib/site';
@@ -100,6 +100,8 @@ export default function Hero() {
   const fieldRef = useRef(null);
   const panelRef = useRef(null);
   const runRef = useRef(0);
+  // What was last sent to the AI: { text, kind, lang }.
+  const lastRef = useRef(null);
   const reduced = useReducedMotion();
   const word = useRotating(h.rotating);
   const placeholder = useTypewriter(h.prompt.examples[kind], idea === '');
@@ -145,13 +147,18 @@ export default function Hero() {
       return;
     }
     setTooShort(false);
+    analyse({ text, kind, lang });
+  };
+
+  const analyse = async (input) => {
     runRef.current += 1;
     const run = runRef.current;
+    lastRef.current = input;
     setResult(null);
     setPhase('loading');
     try {
       // The short wait keeps the steps readable when the answer is instant.
-      const [data] = await Promise.all([analyzeIdea({ text, kind, lang }), wait(1900)]);
+      const [data] = await Promise.all([analyzeIdea(input), wait(isCached(input) ? 500 : 1900)]);
       if (run !== runRef.current) return;
       setResult(data);
       setPhase(data.onTopic ? 'result' : 'offtopic');
@@ -161,7 +168,16 @@ export default function Hero() {
     }
   };
 
+  // The visitor switched language: show the analysis in that language too.
+  useEffect(() => {
+    const last = lastRef.current;
+    if (!last || last.lang === lang) return;
+    if (phase === 'loading' || phase === 'result' || phase === 'offtopic') analyse({ ...last, lang });
+    // Only the language switch should trigger this, so `lang` is the one dependency.
+  }, [lang]);
+
   const reset = (clear) => {
+    lastRef.current = null;
     runRef.current += 1;
     if (clear) setIdea('');
     setResult(null);
