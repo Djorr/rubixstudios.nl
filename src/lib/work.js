@@ -657,7 +657,6 @@ export const PROJECTS = [
   {
     key: 'drivin2solutions',
     commits: 342,
-    url: 'https://driven2solutions.nl',
     title: 'Drivin2Solutions',
     category: 'web',
     tag: { nl: 'Platform voor rijscholen', en: 'Driving school platform' },

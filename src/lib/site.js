@@ -29,6 +29,8 @@ export const FOUNDER = {
   github: GITHUB_URL,
   linkedin: 'https://www.linkedin.com/in/la-shawn-pufflijk/',
   avatar: '/team/la-shawn.webp',
+  // Path to the founder video (e.g. '/team/founder.mp4'); null shows the photo.
+  video: null,
   // First commit on GitHub; used for "years building" counters.
   since: 2017,
 };
@@ -86,7 +88,7 @@ export const PARTNERS = [
     key: 'drivin2solutions',
     name: 'Drivin2Solutions',
     logo: '/partners/drivin2solutions.webp',
-    url: 'https://driven2solutions.nl',
+    url: null,
     color: '#2563EB',
     tag: { nl: 'Rijschoolplatform', en: 'Driving school platform' },
   },

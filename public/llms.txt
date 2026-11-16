@@ -1,7 +1,7 @@
 # Rubix Studios
 
-> Rubix Studios is a Dutch one-person software studio run by La-Shawn (Djorr), founder and
-> software engineer. Its expertises are branding, websites and webshops, software and
+> Rubix Studios is a Dutch software studio founded in 2017 by La-Shawn (Djorr), founder and
+> developer. Its expertises are branding, websites and webshops, software and
 > automation, online marketing, content creation, and AI and innovation. It also builds
 > Discord bots and Minecraft servers.
 
@@ -22,7 +22,7 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
   that shows revenue, staff costs and hours per location and forecasts the revenue of the coming days.
 - **Rebuild** (https://www.rebuildnow.nl): the website of an AI automation company from Amsterdam,
   with an AI check, a chatbot and case pages.
-- **Drivin2Solutions** (https://driven2solutions.nl): an all-in-one platform for driving schools.
+- **Drivin2Solutions**: an all-in-one platform for driving schools.
 - **AI construction planner** (in development): an AI that keeps track of a real estate company's
   construction planning and sends an update when action is needed.
 - **Daybreak Trader**: an AI trading bot for MetaTrader 5 with a web app and Telegram signals.

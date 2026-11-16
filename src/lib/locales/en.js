@@ -26,11 +26,11 @@ export const en = {
     lineGradient: 'Rubix Studios',
     line2: 'builds it.',
     lead: 'Branding, websites, software and AI for your business: from a brand people recognise to invoices that send themselves and chatbots that answer your customers. One studio, direct contact, no agency rates.',
-    ctaPrimary: 'Tell me your idea',
+    ctaPrimary: 'Tell us your idea',
     ctaSecondary: 'See the work',
     stats: [
       { value: '2017', label: 'Building since' },
-      { value: '1-on-1', label: 'Straight to the developer' },
+      { value: '1-on-1', label: 'Straight to the developers' },
       { value: '60K+', label: 'Users served by one bot' },
     ],
     terminal: {
@@ -59,7 +59,7 @@ export const en = {
 
   partners: {
     eyebrow: '// Trusted by',
-    title: 'Partners who build with me',
+    title: 'Partners who build with us',
     hint: 'Hover a logo to pause, click to visit.',
   },
 
@@ -95,8 +95,8 @@ export const en = {
       },
     },
     turnTitle: 'That’s what Rubix Studios is for.',
-    turnBody: 'One developer who thinks along, tells you honestly what it costs and just builds it. From idea to live, and I stay reachable afterwards.',
-    turnCta: 'How I help',
+    turnBody: 'A studio that thinks along, tells you honestly what it costs and just builds it. From idea to live, and we stay reachable afterwards.',
+    turnCta: 'How we help',
   },
 
   services: {
@@ -181,22 +181,32 @@ export const en = {
   },
 
   founder: {
-    eyebrow: '// Behind Rubix Studios',
-    titleBefore: 'Hi, I’m La‑Shawn. Everyone knows me as ',
-    titleGradient: 'Djorr.',
-    role: 'Founder & Software Engineer',
+    eyebrow: '// The people behind Rubix Studios',
+    titleBefore: 'A studio of developers, ',
+    titleGradient: 'built on one idea.',
+    role: 'Founder & developer',
+    knownAs: 'Known online as Djorr',
     bio: [
-      'Rubix Studios is me. I’ve been programming since 2017 and started, like so many developers, with Minecraft plugins and Discord bots. Today I mostly build websites, automations and AI for businesses: from chatbots to dashboards that predict your week.',
-      'No account managers, no middle layers. You talk directly to the person building your project. That keeps it fast, honest and affordable.',
+      'Rubix Studios was founded in 2017 by La‑Shawn, known online as Djorr. What started with one developer and a few Minecraft plugins has grown into a studio of developers, designers and AI specialists who build brands, websites, software and AI for businesses.',
+      'We are small enough that you always talk to the people who build your project, and big enough to take it from the first idea to a product that runs every day.',
     ],
+    quoteLabel: 'A word from the founder',
+    quote: [
+      'I started Rubix Studios with one idea: nothing is impossible.',
+      'Back then it was just me, a laptop and a problem nobody wanted to solve. So I solved it myself.',
+      'Today we are a studio of developers, and that idea is still the rule we work by. If it does not exist yet, we build it. If it cannot be done yet, we keep going until it can.',
+      'You bring the idea. We make it possible.',
+    ],
+    quoteBy: 'La‑Shawn "Djorr", founder and developer',
+    videoLabel: 'Video: a word from the founder of Rubix Studios',
     facts: [
       { value: '2017', label: 'First commit' },
       { value: '215', label: 'Repos on GitHub' },
       { value: '178', label: 'Private (client work)' },
       { value: '10', label: 'Organisations' },
     ],
-    factsNote: '37 public and 178 private repos, including every organisation. Most projects are for clients and therefore not public.',
-    languagesTitle: 'Languages in my repos',
+    factsNote: 'The founder’s GitHub: 37 public and 178 private repos, including every organisation. Most projects are for clients and therefore not public.',
+    languagesTitle: 'Languages in those repos',
     repos: (n) => `${n} repo${n === 1 ? '' : 's'}`,
     languages: [
       { name: 'Java', repos: 101 },
@@ -210,7 +220,7 @@ export const en = {
       { name: 'Lua', repos: 1 },
     ],
     stack: ['React', 'Next.js', 'Node.js', 'Laravel', 'Vue', 'Supabase', 'PostgreSQL', 'MySQL', 'Docker', 'LLMs', 'Discord.js', 'Spigot/Paper', 'Tauri'],
-    github: 'View my GitHub',
+    github: 'View the GitHub',
     linkedin: 'Connect on LinkedIn',
   },
 
@@ -219,10 +229,10 @@ export const en = {
     titleBefore: 'From idea to live, in ',
     titleGradient: 'four steps.',
     steps: {
-      intro: { title: 'Intro call', desc: 'Tell me your idea. Free call, no obligation, no jargon.' },
+      intro: { title: 'Intro call', desc: 'Tell us your idea. Free call, no obligation, no jargon.' },
       design: { title: 'Plan & price', desc: 'A clear plan with an honest price up front. No surprises.' },
-      build: { title: 'Build', desc: 'I build, you see the progress. Feedback along the way, always reachable.' },
-      launch: { title: 'Live & support', desc: 'Tested, live and ready to grow. I stay available for updates.' },
+      build: { title: 'Build', desc: 'We build, you see the progress. Feedback along the way, always reachable.' },
+      launch: { title: 'Live & support', desc: 'Tested, live and ready to grow. We stay available for updates.' },
     },
   },
 
@@ -230,7 +240,7 @@ export const en = {
     eyebrow: '// Contact',
     titleBefore: 'Ready for the ',
     titleGradient: 'next level?',
-    lead: 'Pick what you need, tell me about your idea and I’ll reply within 24 hours. No obligation, nothing is paid for here.',
+    lead: 'Pick what you need, tell us about your idea and we’ll reply within 24 hours. No obligation, nothing is paid for here.',
     mailDirect: 'Or mail directly at',
     blocks: {
       'Branding': 'Branding',
@@ -255,17 +265,17 @@ export const en = {
       lastName: 'Last name',
       email: 'name@company.com',
       phone: '+31 6 12 34 56 78',
-      message: 'Tell me what you want built or automated…',
+      message: 'Tell us what you want built or automated…',
       upload: 'Click to choose a file',
     },
     call: {
       title: 'Book an intro call right away',
-      lead: 'Pick a day and time that suits you (optional). I will confirm the call by e-mail.',
-      note: 'No time picked? Then I will e-mail you to plan one.',
-      chosen: (when) => `Picked: ${when}. After sending, I will confirm it by e-mail.`,
+      lead: 'Pick a day and time that suits you (optional). We will confirm the call by e-mail.',
+      note: 'No time picked? Then we will e-mail you to plan one.',
+      chosen: (when) => `Picked: ${when}. After sending, we will confirm it by e-mail.`,
       clear: 'Clear',
       success: (name, when, email) =>
-        `Thanks ${name}! Your request for a call on ${when} has been sent. I will confirm it as soon as possible via ${email}.`,
+        `Thanks ${name}! Your request for a call on ${when} has been sent. We will confirm it as soon as possible via ${email}.`,
     },
     submit: 'Send my idea',
     sending: 'Sending…',
@@ -274,13 +284,13 @@ export const en = {
     removeFile: 'Remove file',
     errorGeneric: 'Something went wrong. Try again, or mail directly.',
     successTitle: 'Nice, your idea landed! 🎉',
-    successBody: (name, email) => `Thanks ${name}! I’ll get back to you at ${email} to plan a call.`,
+    successBody: (name, email) => `Thanks ${name}! We’ll get back to you at ${email} to plan a call.`,
     successAgain: 'Send another idea',
   },
 
   footer: {
     navTitle: 'Navigation',
-    reachTitle: 'Reach me',
+    reachTitle: 'Reach us',
     days: 'Monday to Friday',
     hours: '09:00 - 17:00',
     followTitle: 'Follow Rubix Studios',

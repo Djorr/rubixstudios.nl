@@ -30,7 +30,7 @@ export const nl = {
     ctaSecondary: 'Bekijk projecten',
     stats: [
       { value: '2017', label: 'Aan het bouwen sinds' },
-      { value: '1-op-1', label: 'Direct met de developer' },
+      { value: '1-op-1', label: 'Direct met de developers' },
       { value: '60K+', label: 'Gebruikers bediend door één bot' },
     ],
     terminal: {
@@ -59,7 +59,7 @@ export const nl = {
 
   partners: {
     eyebrow: '// Vertrouwd door',
-    title: 'Partners die op mij bouwen',
+    title: 'Partners die op ons bouwen',
     hint: 'Beweeg over een logo om te pauzeren, klik om te bekijken.',
   },
 
@@ -95,8 +95,8 @@ export const nl = {
       },
     },
     turnTitle: 'Daar is Rubix Studios voor.',
-    turnBody: 'Eén developer die meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live, en daarna blijf ik bereikbaar.',
-    turnCta: 'Zo help ik je',
+    turnBody: 'Een studio die meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live, en daarna blijven we bereikbaar.',
+    turnCta: 'Zo helpen we je',
   },
 
   services: {
@@ -181,22 +181,32 @@ export const nl = {
   },
 
   founder: {
-    eyebrow: '// Achter Rubix Studios',
-    titleBefore: 'Hoi, ik ben La‑Shawn. Iedereen kent me als ',
-    titleGradient: 'Djorr.',
-    role: 'Founder & Software Engineer',
+    eyebrow: '// De mensen achter Rubix Studios',
+    titleBefore: 'Een studio van developers, ',
+    titleGradient: 'gebouwd op één idee.',
+    role: 'Oprichter & developer',
+    knownAs: 'Online bekend als Djorr',
     bio: [
-      'Rubix Studios, dat ben ik. Ik programmeer sinds 2017 en begon, zoals zoveel developers, met Minecraft-plugins en Discord bots. Nu bouw ik vooral websites, automatiseringen en AI voor bedrijven: van chatbots tot dashboards die je week voorspellen.',
-      'Geen accountmanagers, geen tussenlagen. Je praat direct met degene die jouw project bouwt. Dat houdt het snel, eerlijk en betaalbaar.',
+      'Rubix Studios is in 2017 opgericht door La‑Shawn, online bekend als Djorr. Wat begon met één developer en een paar Minecraft-plugins is uitgegroeid tot een studio van developers, designers en AI-specialisten die merken, websites, software en AI bouwen voor bedrijven.',
+      'We zijn klein genoeg dat je altijd praat met de mensen die jouw project bouwen, en groot genoeg om het van het eerste idee tot een product te brengen dat elke dag draait.',
     ],
+    quoteLabel: 'Een woord van de oprichter',
+    quote: [
+      'Ik ben Rubix Studios begonnen met één idee: niets is onmogelijk.',
+      'Toen was het alleen ik, een laptop en een probleem dat niemand wilde oplossen. Dus loste ik het zelf op.',
+      'Nu zijn we een studio van developers, en dat idee is nog steeds de regel waar we naar werken. Bestaat het nog niet, dan bouwen we het. Kan het nog niet, dan gaan we door tot het kan.',
+      'Jij brengt het idee. Wij maken het mogelijk.',
+    ],
+    quoteBy: 'La‑Shawn "Djorr", oprichter en developer',
+    videoLabel: 'Video: een woord van de oprichter van Rubix Studios',
     facts: [
       { value: '2017', label: 'Eerste commit' },
       { value: '215', label: 'Repo’s op GitHub' },
       { value: '178', label: 'Privé (klantwerk)' },
       { value: '10', label: 'Organisaties' },
     ],
-    factsNote: '37 publieke en 178 privé-repo’s, inclusief alle organisaties. De meeste projecten zijn voor klanten en daarom niet openbaar.',
-    languagesTitle: 'Talen in mijn repo’s',
+    factsNote: 'De GitHub van de oprichter: 37 publieke en 178 privé-repo’s, inclusief alle organisaties. De meeste projecten zijn voor klanten en daarom niet openbaar.',
+    languagesTitle: 'Talen in die repo’s',
     repos: (n) => `${n} repo${n === 1 ? '' : '’s'}`,
     languages: [
       { name: 'Java', repos: 101 },
@@ -210,7 +220,7 @@ export const nl = {
       { name: 'Lua', repos: 1 },
     ],
     stack: ['React', 'Next.js', 'Node.js', 'Laravel', 'Vue', 'Supabase', 'PostgreSQL', 'MySQL', 'Docker', 'LLM’s', 'Discord.js', 'Spigot/Paper', 'Tauri'],
-    github: 'Bekijk mijn GitHub',
+    github: 'Bekijk de GitHub',
     linkedin: 'Connect op LinkedIn',
   },
 
@@ -221,8 +231,8 @@ export const nl = {
     steps: {
       intro: { title: 'Kennismaking', desc: 'Vertel je idee. Gratis gesprek, geen verplichtingen, geen jargon.' },
       design: { title: 'Plan & prijs', desc: 'Een helder plan met een eerlijke prijs vooraf. Geen verrassingen.' },
-      build: { title: 'Bouwen', desc: 'Ik bouw, jij ziet de voortgang. Tussentijds feedback, altijd bereikbaar.' },
-      launch: { title: 'Live & support', desc: 'Getest, live en klaar om te groeien. Ik blijf beschikbaar voor updates.' },
+      build: { title: 'Bouwen', desc: 'Wij bouwen, jij ziet de voortgang. Tussentijds feedback, altijd bereikbaar.' },
+      launch: { title: 'Live & support', desc: 'Getest, live en klaar om te groeien. We blijven beschikbaar voor updates.' },
     },
   },
 
@@ -230,7 +240,7 @@ export const nl = {
     eyebrow: '// Contact',
     titleBefore: 'Klaar voor het ',
     titleGradient: 'volgende level?',
-    lead: 'Kies wat je nodig hebt, vertel over je idee en ik reageer binnen 24 uur. Vrijblijvend, hier wordt niets afgerekend.',
+    lead: 'Kies wat je nodig hebt, vertel over je idee en we reageren binnen 24 uur. Vrijblijvend, hier wordt niets afgerekend.',
     mailDirect: 'Of mail direct naar',
     blocks: {
       'Branding': 'Branding',
@@ -260,12 +270,12 @@ export const nl = {
     },
     call: {
       title: 'Plan direct een kennismakingscall',
-      lead: 'Kies een dag en tijd die jou uitkomt (optioneel). Ik bevestig de call per mail.',
-      note: 'Geen moment gekozen? Dan neem ik per mail contact op om iets te plannen.',
-      chosen: (when) => `Gekozen: ${when}. Na het versturen bevestig ik dit per mail.`,
+      lead: 'Kies een dag en tijd die jou uitkomt (optioneel). We bevestigen de call per mail.',
+      note: 'Geen moment gekozen? Dan nemen we per mail contact op om iets te plannen.',
+      chosen: (when) => `Gekozen: ${when}. Na het versturen bevestigen we dit per mail.`,
       clear: 'Wissen',
       success: (name, when, email) =>
-        `Bedankt ${name}! Je verzoek voor een call op ${when} is verstuurd. Ik bevestig het zo snel mogelijk via ${email}.`,
+        `Bedankt ${name}! Je verzoek voor een call op ${when} is verstuurd. We bevestigen het zo snel mogelijk via ${email}.`,
     },
     submit: 'Verstuur mijn idee',
     sending: 'Bezig met versturen…',
@@ -274,7 +284,7 @@ export const nl = {
     removeFile: 'Bestand verwijderen',
     errorGeneric: 'Er ging iets mis. Probeer het opnieuw of mail direct.',
     successTitle: 'Top, je idee is binnen! 🎉',
-    successBody: (name, email) => `Bedankt ${name}! Ik neem via ${email} contact met je op om een gesprek in te plannen.`,
+    successBody: (name, email) => `Bedankt ${name}! We nemen via ${email} contact met je op om een gesprek in te plannen.`,
     successAgain: 'Nog een idee insturen',
   },
 
