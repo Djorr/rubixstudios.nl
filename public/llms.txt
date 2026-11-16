@@ -1,9 +1,9 @@
 # Rubix Studios
 
 > Rubix Studios is a Dutch one-person software studio run by La-Shawn (Djorr), founder and
-> software engineer. It builds custom Discord bots, Minecraft servers, plugins,
-> launchers and clients, integrations, AI and LLM solutions, automation, websites
-> and SaaS platforms.
+> software engineer. It builds websites and web apps, business process automation,
+> AI chatbots and agents, forecasting dashboards, integrations and SaaS platforms,
+> plus Discord bots and Minecraft servers.
 
 The site is available in English (default) and Dutch. Contact runs through a form
 on the homepage and by e-mail. Visitors can request an intro call at a time that
@@ -12,33 +12,35 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 ## Who
 
 - **La-Shawn, known as Djorr**: founder and software engineer. Programming since 2017, starting with
-  Minecraft plugins, then websites, Discord bots, games and now AI and complete software.
+  Minecraft plugins and Discord bots; today mostly websites, automation and AI for businesses.
   LinkedIn: https://www.linkedin.com/in/la-shawn-pufflijk/
   GitHub: https://github.com/djorr
 
 ## Selected work
 
-- **CashVille**: a complete Dutch roleplay server in Minecraft ("GTA in Minecraft"),
-  with its own launcher, client, resource pack, police, phone, banking, casino and vehicles.
-- **BioVerse**: a community Discord bot for a server with 60,000+ members, built around
-  pixel-art avatars and profiles.
+- **MrEinstein Analytics** (https://mreinsteinanalytics.nl): a dashboard for hospitality businesses
+  that shows revenue, staff costs and hours per location and forecasts the revenue of the coming days.
+- **Rebuild** (https://www.rebuildnow.nl): the website of an AI automation company from Amsterdam,
+  with an AI check, a chatbot and case pages.
+- **Drivin2Solutions** (https://driven2solutions.nl): an all-in-one platform for driving schools.
+- **AI construction planner** (in development): an AI that keeps track of a real estate company's
+  construction planning and sends an update when action is needed.
+- **Daybreak Trader**: an AI trading bot for MetaTrader 5 with a web app and Telegram signals.
+- **BioVerse**: a community Discord bot for a server with 60,000+ members.
 - **Bloom Cloud**: a software licensing platform with a Discord bot.
-- **MatrixPearls**: an ender pearl reliability system with a 3D replay web panel.
-- **Drivin2Solutions**: an all-in-one platform for driving schools (https://driven2solutions.nl).
-- **TurtleMC, Kunai, SwiftPvP**: plugins and cores for HCF/UHCF networks.
-- **MT-Grinding, Linguify, Billify, Dynamic Shop**: Minecraft server plugins.
-- **Invitree, DM Request**: Discord bots.
+- **CashVille**: a complete Dutch roleplay server in Minecraft with its own launcher and client.
 
 All projects with screenshots: https://rubixstudios.nl/work
 
 ## Services
 
-- Discord bots: tickets, moderation, verification, economy, role sync, payments
-- Minecraft and games: plugins, gamemodes, servers, launchers, clients, resource packs
-- AI and LLM solutions: agents and chatbots wired into existing tools
-- Automation: invoices, e-mails, reports, hand-offs
+- Websites and web apps: websites, dashboards, client portals, SaaS platforms
+- Automation: invoices sent automatically, workflows, reporting
+- AI chatbots and agents, LLM integrations
+- Forecasting and planning dashboards
+- AI images and video (Higgsfield integration, generation queue, published to the website)
 - Integrations and APIs
-- Software and web apps
+- Discord bots and Minecraft servers, plugins, launchers and clients
 
 ## Pages
 

@@ -4,8 +4,8 @@ export const nl = {
   short: 'NL',
 
   brand: {
-    tagline: 'Software · Bots · Games · AI',
-    blurb: 'Jouw idee, gebouwd tot op het laatste blokje. Van Discord bot tot Minecraft-server en AI-automatisering.',
+    tagline: 'Websites · Automatisering · AI',
+    blurb: 'Websites, automatiseringen en AI die werk uit handen nemen. Gebouwd door één developer, van idee tot live.',
   },
 
   nav: {
@@ -25,36 +25,36 @@ export const nl = {
     line1: 'Jij hebt het idee.',
     lineGradient: 'Rubix Studios',
     line2: 'bouwt het.',
-    lead: 'Discord bots, Minecraft-servers, integraties, AI-automatisering en complete software. Eén developer, direct contact, geen bureau-tarieven, en alles naar het volgende level.',
+    lead: 'Websites, automatiseringen en AI voor je bedrijf: van facturen die zichzelf versturen tot chatbots die je klanten te woord staan en dashboards die je week voorspellen. Eén developer, direct contact, geen bureau-tarieven.',
     ctaPrimary: 'Vertel je idee',
     ctaSecondary: 'Bekijk projecten',
     stats: [
-      { value: '60K+', label: 'Discord-members bediend' },
       { value: '2017', label: 'Aan het bouwen sinds' },
       { value: '1-op-1', label: 'Direct met de developer' },
+      { value: '60K+', label: 'Gebruikers bediend door één bot' },
     ],
     terminal: {
       title: 'rubix ~ nieuw-project',
       lines: [
         { p: '$', t: 'rubix init "mijn idee"' },
-        { p: '✓', t: 'Discord bot · 60.000 members' },
-        { p: '✓', t: 'Minecraft plugins + custom client' },
-        { p: '✓', t: 'AI-agent gekoppeld aan je tools' },
-        { p: '✓', t: 'Automatisering: 12 uur/week bespaard' },
+        { p: '✓', t: 'Website live' },
+        { p: '✓', t: 'Facturen versturen zichzelf' },
+        { p: '✓', t: 'AI-chatbot staat je klanten te woord' },
+        { p: '✓', t: 'Voorspelling stuurt je planning' },
         { p: '→', t: 'Live. Volgende level bereikt.' },
       ],
     },
   },
 
   marquee: [
-    'DISCORD BOTS',
-    'MINECRAFT',
-    'CUSTOM CLIENTS',
-    'INTEGRATIES',
-    'AI & LLM',
+    'WEBSITES',
     'AUTOMATISERING',
+    'AI-CHATBOTS',
+    'AI-AGENTS',
+    'INTEGRATIES',
+    'VOORSPELLEN',
     'WEB APPS',
-    'GAMES',
+    'AI-CONTENT',
   ],
 
   partners: {
@@ -67,7 +67,7 @@ export const nl = {
     eyebrow: '// Herkenbaar?',
     titleBefore: 'Je hebt een idee. ',
     titleGradient: 'En dan begint het gedoe.',
-    lead: 'Iedereen met een goed idee loopt tegen dezelfde muren aan. Klinkt dit bekend?',
+    lead: 'Iedereen met een goed idee of een groeiend bedrijf loopt tegen dezelfde muren aan. Klinkt dit bekend?',
     items: {
       start: {
         title: 'Je weet niet waar je moet beginnen',
@@ -75,7 +75,7 @@ export const nl = {
       },
       search: {
         title: 'Uren googlen naar een developer',
-        desc: 'Fiverr, Discord, freelance-sites… Iedereen belooft alles, niemand laat iets zien wat jij zoekt.',
+        desc: 'Fiverr, LinkedIn, freelance-sites… Iedereen belooft alles, niemand laat iets zien wat jij zoekt.',
       },
       expensive: {
         title: 'Developers zijn belachelijk duur',
@@ -87,11 +87,11 @@ export const nl = {
       },
       manual: {
         title: 'Alles gaat nog met de hand',
-        desc: 'Copy-pasten tussen systemen, tickets beantwoorden, rollen uitdelen. Elke dag dezelfde klusjes.',
+        desc: 'Facturen versturen, gegevens overtypen, dezelfde mails beantwoorden, plannen in spreadsheets. Elke dag dezelfde klusjes.',
       },
       ai: {
         title: 'AI? Je weet niet hoe je ermee begint',
-        desc: 'Iedereen praat over AI en LLM’s, maar hoe zet je het écht in voor jouw community of bedrijf?',
+        desc: 'Iedereen praat over AI en chatbots, maar hoe zet je het écht aan het werk in je bedrijf?',
       },
     },
     turnTitle: 'Daar is Rubix Studios voor.',
@@ -101,46 +101,52 @@ export const nl = {
 
   services: {
     eyebrow: '// Wat ik bouw',
-    titleBefore: 'Van Discord tot AI: ',
+    titleBefore: 'Van website tot AI: ',
     titleGradient: 'ik bouw het voor je.',
-    lead: 'Geen standaardpakketjes. Alles op maat, gebouwd voor jouw community, server of bedrijf.',
+    lead: 'Geen standaardpakketjes. Alles op maat, gebouwd rond hoe jouw bedrijf echt werkt.',
     more: 'Bespreek dit →',
     items: {
-      discord: {
-        title: 'Discord bots',
-        tag: 'Community',
-        desc: 'Tickets, moderatie, verificatie, economie, rollen-sync en betalingen. Gebouwd om tienduizenden members aan te kunnen.',
-        bullets: ['Ticketsystemen', 'Moderatie & verificatie', 'Slash commands & dashboards'],
-      },
-      minecraft: {
-        title: 'Minecraft & games',
-        tag: 'Games',
-        desc: 'Custom plugins, complete gamemodes, eigen clients, resourcepacks en servers. Van Minetopia tot GTA-in-Minecraft.',
-        bullets: ['Plugins & gamemodes', 'Custom client & accessoires', '1.7 t/m nieuwste versie'],
-      },
-      ai: {
-        title: 'AI & LLM-oplossingen',
-        tag: 'AI',
-        desc: 'AI-agents en chatbots die jouw kennis kennen, vragen beantwoorden en werk uit handen nemen, in jouw toon.',
-        bullets: ['AI-agents & chatbots', 'LLM-koppelingen (GPT, Claude)', 'Slimme support'],
+      web: {
+        title: 'Websites & web apps',
+        tag: 'Web',
+        desc: 'Websites, dashboards, klantportalen en complete platformen. Snel, goed vindbaar en gebouwd om jaren mee te gaan.',
+        bullets: ['Websites', 'Web apps & dashboards', 'SaaS-platformen'],
       },
       automation: {
         title: 'Automatisering',
         tag: 'Flow',
-        desc: 'Processen die zichzelf draaien: facturen, e-mails, rapportages, hand-offs. Minder handwerk, minder fouten.',
-        bullets: ['Workflows', 'Rapportages', 'Notificaties'],
+        desc: 'Processen die zichzelf draaien: facturen die automatisch de deur uit gaan, e-mails, rapportages en overdrachten. Minder handwerk, minder fouten.',
+        bullets: ['Facturen automatisch versturen', 'Workflows', 'Rapportages'],
+      },
+      ai: {
+        title: 'AI-chatbots & agents',
+        tag: 'AI',
+        desc: 'Chatbots en AI-agents die jouw bedrijf kennen, je klanten te woord staan en werk uit handen nemen, in jouw toon.',
+        bullets: ['AI-chatbots', 'AI-agents', 'LLM-koppelingen (GPT, Claude)'],
+      },
+      forecast: {
+        title: 'Voorspellen & plannen',
+        tag: 'Data',
+        desc: 'Dashboards die je cijfers samenbrengen en vooruitkijken: je omzet voorspellen, je planning daarop aanpassen en een seintje krijgen wanneer er actie nodig is.',
+        bullets: ['Omzetvoorspelling', 'Slimmer plannen', 'Meldingen als er actie nodig is'],
+      },
+      content: {
+        title: 'AI-beeld & video',
+        tag: 'Content',
+        desc: 'Beelden en video’s gemaakt met AI, via een koppeling met Higgsfield. Aanvragen gaan in een wachtrij en het resultaat verschijnt vanzelf op je website.',
+        bullets: ['Higgsfield-koppeling', 'Wachtrij voor generaties', 'Direct op je website'],
       },
       integrations: {
         title: 'Integraties & API’s',
         tag: 'Koppelingen',
-        desc: 'Jouw tools laten praten: Discord ↔ webshop, Minecraft ↔ website, CRM ↔ mail. Alles gekoppeld.',
+        desc: 'Jouw tools laten praten: kassa ↔ planning, website ↔ CRM, formulier ↔ mail. Alles gekoppeld.',
         bullets: ['REST & webhooks', 'Betalingen', 'Data-sync'],
       },
-      software: {
-        title: 'Software & web apps',
-        tag: 'Software',
-        desc: 'Websites, dashboards, SaaS-platformen en interne tools. Snel, schaalbaar en gebouwd om jaren mee te gaan.',
-        bullets: ['Web apps & dashboards', 'SaaS-platformen', 'Websites & webshops'],
+      community: {
+        title: 'Discord bots & games',
+        tag: 'Community',
+        desc: 'Waar het allemaal begon, en nog steeds mogelijk: Discord bots voor grote communities en complete Minecraft-servers, plugins, launchers en clients.',
+        bullets: ['Discord bots', 'Minecraft-servers & plugins', 'Launchers & clients'],
       },
     },
   },
@@ -150,7 +156,7 @@ export const nl = {
     titleBefore: 'Niet praten, ',
     titleGradient: 'laten zien.',
     lead: (projects, images) =>
-      `${projects} projecten en ${images} echte screenshots, rechtstreeks uit de game, Discord en het dashboard. Klik op een project om alles te zien.`,
+      `${projects} projecten en ${images} echte screenshots, rechtstreeks uit de websites, dashboards, Discord en de game. Klik op een project om alles te zien.`,
     allTitleBefore: 'Al het werk, ',
     allTitleGradient: 'tot in detail.',
     allMoreTitle: 'Alle projecten',
@@ -180,7 +186,7 @@ export const nl = {
     titleGradient: 'Djorr.',
     role: 'Founder & Software Engineer',
     bio: [
-      'Rubix Studios, dat ben ik. Ik programmeer sinds 2017 en begon, zoals zoveel developers, met Minecraft-plugins. Daarna kwamen websites, Discord bots, games, launchers en nu AI en complete software.',
+      'Rubix Studios, dat ben ik. Ik programmeer sinds 2017 en begon, zoals zoveel developers, met Minecraft-plugins en Discord bots. Nu bouw ik vooral websites, automatiseringen en AI voor bedrijven: van chatbots tot dashboards die je week voorspellen.',
       'Geen accountmanagers, geen tussenlagen. Je praat direct met degene die jouw project bouwt. Dat houdt het snel, eerlijk en betaalbaar.',
     ],
     facts: [
@@ -203,7 +209,7 @@ export const nl = {
       { name: 'Kotlin', repos: 1 },
       { name: 'Lua', repos: 1 },
     ],
-    stack: ['React', 'Node.js', 'Next.js', 'Discord.js', 'Spigot/Paper', 'Fabric', 'Tauri', 'Docker', 'MySQL', 'PostgreSQL', 'LLM’s'],
+    stack: ['React', 'Next.js', 'Node.js', 'Laravel', 'Vue', 'Supabase', 'PostgreSQL', 'MySQL', 'Docker', 'LLM’s', 'Discord.js', 'Spigot/Paper', 'Tauri'],
     github: 'Bekijk mijn GitHub',
     linkedin: 'Connect op LinkedIn',
   },
@@ -232,7 +238,7 @@ export const nl = {
       'Discord bot': 'Discord bot',
       'Game development': 'Minecraft / games',
       'Automation': 'Automatisering',
-      'AI agent': 'AI / LLM',
+      'AI agent': 'AI-chatbot / agent',
     },
     fields: {
       firstName: 'Voornaam *',
@@ -284,13 +290,13 @@ export const nl = {
 
   seo: {
     home: {
-      title: 'Rubix Studios | Discord bots, Minecraft, AI & software op maat',
+      title: 'Rubix Studios | Websites, automatisering & AI voor je bedrijf',
       description:
-        'Rubix Studios bouwt Discord bots, Minecraft-plugins en -clients, integraties, AI/LLM-oplossingen, automatisering en software op maat. Eén developer, direct contact, eerlijke prijzen.',
+        'Rubix Studios bouwt websites, automatiseringen, AI-chatbots en -agents, voorspellende dashboards en software op maat. Eén developer, direct contact, eerlijke prijzen.',
     },
     work: {
       title: 'Al het werk | Rubix Studios',
-      description: 'Alle projecten van Rubix Studios met echte screenshots: Minecraft-servers en plugins, Discord bots, websites en platforms.',
+      description: 'Alle projecten van Rubix Studios met echte screenshots: websites en platforms, AI en automatisering, Discord bots en Minecraft-servers.',
     },
     terms: {
       title: 'Algemene voorwaarden | Rubix Studios',

@@ -162,7 +162,7 @@ export default function Showcase({ full = false }) {
   const featured = full ? BY_COMMITS.filter((p) => p.featured) : [];
   const others = full
     ? BY_COMMITS.filter((p) => !p.featured && (filter === 'all' || p.category === filter))
-    : BY_COMMITS.filter((p) => LANDING_KEYS.includes(p.key));
+    : LANDING_KEYS.map((key) => PROJECTS.find((p) => p.key === key)).filter(Boolean);
   const totalImages = PROJECTS.reduce((n, p) => n + p.images.length, 0);
   const Heading = full ? 'h1' : 'h2';
 

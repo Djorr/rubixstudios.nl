@@ -35,12 +35,12 @@ export const FOUNDER = {
 
 /** Canonical service keys stored on the Lead entity; labels are translated. */
 export const SERVICE_BLOCKS = [
-  { key: 'SaaS platform', icon: 'saas', color: '#FF0055' },
   { key: 'Website', icon: 'web', color: '#00C2A8' },
-  { key: 'Discord bot', icon: 'bot', color: '#5865F2' },
-  { key: 'Game development', icon: 'game', color: '#1E90FF' },
   { key: 'Automation', icon: 'automation', color: '#FFB400' },
   { key: 'AI agent', icon: 'ai', color: '#16A34A' },
+  { key: 'SaaS platform', icon: 'saas', color: '#FF0055' },
+  { key: 'Discord bot', icon: 'bot', color: '#5865F2' },
+  { key: 'Game development', icon: 'game', color: '#1E90FF' },
 ];
 
 /**

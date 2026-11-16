@@ -4,8 +4,8 @@ export const en = {
   short: 'EN',
 
   brand: {
-    tagline: 'Software · Bots · Games · AI',
-    blurb: 'Your idea, built down to the last block. From Discord bots to Minecraft servers and AI automation.',
+    tagline: 'Websites · Automation · AI',
+    blurb: 'Websites, automations and AI that take work off your plate. Built by one developer, from idea to live.',
   },
 
   nav: {
@@ -25,36 +25,36 @@ export const en = {
     line1: 'You have the idea.',
     lineGradient: 'Rubix Studios',
     line2: 'builds it.',
-    lead: 'Discord bots, Minecraft servers, integrations, AI automation and complete software. One developer, direct contact, no agency rates, and everything taken to the next level.',
+    lead: 'Websites, automations and AI for your business: from invoices that send themselves to chatbots that answer your customers and dashboards that predict your week. One developer, direct contact, no agency rates.',
     ctaPrimary: 'Tell me your idea',
     ctaSecondary: 'See the work',
     stats: [
-      { value: '60K+', label: 'Discord members served' },
       { value: '2017', label: 'Building since' },
       { value: '1-on-1', label: 'Straight to the developer' },
+      { value: '60K+', label: 'Users served by one bot' },
     ],
     terminal: {
       title: 'rubix ~ new-project',
       lines: [
         { p: '$', t: 'rubix init "my idea"' },
-        { p: '✓', t: 'Discord bot · 60,000 members' },
-        { p: '✓', t: 'Minecraft plugins + custom client' },
-        { p: '✓', t: 'AI agent wired into your tools' },
-        { p: '✓', t: 'Automation: 12 hours/week saved' },
+        { p: '✓', t: 'Website live' },
+        { p: '✓', t: 'Invoices send themselves' },
+        { p: '✓', t: 'AI chatbot answers your customers' },
+        { p: '✓', t: 'Forecast feeds your planning' },
         { p: '→', t: 'Live. Next level reached.' },
       ],
     },
   },
 
   marquee: [
-    'DISCORD BOTS',
-    'MINECRAFT',
-    'CUSTOM CLIENTS',
-    'INTEGRATIONS',
-    'AI & LLM',
+    'WEBSITES',
     'AUTOMATION',
+    'AI CHATBOTS',
+    'AI AGENTS',
+    'INTEGRATIONS',
+    'FORECASTING',
     'WEB APPS',
-    'GAMES',
+    'AI CONTENT',
   ],
 
   partners: {
@@ -67,7 +67,7 @@ export const en = {
     eyebrow: '// Sound familiar?',
     titleBefore: 'You have an idea. ',
     titleGradient: 'Then the hassle starts.',
-    lead: 'Everyone with a good idea runs into the same walls. Recognise any of these?',
+    lead: 'Everyone with a good idea or a growing business runs into the same walls. Recognise any of these?',
     items: {
       start: {
         title: 'You don’t know where to start',
@@ -75,7 +75,7 @@ export const en = {
       },
       search: {
         title: 'Hours searching for a developer',
-        desc: 'Fiverr, Discord, freelance sites… Everyone promises everything, nobody shows what you’re after.',
+        desc: 'Fiverr, LinkedIn, freelance sites… Everyone promises everything, nobody shows what you’re after.',
       },
       expensive: {
         title: 'Developers are ridiculously expensive',
@@ -87,11 +87,11 @@ export const en = {
       },
       manual: {
         title: 'Everything is still done by hand',
-        desc: 'Copy-pasting between systems, answering tickets, handing out roles. The same chores every day.',
+        desc: 'Sending invoices, retyping data, answering the same e-mails, planning in spreadsheets. The same chores every day.',
       },
       ai: {
         title: 'AI? No idea how to start with it',
-        desc: 'Everyone talks about AI and LLMs, but how do you actually use it for your community or business?',
+        desc: 'Everyone talks about AI and chatbots, but how do you actually put it to work in your business?',
       },
     },
     turnTitle: 'That’s what Rubix Studios is for.',
@@ -101,46 +101,52 @@ export const en = {
 
   services: {
     eyebrow: '// What I build',
-    titleBefore: 'From Discord to AI: ',
+    titleBefore: 'From website to AI: ',
     titleGradient: 'I build it for you.',
-    lead: 'No off-the-shelf packages. Everything custom, built for your community, server or business.',
+    lead: 'No off-the-shelf packages. Everything custom, built around how your business actually works.',
     more: 'Discuss this →',
     items: {
-      discord: {
-        title: 'Discord bots',
-        tag: 'Community',
-        desc: 'Tickets, moderation, verification, economy, role sync and payments. Built to handle tens of thousands of members.',
-        bullets: ['Ticket systems', 'Moderation & verification', 'Slash commands & dashboards'],
-      },
-      minecraft: {
-        title: 'Minecraft & games',
-        tag: 'Games',
-        desc: 'Custom plugins, full gamemodes, your own client, resource packs and servers. From Minetopia to GTA-in-Minecraft.',
-        bullets: ['Plugins & gamemodes', 'Custom client & accessories', '1.7 up to the latest version'],
-      },
-      ai: {
-        title: 'AI & LLM solutions',
-        tag: 'AI',
-        desc: 'AI agents and chatbots that know your knowledge, answer questions and take work off your plate, in your tone.',
-        bullets: ['AI agents & chatbots', 'LLM integrations (GPT, Claude)', 'Smart support'],
+      web: {
+        title: 'Websites & web apps',
+        tag: 'Web',
+        desc: 'Websites, dashboards, client portals and complete platforms. Fast, easy to find and built to last for years.',
+        bullets: ['Websites', 'Web apps & dashboards', 'SaaS platforms'],
       },
       automation: {
         title: 'Automation',
         tag: 'Flow',
-        desc: 'Processes that run themselves: invoices, e-mails, reports, hand-offs. Less manual work, fewer mistakes.',
-        bullets: ['Workflows', 'Reporting', 'Notifications'],
+        desc: 'Processes that run themselves: invoices that go out automatically, e-mails, reports and hand-offs. Less manual work, fewer mistakes.',
+        bullets: ['Invoices sent automatically', 'Workflows', 'Reporting'],
+      },
+      ai: {
+        title: 'AI chatbots & agents',
+        tag: 'AI',
+        desc: 'Chatbots and AI agents that know your business, answer your customers and take work off your plate, in your tone.',
+        bullets: ['AI chatbots', 'AI agents', 'LLM integrations (GPT, Claude)'],
+      },
+      forecast: {
+        title: 'Forecasting & planning',
+        tag: 'Data',
+        desc: 'Dashboards that bring your numbers together and look ahead: predict your revenue, adjust your planning to it and get a heads-up when action is needed.',
+        bullets: ['Revenue forecasts', 'Smarter planning', 'Alerts when action is needed'],
+      },
+      content: {
+        title: 'AI images & video',
+        tag: 'Content',
+        desc: 'Images and video made with AI through a Higgsfield integration. Requests go into a queue and the result shows up on your website by itself.',
+        bullets: ['Higgsfield integration', 'Generation queue', 'Straight onto your website'],
       },
       integrations: {
         title: 'Integrations & APIs',
         tag: 'Connect',
-        desc: 'Make your tools talk: Discord ↔ webshop, Minecraft ↔ website, CRM ↔ mail. Everything connected.',
+        desc: 'Make your tools talk: point of sale ↔ planning, website ↔ CRM, form ↔ mail. Everything connected.',
         bullets: ['REST & webhooks', 'Payments', 'Data sync'],
       },
-      software: {
-        title: 'Software & web apps',
-        tag: 'Software',
-        desc: 'Websites, dashboards, SaaS platforms and internal tools. Fast, scalable and built to last for years.',
-        bullets: ['Web apps & dashboards', 'SaaS platforms', 'Websites & stores'],
+      community: {
+        title: 'Discord bots & games',
+        tag: 'Community',
+        desc: 'Where it all started, and still on the menu: Discord bots for large communities and complete Minecraft servers, plugins, launchers and clients.',
+        bullets: ['Discord bots', 'Minecraft servers & plugins', 'Launchers & clients'],
       },
     },
   },
@@ -150,7 +156,7 @@ export const en = {
     titleBefore: 'Less talk, ',
     titleGradient: 'more proof.',
     lead: (projects, images) =>
-      `${projects} projects and ${images} real screenshots, straight from the game, Discord and the dashboard. Click a project to see everything.`,
+      `${projects} projects and ${images} real screenshots, straight from the websites, dashboards, Discord and the game. Click a project to see everything.`,
     allTitleBefore: 'All the work, ',
     allTitleGradient: 'in detail.',
     allMoreTitle: 'All projects',
@@ -180,7 +186,7 @@ export const en = {
     titleGradient: 'Djorr.',
     role: 'Founder & Software Engineer',
     bio: [
-      'Rubix Studios is me. I’ve been programming since 2017 and started, like so many developers, with Minecraft plugins. Then came websites, Discord bots, games, launchers and now AI and complete software.',
+      'Rubix Studios is me. I’ve been programming since 2017 and started, like so many developers, with Minecraft plugins and Discord bots. Today I mostly build websites, automations and AI for businesses: from chatbots to dashboards that predict your week.',
       'No account managers, no middle layers. You talk directly to the person building your project. That keeps it fast, honest and affordable.',
     ],
     facts: [
@@ -203,7 +209,7 @@ export const en = {
       { name: 'Kotlin', repos: 1 },
       { name: 'Lua', repos: 1 },
     ],
-    stack: ['React', 'Node.js', 'Next.js', 'Discord.js', 'Spigot/Paper', 'Fabric', 'Tauri', 'Docker', 'MySQL', 'PostgreSQL', 'LLMs'],
+    stack: ['React', 'Next.js', 'Node.js', 'Laravel', 'Vue', 'Supabase', 'PostgreSQL', 'MySQL', 'Docker', 'LLMs', 'Discord.js', 'Spigot/Paper', 'Tauri'],
     github: 'View my GitHub',
     linkedin: 'Connect on LinkedIn',
   },
@@ -232,7 +238,7 @@ export const en = {
       'Discord bot': 'Discord bot',
       'Game development': 'Minecraft / games',
       'Automation': 'Automation',
-      'AI agent': 'AI / LLM',
+      'AI agent': 'AI chatbot / agent',
     },
     fields: {
       firstName: 'First name *',
@@ -284,13 +290,13 @@ export const en = {
 
   seo: {
     home: {
-      title: 'Rubix Studios | Custom Discord bots, Minecraft, AI & software',
+      title: 'Rubix Studios | Websites, automation & AI for your business',
       description:
-        'Rubix Studios builds Discord bots, Minecraft plugins and clients, integrations, AI/LLM solutions, automation and custom software. One developer, direct contact, fair prices.',
+        'Rubix Studios builds websites, automations, AI chatbots and agents, forecasting dashboards and custom software. One developer, direct contact, fair prices.',
     },
     work: {
       title: 'All work | Rubix Studios',
-      description: 'Every Rubix Studios project with real screenshots: Minecraft servers and plugins, Discord bots, websites and platforms.',
+      description: 'Every Rubix Studios project with real screenshots: websites and platforms, AI and automation, Discord bots and Minecraft servers.',
     },
     terms: {
       title: 'Terms & Conditions | Rubix Studios',

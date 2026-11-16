@@ -11,17 +11,16 @@ export const pick = (field, lang) => (field && typeof field === 'object' ? field
 
 export const WORK_FILTERS = [
   { key: 'all', label: { nl: 'Alles', en: 'All' } },
-  { key: 'minecraft', label: { nl: 'Minecraft', en: 'Minecraft' } },
-  { key: 'discord', label: { nl: 'Discord bots', en: 'Discord bots' } },
   { key: 'web', label: { nl: 'Websites & apps', en: 'Websites & apps' } },
-  { key: 'software', label: { nl: 'Software & automatisering', en: 'Software & automation' } },
+  { key: 'software', label: { nl: 'AI & automatisering', en: 'AI & automation' } },
+  { key: 'discord', label: { nl: 'Discord bots', en: 'Discord bots' } },
+  { key: 'minecraft', label: { nl: 'Minecraft', en: 'Minecraft' } },
 ];
 
 export const PROJECTS = [
   {
     key: 'crashville',
     commits: 639,
-    featured: true,
     title: 'CashVille',
     category: 'minecraft',
     tag: { nl: 'Minecraft roleplay-server', en: 'Minecraft roleplay server' },
@@ -543,8 +542,69 @@ export const PROJECTS = [
     ],
   },
   {
+    key: 'mreinstein',
+    commits: 491,
+    url: 'https://mreinsteinanalytics.nl',
+    title: 'MrEinstein Analytics',
+    category: 'software',
+    tag: { nl: 'Voorspellend dashboard · horeca', en: 'Forecasting dashboard · hospitality' },
+    period: '2026',
+    color: '#4F46E5',
+    summary: {
+      nl: 'Een dashboard voor horecazaken dat de omzet, personeelskosten en uren van elke locatie laat zien en de omzet van de komende dagen voorspelt, zodat het rooster daarop kan worden afgestemd. Het leest de kassa, de personeelsplanning, het reserveringssysteem en het weer uit en rekent elke dag opnieuw.',
+      en: 'A dashboard for hospitality businesses that shows the revenue, staff costs and hours of every location and predicts the revenue of the coming days, so the roster can be matched to it. It reads the point of sale, the staff planning, the reservation system and the weather, and recalculates every day.',
+    },
+    highlights: {
+      nl: [
+        'Voorspelt de omzet van de komende 8 dagen uit reserveringen, verwachte inloop en het weer',
+        'Koppelt kassa (Posilio), personeelsplanning (MrEinstein), reserveringen (Guestplan) en weer (Open-Meteo)',
+        'Omzet, personeelskosten, uren en productiviteit per locatie of voor alle locaties samen',
+        'Locaties en periodes naast elkaar vergelijken',
+        'Legt elke voorspelling vast en legt hem naast de werkelijke omzet',
+        'Geplande taken die elke nacht en elk uur vanzelf draaien',
+      ],
+      en: [
+        'Predicts the revenue of the next 8 days from reservations, expected walk-ins and the weather',
+        'Connects the point of sale (Posilio), staff planning (MrEinstein), reservations (Guestplan) and weather (Open-Meteo)',
+        'Revenue, staff costs, hours and productivity per location or for all locations together',
+        'Compare locations and periods side by side',
+        'Records every forecast and puts it next to the actual revenue',
+        'Scheduled jobs that run by themselves every night and every hour',
+      ],
+    },
+    stack: ['Laravel', 'PHP', 'Vue', 'Chart.js', 'Tailwind CSS', 'REST API'],
+    images: [
+      img('mreinstein', 'login', 'Inloggen, met een voorbeeld van het dashboard', 'Login, with a sample of the dashboard'),
+    ],
+  },
+  {
+    key: 'bouwplanner',
+    title: { nl: 'AI-bouwplanner', en: 'AI construction planner' },
+    category: 'software',
+    tag: { nl: 'AI-agent · vastgoed · in ontwikkeling', en: 'AI agent · real estate · in development' },
+    period: '2026',
+    color: '#F97316',
+    summary: {
+      nl: 'Een AI die de bouwplanning van een vastgoedbedrijf bijhoudt en je een update stuurt zodra er actie nodig is. Nu in ontwikkeling.',
+      en: 'An AI that keeps track of a real estate company’s construction planning and sends you an update as soon as action is needed. Currently in development.',
+    },
+    highlights: {
+      nl: ['Houdt de bouwplanning doorlopend bij', 'Stuurt een update zodra er actie nodig is'],
+      en: ['Keeps track of the construction planning continuously', 'Sends an update as soon as action is needed'],
+    },
+    stack: ['AI-agent', 'Automation'],
+    images: [],
+  },
+  {
     key: 'rebuild',
     commits: 60,
+    url: 'https://www.rebuildnow.nl',
+    featured: true,
+    stats: [
+      { value: '16', label: { nl: 'schermen in beeld', en: 'screens shown' } },
+      { value: '60', label: { nl: 'commits', en: 'commits' } },
+      { value: 'Live', label: { nl: 'op rebuildnow.nl', en: 'on rebuildnow.nl' } },
+    ],
     title: 'Rebuild',
     category: 'web',
     tag: { nl: 'Website + AI-check · AI-automatiseringsbedrijf', en: 'Website + AI check · AI automation company' },
@@ -576,7 +636,7 @@ export const PROJECTS = [
     },
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'Supabase', 'Vercel'],
     images: [
-      img('rebuild', 'home', 'Homepage met direct de gratis AI-check', 'Homepage with the free AI check up front'),
+      img('rebuild', 'home', 'De live homepage op rebuildnow.nl', 'The live homepage on rebuildnow.nl'),
       img('rebuild', 'ai-check-rapport', 'AI-check: het rapport als dashboard', 'AI check: the report as a dashboard'),
       img('rebuild', 'ai-check', 'AI-check: vul je website in', 'AI check: enter your website'),
       img('rebuild', 'ai-check-stappen', 'AI-check: website ophalen, analyseren, resultaat', 'AI check: fetch the site, analyse, result'),
@@ -642,8 +702,12 @@ export const PROJECTS = [
   },
 ];
 
-/** Projects sorted by commits, most first. */
-export const BY_COMMITS = [...PROJECTS].sort((a, b) => (b.commits || 0) - (a.commits || 0));
+const CATEGORY_ORDER = ['web', 'software', 'discord', 'minecraft'];
 
-/** The landing page shows these; the rest lives on /work. */
-export const LANDING_KEYS = ['crashville', 'bloom-cloud-bot', 'bioverse', 'matrixpearls', 'drivin2solutions', 'turtlemc', 'mt-grinding', 'ruyazo', 'daybreak'];
+/** Business work first (websites, AI and automation), then by commits within a category. */
+export const BY_COMMITS = [...PROJECTS].sort(
+  (a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) || (b.commits || 0) - (a.commits || 0)
+);
+
+/** The landing page shows these, in this order; the rest lives on /work. */
+export const LANDING_KEYS = ['mreinstein', 'rebuild', 'drivin2solutions', 'bouwplanner', 'daybreak', 'bioverse', 'bloom-cloud-bot', 'ruyazo', 'crashville'];
