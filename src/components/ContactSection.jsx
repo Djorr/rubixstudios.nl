@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Bot,
@@ -21,7 +21,7 @@ import {
 import { base44 } from '@/api/base44Client';
 import CallPicker, { formatCall } from '@/components/CallPicker';
 import { useI18n } from '@/lib/i18n';
-import { CONTACT_EMAIL, LEAD_INBOX, SERVICE_BLOCKS } from '@/lib/site';
+import { CONTACT_EMAIL, IDEA_EVENT, IDEA_STORAGE_KEY, LEAD_INBOX, SERVICE_BLOCKS } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const ICONS = {
@@ -76,6 +76,27 @@ export default function ContactSection() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [invalid, setInvalid] = useState([]);
+
+  // An idea typed in the hero lands in the message field.
+  useEffect(() => {
+    const fill = (text) => {
+      if (!text) return;
+      setForm((f) => ({ ...f, message: text }));
+      try {
+        window.sessionStorage.removeItem(IDEA_STORAGE_KEY);
+      } catch {
+        // ignore: storage is optional
+      }
+    };
+    try {
+      fill(window.sessionStorage.getItem(IDEA_STORAGE_KEY));
+    } catch {
+      // ignore: storage is optional
+    }
+    const onIdea = (e) => fill(e.detail);
+    window.addEventListener(IDEA_EVENT, onIdea);
+    return () => window.removeEventListener(IDEA_EVENT, onIdea);
+  }, []);
 
   const toggle = (k) => setSelected((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
   const update = (key) => (v) => {

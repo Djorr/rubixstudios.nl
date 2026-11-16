@@ -24,26 +24,35 @@ export const nl = {
     badge: 'Beschikbaar voor nieuwe projecten',
     line1: 'Jij hebt het idee.',
     lineGradient: 'Rubix Studios',
-    line2: 'bouwt het.',
-    lead: 'Branding, websites, software en AI voor je bedrijf: van een merk dat mensen herkennen tot facturen die zichzelf versturen en chatbots die je klanten te woord staan. Eén studio, direct contact, geen bureau-tarieven.',
-    ctaPrimary: 'Vertel je idee',
+    line2: 'bouwt',
+    rotating: ['je website.', 'je webshop.', 'je merk.', 'je software.', 'je automatisering.', 'je AI-chatbot.'],
+    lead: 'Vertel ons in één zin waar je tegenaan loopt of wat je wilt laten bouwen. Wij pakken het vanaf daar op.',
     ctaSecondary: 'Bekijk projecten',
+    prompt: {
+      label: 'Beschrijf je idee of probleem',
+      kindLabel: 'Waar gaat het over?',
+      kinds: { business: 'Mijn bedrijf', idea: 'Een nieuw idee' },
+      send: 'Start',
+      examples: {
+        business: [
+          'We zijn uren kwijt aan facturen met de hand versturen.',
+          'Onze klanten stellen steeds dezelfde vragen.',
+          'Onze planning staat in drie verschillende spreadsheets.',
+          'Onze website levert geen klanten op.',
+        ],
+        idea: [
+          'Ik heb een idee voor een app.',
+          'Ik wil een webshop starten voor mijn merk.',
+          'Ik wil een AI-assistent voor mijn branche.',
+          'Ik wil een platform, maar weet niet waar ik moet beginnen.',
+        ],
+      },
+    },
     stats: [
       { value: '2017', label: 'Aan het bouwen sinds' },
       { value: '1-op-1', label: 'Direct met de developers' },
       { value: '60K+', label: 'Gebruikers bediend door één bot' },
     ],
-    terminal: {
-      title: 'rubix ~ nieuw-project',
-      lines: [
-        { p: '$', t: 'rubix init "mijn idee"' },
-        { p: '✓', t: 'Website live' },
-        { p: '✓', t: 'Facturen versturen zichzelf' },
-        { p: '✓', t: 'AI-chatbot staat je klanten te woord' },
-        { p: '✓', t: 'Voorspelling stuurt je planning' },
-        { p: '→', t: 'Live. Volgende level bereikt.' },
-      ],
-    },
   },
 
   marquee: [

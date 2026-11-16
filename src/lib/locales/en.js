@@ -24,26 +24,35 @@ export const en = {
     badge: 'Available for new projects',
     line1: 'You have the idea.',
     lineGradient: 'Rubix Studios',
-    line2: 'builds it.',
-    lead: 'Branding, websites, software and AI for your business: from a brand people recognise to invoices that send themselves and chatbots that answer your customers. One studio, direct contact, no agency rates.',
-    ctaPrimary: 'Tell us your idea',
+    line2: 'builds',
+    rotating: ['your website.', 'your webshop.', 'your brand.', 'your software.', 'your automation.', 'your AI chatbot.'],
+    lead: 'Tell us in one sentence what you are stuck on or what you want to build. We will take it from there.',
     ctaSecondary: 'See the work',
+    prompt: {
+      label: 'Describe your idea or problem',
+      kindLabel: 'What is it about?',
+      kinds: { business: 'My business', idea: 'A new idea' },
+      send: 'Start',
+      examples: {
+        business: [
+          'We spend hours sending invoices by hand.',
+          'Our customers keep asking the same questions.',
+          'Our planning lives in three different spreadsheets.',
+          'Our website does not bring in any customers.',
+        ],
+        idea: [
+          'I have an idea for an app.',
+          'I want to start a webshop for my brand.',
+          'I want an AI assistant for my industry.',
+          'I want a platform, but I do not know where to start.',
+        ],
+      },
+    },
     stats: [
       { value: '2017', label: 'Building since' },
       { value: '1-on-1', label: 'Straight to the developers' },
       { value: '60K+', label: 'Users served by one bot' },
     ],
-    terminal: {
-      title: 'rubix ~ new-project',
-      lines: [
-        { p: '$', t: 'rubix init "my idea"' },
-        { p: '✓', t: 'Website live' },
-        { p: '✓', t: 'Invoices send themselves' },
-        { p: '✓', t: 'AI chatbot answers your customers' },
-        { p: '✓', t: 'Forecast feeds your planning' },
-        { p: '→', t: 'Live. Next level reached.' },
-      ],
-    },
   },
 
   marquee: [

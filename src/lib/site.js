@@ -13,6 +13,10 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/company/70387745';
 
 export const GITHUB_URL = 'https://github.com/djorr';
 
+/** The idea typed in the hero travels to the contact form through these. */
+export const IDEA_EVENT = 'rubix:idea';
+export const IDEA_STORAGE_KEY = 'rubix-idea';
+
 export const NAV_LINKS = [
   { key: 'problems', href: '/#herkenbaar' },
   { key: 'services', href: '/#diensten' },
