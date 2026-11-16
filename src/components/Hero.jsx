@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import Cube3D from '@/components/three/Cube3D';
+import Tilt from '@/components/Tilt';
 import { useT } from '@/lib/i18n';
 
 const LINE_COLOR = { $: '#FFD600', '✓': '#32CD32', '→': '#FF0055' };
@@ -77,6 +79,9 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
             className="relative"
           >
+            {/* A real Rubik's cube that scrambles and solves itself. Desktop only. */}
+            <Cube3D mode="solve" className="pointer-events-none mx-auto -mt-10 -mb-12 h-[300px] w-[300px] xl:h-[340px] xl:w-[340px]" />
+            <Tilt className="relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#FF0055]/30 via-[#1E90FF]/20 to-[#00C2A8]/30 blur-2xl" aria-hidden="true" />
             <div className="relative rounded-2xl border border-white/10 bg-[#0C0C16]/90 shadow-2xl shadow-black/60 overflow-hidden">
               <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3" aria-hidden="true">
@@ -104,6 +109,7 @@ export default function Hero() {
                 </div>
               </div>
             </div>
+            </Tilt>
           </motion.div>
         </div>
       </div>

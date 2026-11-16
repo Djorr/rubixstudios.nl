@@ -4,13 +4,13 @@ export const en = {
   short: 'EN',
 
   brand: {
-    tagline: 'Websites · Automation · AI',
-    blurb: 'Websites, automations and AI that take work off your plate. Built by one developer, from idea to live.',
+    tagline: 'Branding · Web · Software · AI',
+    blurb: 'Branding, websites, software, marketing, content and AI from one studio. From idea to live.',
   },
 
   nav: {
     problems: 'Sound familiar?',
-    services: 'What I build',
+    services: 'Expertises',
     portfolio: 'Work',
     work: 'All work',
     founder: 'About',
@@ -25,7 +25,7 @@ export const en = {
     line1: 'You have the idea.',
     lineGradient: 'Rubix Studios',
     line2: 'builds it.',
-    lead: 'Websites, automations and AI for your business: from invoices that send themselves to chatbots that answer your customers and dashboards that predict your week. One developer, direct contact, no agency rates.',
+    lead: 'Branding, websites, software and AI for your business: from a brand people recognise to invoices that send themselves and chatbots that answer your customers. One studio, direct contact, no agency rates.',
     ctaPrimary: 'Tell me your idea',
     ctaSecondary: 'See the work',
     stats: [
@@ -47,14 +47,14 @@ export const en = {
   },
 
   marquee: [
+    'BRANDING',
     'WEBSITES',
+    'WEBSHOPS',
+    'SOFTWARE',
     'AUTOMATION',
-    'AI CHATBOTS',
-    'AI AGENTS',
-    'INTEGRATIONS',
-    'FORECASTING',
-    'WEB APPS',
-    'AI CONTENT',
+    'ONLINE MARKETING',
+    'CONTENT',
+    'AI',
   ],
 
   partners: {
@@ -100,54 +100,54 @@ export const en = {
   },
 
   services: {
-    eyebrow: '// What I build',
-    titleBefore: 'From website to AI: ',
-    titleGradient: 'I build it for you.',
-    lead: 'No off-the-shelf packages. Everything custom, built around how your business actually works.',
+    eyebrow: '// Expertises',
+    titleBefore: 'Six sides, ',
+    titleGradient: 'one studio.',
+    lead: 'Everything your business needs online, from your brand to the software behind it. No off-the-shelf packages: everything is built around how your business actually works.',
+    hint: 'Point at an expertise to turn the cube.',
     more: 'Discuss this →',
     items: {
+      branding: {
+        title: 'Branding',
+        tag: 'Brand',
+        desc: 'A brand people recognise: a logo, a visual identity and a clear tone of voice, so everything you put out looks and sounds like you.',
+        bullets: ['Logo & visual identity', 'Brand guidelines', 'Tone of voice'],
+      },
       web: {
-        title: 'Websites & web apps',
+        title: 'Websites & webshops',
         tag: 'Web',
-        desc: 'Websites, dashboards, client portals and complete platforms. Fast, easy to find and built to last for years.',
-        bullets: ['Websites', 'Web apps & dashboards', 'SaaS platforms'],
+        desc: 'Websites, webshops and web apps that are fast, easy to find and built to last. Including the smart extras, like a dashboard that predicts your week so you can adjust your planning.',
+        bullets: ['Websites', 'Webshops', 'Web apps & dashboards'],
       },
-      automation: {
-        title: 'Automation',
-        tag: 'Flow',
-        desc: 'Processes that run themselves: invoices that go out automatically, e-mails, reports and hand-offs. Less manual work, fewer mistakes.',
-        bullets: ['Invoices sent automatically', 'Workflows', 'Reporting'],
+      software: {
+        title: 'Software & automation',
+        tag: 'Software',
+        desc: 'Custom software and processes that run themselves: invoices that go out automatically, systems that talk to each other and no more retyping.',
+        bullets: ['Invoices sent automatically', 'Integrations & APIs', 'Custom software & SaaS'],
       },
-      ai: {
-        title: 'AI chatbots & agents',
-        tag: 'AI',
-        desc: 'Chatbots and AI agents that know your business, answer your customers and take work off your plate, in your tone.',
-        bullets: ['AI chatbots', 'AI agents', 'LLM integrations (GPT, Claude)'],
-      },
-      forecast: {
-        title: 'Forecasting & planning',
-        tag: 'Data',
-        desc: 'Dashboards that bring your numbers together and look ahead: predict your revenue, adjust your planning to it and get a heads-up when action is needed.',
-        bullets: ['Revenue forecasts', 'Smarter planning', 'Alerts when action is needed'],
+      marketing: {
+        title: 'Online marketing',
+        tag: 'Marketing',
+        desc: 'Getting found and getting chosen: search engine optimisation, campaigns and social media that bring the right visitors to your site.',
+        bullets: ['SEO', 'Campaigns & ads', 'Social media'],
       },
       content: {
-        title: 'AI images & video',
+        title: 'Content creation',
         tag: 'Content',
-        desc: 'Images and video made with AI through a Higgsfield integration. Requests go into a queue and the result shows up on your website by itself.',
-        bullets: ['Higgsfield integration', 'Generation queue', 'Straight onto your website'],
+        desc: 'Images and video for your website and socials, made with AI through a Higgsfield integration. Requests go into a queue and the result shows up on your website by itself.',
+        bullets: ['AI images & video', 'Higgsfield integration', 'Automatically on your website'],
       },
-      integrations: {
-        title: 'Integrations & APIs',
-        tag: 'Connect',
-        desc: 'Make your tools talk: point of sale ↔ planning, website ↔ CRM, form ↔ mail. Everything connected.',
-        bullets: ['REST & webhooks', 'Payments', 'Data sync'],
+      ai: {
+        title: 'AI & innovation',
+        tag: 'AI',
+        desc: 'AI chatbots and agents that know your business, answer your customers and take work off your plate. And new ideas tried out fast, so you know what works.',
+        bullets: ['AI chatbots', 'AI agents', 'LLM integrations (GPT, Claude)'],
       },
-      community: {
-        title: 'Discord bots & games',
-        tag: 'Community',
-        desc: 'Where it all started, and still on the menu: Discord bots for large communities and complete Minecraft servers, plugins, launchers and clients.',
-        bullets: ['Discord bots', 'Minecraft servers & plugins', 'Launchers & clients'],
-      },
+    },
+    community: {
+      title: 'Also: Discord bots & games',
+      desc: 'Where it all started, and still possible: Discord bots for large communities and complete Minecraft servers, plugins, launchers and clients.',
+      cta: 'See that work',
     },
   },
 
@@ -233,12 +233,14 @@ export const en = {
     lead: 'Pick what you need, tell me about your idea and I’ll reply within 24 hours. No obligation, nothing is paid for here.',
     mailDirect: 'Or mail directly at',
     blocks: {
-      'SaaS platform': 'Software / SaaS',
-      'Website': 'Website',
+      'Branding': 'Branding',
+      'Website': 'Website / webshop',
+      'Automation': 'Software / automation',
+      'Online marketing': 'Online marketing',
+      'Content creation': 'Content creation',
+      'AI agent': 'AI chatbot / agent',
       'Discord bot': 'Discord bot',
       'Game development': 'Minecraft / games',
-      'Automation': 'Automation',
-      'AI agent': 'AI chatbot / agent',
     },
     fields: {
       firstName: 'First name *',
@@ -290,9 +292,9 @@ export const en = {
 
   seo: {
     home: {
-      title: 'Rubix Studios | Websites, automation & AI for your business',
+      title: 'Rubix Studios | Branding, websites, software & AI',
       description:
-        'Rubix Studios builds websites, automations, AI chatbots and agents, forecasting dashboards and custom software. One developer, direct contact, fair prices.',
+        'Rubix Studios does branding, websites and webshops, software and automation, online marketing, content creation and AI. One studio, direct contact, fair prices.',
     },
     work: {
       title: 'All work | Rubix Studios',

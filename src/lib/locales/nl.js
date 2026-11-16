@@ -4,13 +4,13 @@ export const nl = {
   short: 'NL',
 
   brand: {
-    tagline: 'Websites · Automatisering · AI',
-    blurb: 'Websites, automatiseringen en AI die werk uit handen nemen. Gebouwd door één developer, van idee tot live.',
+    tagline: 'Branding · Web · Software · AI',
+    blurb: 'Branding, websites, software, marketing, content en AI uit één studio. Van idee tot live.',
   },
 
   nav: {
     problems: 'Herkenbaar?',
-    services: 'Wat ik bouw',
+    services: 'Expertises',
     portfolio: 'Projecten',
     work: 'Al het werk',
     founder: 'Over',
@@ -25,7 +25,7 @@ export const nl = {
     line1: 'Jij hebt het idee.',
     lineGradient: 'Rubix Studios',
     line2: 'bouwt het.',
-    lead: 'Websites, automatiseringen en AI voor je bedrijf: van facturen die zichzelf versturen tot chatbots die je klanten te woord staan en dashboards die je week voorspellen. Eén developer, direct contact, geen bureau-tarieven.',
+    lead: 'Branding, websites, software en AI voor je bedrijf: van een merk dat mensen herkennen tot facturen die zichzelf versturen en chatbots die je klanten te woord staan. Eén studio, direct contact, geen bureau-tarieven.',
     ctaPrimary: 'Vertel je idee',
     ctaSecondary: 'Bekijk projecten',
     stats: [
@@ -47,14 +47,14 @@ export const nl = {
   },
 
   marquee: [
+    'BRANDING',
     'WEBSITES',
+    'WEBSHOPS',
+    'SOFTWARE',
     'AUTOMATISERING',
-    'AI-CHATBOTS',
-    'AI-AGENTS',
-    'INTEGRATIES',
-    'VOORSPELLEN',
-    'WEB APPS',
-    'AI-CONTENT',
+    'ONLINE MARKETING',
+    'CONTENT',
+    'AI',
   ],
 
   partners: {
@@ -100,54 +100,54 @@ export const nl = {
   },
 
   services: {
-    eyebrow: '// Wat ik bouw',
-    titleBefore: 'Van website tot AI: ',
-    titleGradient: 'ik bouw het voor je.',
-    lead: 'Geen standaardpakketjes. Alles op maat, gebouwd rond hoe jouw bedrijf echt werkt.',
+    eyebrow: '// Expertises',
+    titleBefore: 'Zes kanten, ',
+    titleGradient: 'één studio.',
+    lead: 'Alles wat je bedrijf online nodig heeft, van je merk tot de software erachter. Geen standaardpakketjes: alles wordt gebouwd rond hoe jouw bedrijf echt werkt.',
+    hint: 'Wijs een expertise aan om de kubus te draaien.',
     more: 'Bespreek dit →',
     items: {
+      branding: {
+        title: 'Branding',
+        tag: 'Merk',
+        desc: 'Een merk dat mensen herkennen: een logo, een huisstijl en een duidelijke tone of voice, zodat alles wat je uitbrengt eruitziet en klinkt als jij.',
+        bullets: ['Logo & huisstijl', 'Brand guidelines', 'Tone of voice'],
+      },
       web: {
-        title: 'Websites & web apps',
+        title: 'Websites & webshops',
         tag: 'Web',
-        desc: 'Websites, dashboards, klantportalen en complete platformen. Snel, goed vindbaar en gebouwd om jaren mee te gaan.',
-        bullets: ['Websites', 'Web apps & dashboards', 'SaaS-platformen'],
+        desc: 'Websites, webshops en web apps die snel zijn, goed vindbaar en gebouwd om jaren mee te gaan. Inclusief de slimme extra’s, zoals een dashboard dat je week voorspelt zodat je je planning kunt aanpassen.',
+        bullets: ['Websites', 'Webshops', 'Web apps & dashboards'],
       },
-      automation: {
-        title: 'Automatisering',
-        tag: 'Flow',
-        desc: 'Processen die zichzelf draaien: facturen die automatisch de deur uit gaan, e-mails, rapportages en overdrachten. Minder handwerk, minder fouten.',
-        bullets: ['Facturen automatisch versturen', 'Workflows', 'Rapportages'],
+      software: {
+        title: 'Software & automatisering',
+        tag: 'Software',
+        desc: 'Software op maat en processen die zichzelf draaien: facturen die automatisch de deur uit gaan, systemen die met elkaar praten en nooit meer overtypen.',
+        bullets: ['Facturen automatisch versturen', 'Integraties & API’s', 'Maatwerksoftware & SaaS'],
       },
-      ai: {
-        title: 'AI-chatbots & agents',
-        tag: 'AI',
-        desc: 'Chatbots en AI-agents die jouw bedrijf kennen, je klanten te woord staan en werk uit handen nemen, in jouw toon.',
-        bullets: ['AI-chatbots', 'AI-agents', 'LLM-koppelingen (GPT, Claude)'],
-      },
-      forecast: {
-        title: 'Voorspellen & plannen',
-        tag: 'Data',
-        desc: 'Dashboards die je cijfers samenbrengen en vooruitkijken: je omzet voorspellen, je planning daarop aanpassen en een seintje krijgen wanneer er actie nodig is.',
-        bullets: ['Omzetvoorspelling', 'Slimmer plannen', 'Meldingen als er actie nodig is'],
+      marketing: {
+        title: 'Online marketing',
+        tag: 'Marketing',
+        desc: 'Gevonden worden en gekozen worden: zoekmachineoptimalisatie, campagnes en social media die de juiste bezoekers naar je site brengen.',
+        bullets: ['SEO', 'Campagnes & advertenties', 'Social media'],
       },
       content: {
-        title: 'AI-beeld & video',
+        title: 'Content creatie',
         tag: 'Content',
-        desc: 'Beelden en video’s gemaakt met AI, via een koppeling met Higgsfield. Aanvragen gaan in een wachtrij en het resultaat verschijnt vanzelf op je website.',
-        bullets: ['Higgsfield-koppeling', 'Wachtrij voor generaties', 'Direct op je website'],
+        desc: 'Beelden en video’s voor je website en socials, gemaakt met AI via een koppeling met Higgsfield. Aanvragen gaan in een wachtrij en het resultaat verschijnt vanzelf op je website.',
+        bullets: ['AI-beeld & video', 'Higgsfield-koppeling', 'Automatisch op je website'],
       },
-      integrations: {
-        title: 'Integraties & API’s',
-        tag: 'Koppelingen',
-        desc: 'Jouw tools laten praten: kassa ↔ planning, website ↔ CRM, formulier ↔ mail. Alles gekoppeld.',
-        bullets: ['REST & webhooks', 'Betalingen', 'Data-sync'],
+      ai: {
+        title: 'AI & innovatie',
+        tag: 'AI',
+        desc: 'AI-chatbots en -agents die jouw bedrijf kennen, je klanten te woord staan en werk uit handen nemen. En nieuwe ideeën snel uitproberen, zodat je weet wat werkt.',
+        bullets: ['AI-chatbots', 'AI-agents', 'LLM-koppelingen (GPT, Claude)'],
       },
-      community: {
-        title: 'Discord bots & games',
-        tag: 'Community',
-        desc: 'Waar het allemaal begon, en nog steeds mogelijk: Discord bots voor grote communities en complete Minecraft-servers, plugins, launchers en clients.',
-        bullets: ['Discord bots', 'Minecraft-servers & plugins', 'Launchers & clients'],
-      },
+    },
+    community: {
+      title: 'Ook: Discord bots & games',
+      desc: 'Waar het allemaal begon, en nog steeds mogelijk: Discord bots voor grote communities en complete Minecraft-servers, plugins, launchers en clients.',
+      cta: 'Bekijk dat werk',
     },
   },
 
@@ -233,12 +233,14 @@ export const nl = {
     lead: 'Kies wat je nodig hebt, vertel over je idee en ik reageer binnen 24 uur. Vrijblijvend, hier wordt niets afgerekend.',
     mailDirect: 'Of mail direct naar',
     blocks: {
-      'SaaS platform': 'Software / SaaS',
-      'Website': 'Website',
+      'Branding': 'Branding',
+      'Website': 'Website / webshop',
+      'Automation': 'Software / automatisering',
+      'Online marketing': 'Online marketing',
+      'Content creation': 'Content creatie',
+      'AI agent': 'AI-chatbot / agent',
       'Discord bot': 'Discord bot',
       'Game development': 'Minecraft / games',
-      'Automation': 'Automatisering',
-      'AI agent': 'AI-chatbot / agent',
     },
     fields: {
       firstName: 'Voornaam *',
@@ -290,9 +292,9 @@ export const nl = {
 
   seo: {
     home: {
-      title: 'Rubix Studios | Websites, automatisering & AI voor je bedrijf',
+      title: 'Rubix Studios | Branding, websites, software & AI',
       description:
-        'Rubix Studios bouwt websites, automatiseringen, AI-chatbots en -agents, voorspellende dashboards en software op maat. Eén developer, direct contact, eerlijke prijzen.',
+        'Rubix Studios doet branding, websites en webshops, software en automatisering, online marketing, content creatie en AI. Eén studio, direct contact, eerlijke prijzen.',
     },
     work: {
       title: 'Al het werk | Rubix Studios',

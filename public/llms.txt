@@ -1,9 +1,9 @@
 # Rubix Studios
 
 > Rubix Studios is a Dutch one-person software studio run by La-Shawn (Djorr), founder and
-> software engineer. It builds websites and web apps, business process automation,
-> AI chatbots and agents, forecasting dashboards, integrations and SaaS platforms,
-> plus Discord bots and Minecraft servers.
+> software engineer. Its expertises are branding, websites and webshops, software and
+> automation, online marketing, content creation, and AI and innovation. It also builds
+> Discord bots and Minecraft servers.
 
 The site is available in English (default) and Dutch. Contact runs through a form
 on the homepage and by e-mail. Visitors can request an intro call at a time that
@@ -32,15 +32,15 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
 All projects with screenshots: https://rubixstudios.nl/work
 
-## Services
+## Expertises
 
-- Websites and web apps: websites, dashboards, client portals, SaaS platforms
-- Automation: invoices sent automatically, workflows, reporting
-- AI chatbots and agents, LLM integrations
-- Forecasting and planning dashboards
-- AI images and video (Higgsfield integration, generation queue, published to the website)
-- Integrations and APIs
-- Discord bots and Minecraft servers, plugins, launchers and clients
+- Branding: logo, visual identity, brand guidelines, tone of voice
+- Websites and webshops: websites, webshops, web apps and dashboards
+- Software and automation: invoices sent automatically, integrations and APIs, custom software and SaaS
+- Online marketing: SEO, campaigns and ads, social media
+- Content creation: AI images and video (Higgsfield integration, generation queue, published to the website)
+- AI and innovation: AI chatbots, AI agents, LLM integrations
+- Also: Discord bots and Minecraft servers, plugins, launchers and clients
 
 ## Pages
 

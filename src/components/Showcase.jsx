@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Images, ArrowUpRight, ArrowRight, Check, Gamepad2, MessageSquareCode, Globe, Zap } from 'lucide-react';
 
 import ProjectModal from '@/components/ProjectModal';
+import Tilt from '@/components/Tilt';
 import { useI18n } from '@/lib/i18n';
 import { BY_COMMITS, LANDING_KEYS, PROJECTS, WORK_FILTERS, pick } from '@/lib/work';
 import { cn } from '@/lib/utils';
@@ -103,6 +104,7 @@ function ProjectCard({ project, onOpen, i }) {
   const cover = project.images[0];
   const Icon = CATEGORY_ICON[project.category] || Images;
   return (
+    <Tilt max={5} className="h-full">
     <motion.button
       type="button"
       onClick={() => onOpen(project, 0)}
@@ -110,7 +112,7 @@ function ProjectCard({ project, onOpen, i }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-      className="group text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 hover:border-white/20 transition-[transform,border-color] duration-300 focus-ring-inset"
+      className="group h-full w-full text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 hover:border-white/20 transition-[transform,border-color] duration-300 focus-ring-inset"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-black">
         {cover ? (
@@ -148,6 +150,7 @@ function ProjectCard({ project, onOpen, i }) {
         </span>
       </div>
     </motion.button>
+    </Tilt>
   );
 }
 

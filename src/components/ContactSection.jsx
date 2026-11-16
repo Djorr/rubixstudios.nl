@@ -7,6 +7,9 @@ import {
   Gamepad2,
   Layers,
   MessageSquareCode,
+  Palette,
+  Megaphone,
+  Clapperboard,
   Mail,
   Send,
   Check,
@@ -23,6 +26,9 @@ import { cn } from '@/lib/utils';
 
 const ICONS = {
   saas: Layers,
+  branding: Palette,
+  marketing: Megaphone,
+  content: Clapperboard,
   web: Globe,
   bot: MessageSquareCode,
   game: Gamepad2,
@@ -172,7 +178,7 @@ export default function ContactSection() {
         </div>
 
         <form onSubmit={onSubmit} noValidate className="card-dark rounded-3xl p-6 sm:p-10">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             {SERVICE_BLOCKS.map((b) => {
               const Icon = ICONS[b.icon];
               const active = selected.includes(b.key);
