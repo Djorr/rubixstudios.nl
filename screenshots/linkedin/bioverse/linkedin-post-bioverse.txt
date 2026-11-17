@@ -1,0 +1,20 @@
+Most Discord bots feel like a command menu. I wanted to build one that feels like a person. 🤖💬
+
+Meet BioVerse: a community bot I've been building for a Discord server with 60,000+ members. 300+ commits in the past two weeks, and here's what makes it different 👇
+
+⌨️ She reads before she answers, and "types" for as long as a real reply would take
+🌗 She has a mood per server: lower at 4 am, brighter in the evening, and it shifts with how people treat her
+🧑‍🎨 Members build their own pixel-art avatar: skin tones, hairstyles, outfits and a wardrobe to switch looks
+📝 Personal bios, reviewed by staff with blacklist and length checks
+🪙 A wallet, XP and friendships, each with its own leaderboard
+🎮 Chat games, greetings, best friends and interactions like wave, poke and pat
+✅ A verification flow with animated explainers for new members
+🛡️ Staff tools: timeouts, bans, quarantine and appeals
+
+The fun part? There's no AI model behind it. Every "human" moment is scripted behaviour: timing, mood and memory. It feels alive, and it stays fast, predictable and cheap to run, even at 60,000 members.
+
+BioVerse isn't public yet, so every preview is watermarked. More screenshots 👉 rubixstudios.nl/work
+
+Running a big community and want a bot that people actually like talking to? Let's build it. 🚀
+
+#Discord #DiscordBot #Community #NodeJS #JavaScript #Software #RubixStudios

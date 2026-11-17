@@ -1,0 +1,28 @@
+What if a Minecraft server felt like real life? 🏙️
+
+For the past few weeks I've been building CashVille: a Dutch roleplay server that brings everyday life into the game. 720+ commits later, here's what's inside 👇
+
+🚓 Police, ambulance and fire department, with handcuffs, fines, cells and a full police database
+📱 A working phone with carriers, cell towers, apps, an App Store and 112
+🏦 Banking with ATMs, bank cards and card terminals
+🚗 A car showroom where you browse, buy or lease, plus tuning, a garage and inspections
+🎰 A casino with blackjack, slots and a full Crazy Time studio
+🏛️ A municipality with citizen numbers, ID cards, passports and permits
+⛏️ Jobs: mining, fishing, mail delivery, farming and more
+🗺️ A recreated Amsterdam and Bijlmer to live in
+
+But a server is only half the story. I also built:
+
+🚀 A custom launcher: one Play button, a shop, news, mods, shaders and automatic updates
+🎮 A custom client that picks the right quality for every PC, with cosmetics, capes and emotes
+💳 CashCoins and a CashVille+ membership, with payments through Mollie
+
+Everything runs on a custom resource pack with hundreds of 3D models, GUIs, phone screens and in-world computers. All built from scratch.
+
+The hardest part wasn't any single feature. It was making 40+ systems feel like one living city.
+
+More screenshots and details 👉 rubixstudios.nl/work
+
+Building something big for your community, server or business? Let's talk. 🚀
+
+#Minecraft #GameDevelopment #Roleplay #Java #Software #IndieDev #RubixStudios
