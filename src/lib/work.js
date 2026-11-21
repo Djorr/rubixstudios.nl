@@ -551,8 +551,8 @@ export const PROJECTS = [
     period: '2026',
     color: '#4F46E5',
     summary: {
-      nl: 'Een dashboard voor horecazaken dat de omzet, personeelskosten en uren van elke locatie laat zien en de omzet van de komende dagen voorspelt, zodat het rooster daarop kan worden afgestemd. Het leest de kassa, de personeelsplanning, het reserveringssysteem en het weer uit en rekent elke dag opnieuw.',
-      en: 'A dashboard for hospitality businesses that shows the revenue, staff costs and hours of every location and predicts the revenue of the coming days, so the roster can be matched to it. It reads the point of sale, the staff planning, the reservation system and the weather, and recalculates every day.',
+      nl: 'Een dashboard voor horecazaken dat de omzet, personeelskosten en uren van elke locatie laat zien en de omzet van de komende dagen voorspelt, zodat het rooster daarop kan worden afgestemd. Het leest de kassa, de personeelsplanning, het reserveringssysteem en het weer uit en rekent elke dag opnieuw. De schermen hier tonen testdata, geen echte cijfers van klanten.',
+      en: 'A dashboard for hospitality businesses that shows the revenue, staff costs and hours of every location and predicts the revenue of the coming days, so the roster can be matched to it. It reads the point of sale, the staff planning, the reservation system and the weather, and recalculates every day. The screens shown here use test data, not real customer figures.',
     },
     highlights: {
       nl: [
@@ -574,6 +574,13 @@ export const PROJECTS = [
     },
     stack: ['Laravel', 'PHP', 'Vue', 'Chart.js', 'Tailwind CSS', 'REST API'],
     images: [
+      img('mreinstein', 'dashboard', 'Dashboard: de cijfers van vandaag, live', 'Dashboard: today’s figures, live'),
+      img('mreinstein', 'wie-is-er', 'Wie is er: ingeklokt, pauzes en afwijkingen per medewerker', 'Who is working: clock-ins, breaks and deviations per employee'),
+      img('mreinstein', 'dashboard-week', 'Meerdere locaties samen, hier een hele week', 'Several locations together, here a full week'),
+      img('mreinstein', 'toekomst', 'Toekomst: de voorspelde omzet van de komende 8 dagen', 'Future: the predicted revenue for the next 8 days'),
+      img('mreinstein', 'toekomst-per-dag', 'Per dag: weer, reserveringen, gasten, uren en loonkosten', 'Per day: weather, reservations, guests, hours and labour costs'),
+      img('mreinstein', 'vergelijken', 'Locaties naast elkaar vergelijken', 'Compare locations side by side'),
+      img('mreinstein', 'integraties', 'Koppelingen met personeelsplanning, kassa en reserveringen', 'Connections to staff planning, point of sale and reservations'),
       img('mreinstein', 'login', 'Inloggen, met een voorbeeld van het dashboard', 'Login, with a sample of the dashboard'),
     ],
   },
