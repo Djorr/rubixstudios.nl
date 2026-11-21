@@ -22,6 +22,8 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
   that shows revenue, staff costs and hours per location and forecasts the revenue of the coming days.
 - **Rebuild** (https://www.rebuildnow.nl): the website of an AI automation company from Amsterdam,
   with an AI check, a chatbot and case pages.
+- **Angel Makelaar & Advies**: the new website of a real estate agent, with listings from a database,
+  viewing requests and its own CRM (not yet live on the new domain).
 - **Drivin2Solutions**: an all-in-one platform for driving schools.
 - **AI construction planner** (in development): an AI that keeps track of a real estate company's
   construction planning and sends an update when action is needed.

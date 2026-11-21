@@ -655,6 +655,56 @@ export const PROJECTS = [
     ],
   },
   {
+    key: 'angel-makelaar',
+    commits: 8,
+    title: 'Angel Makelaar & Advies',
+    category: 'web',
+    tag: { nl: 'Website + CRM · makelaardij', en: 'Website + CRM · real estate agency' },
+    period: '2026',
+    color: '#907663',
+    summary: {
+      nl: 'De nieuwe website van Angel Makelaar & Advies, een makelaar voor kopen, verkopen en huren in Nederland, Spanje en Dubai. De site begint bij het probleem van de bezoeker, laat het aanbod uit een eigen database zien en komt met een CRM waarin de makelaar zelf woningen, foto’s en aanvragen beheert. Nog niet live op het nieuwe domein.',
+      en: 'The new website of Angel Makelaar & Advies, a real estate agent for buying, selling and renting in the Netherlands, Spain and Dubai. The site starts with the visitor’s problem, shows the listings from its own database and comes with a CRM where the agent manages homes, photos and requests herself. Not yet live on the new domain.',
+    },
+    highlights: {
+      nl: [
+        'Begint bij wat de bezoeker tegenhoudt: kies je situatie en zie direct hoe de makelaar helpt',
+        'Aanbod uit een database, met filters op plaats en soort en een eigen pagina per woning',
+        'Fotogalerij met vergroting en een overzicht van alle kenmerken',
+        'Bezichtiging aanvragen met voorkeursmoment, en een stappenplan van vijf korte vragen',
+        'Eigen CRM: woningen toevoegen en publiceren, foto’s uploaden en aanvragen bijhouden',
+        'Beveiligd inloggen met versleuteld wachtwoord en tweestapsverificatie',
+        'Duidelijke diensten en kosten, en WhatsApp-knoppen op elke pagina',
+        'Volledig responsive, met vaste knoppen voor advies en WhatsApp op de telefoon',
+      ],
+      en: [
+        'Starts with what holds the visitor back: pick your situation and see right away how the agent helps',
+        'Listings from a database, with filters on place and type and a page for every home',
+        'Photo gallery with enlargement and an overview of all features',
+        'Request a viewing with a preferred time, and a five-question step-by-step form',
+        'Its own CRM: add and publish homes, upload photos and keep track of requests',
+        'Secure login with an encrypted password and two-step verification',
+        'Clear services and costs, and WhatsApp buttons on every page',
+        'Fully responsive, with fixed advice and WhatsApp buttons on the phone',
+      ],
+    },
+    stack: ['JavaScript', 'Node.js', 'Vercel', 'Upstash Redis', 'Vercel Blob'],
+    images: [
+      img('angel-makelaar', 'home', 'De homepage', 'The homepage'),
+      img('angel-makelaar', 'probleem', 'Kies je situatie en zie hoe we helpen', 'Pick your situation and see how we help'),
+      img('angel-makelaar', 'aanbod-home', 'Het aanbod op de homepage', 'The listings on the homepage'),
+      img('angel-makelaar', 'aanbod', 'Aanbod met filters op plaats', 'Listings with filters on place'),
+      img('angel-makelaar', 'woning', 'Een woning met prijs en direct contact', 'A home with price and direct contact'),
+      img('angel-makelaar', 'woning-kenmerken', 'Fotogalerij en kenmerken', 'Photo gallery and features'),
+      img('angel-makelaar', 'bezichtiging', 'Bezichtiging aanvragen', 'Request a viewing'),
+      img('angel-makelaar', 'diensten', 'Diensten en kosten', 'Services and costs'),
+      img('angel-makelaar', 'crm-woningen', 'CRM: het aanbod beheren', 'CRM: managing the listings'),
+      img('angel-makelaar', 'crm-bewerken', 'CRM: een woning bewerken', 'CRM: editing a home'),
+      img('angel-makelaar', 'crm-kenmerken', 'CRM: kenmerken en voorzieningen', 'CRM: features and amenities'),
+      img('angel-makelaar', 'mobiel', 'Volledig responsive', 'Fully responsive'),
+    ],
+  },
+  {
     key: 'drivin2solutions',
     commits: 342,
     title: 'Drivin2Solutions',
@@ -709,4 +759,4 @@ export const BY_COMMITS = [...PROJECTS].sort(
 );
 
 /** The landing page shows these, in this order; the rest lives on /work. */
-export const LANDING_KEYS = ['mreinstein', 'rebuild', 'drivin2solutions', 'bouwplanner', 'daybreak', 'bioverse', 'bloom-cloud-bot', 'ruyazo', 'crashville'];
+export const LANDING_KEYS = ['mreinstein', 'rebuild', 'angel-makelaar', 'drivin2solutions', 'bouwplanner', 'daybreak', 'bioverse', 'bloom-cloud-bot', 'crashville'];
