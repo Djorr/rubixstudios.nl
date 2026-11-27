@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Bot, Zap, Globe, Palette, Megaphone, Clapperboard, MessageSquareCode, Check, ArrowRight } from 'lucide-react';
 import Cube3D from '@/components/three/Cube3D';
 import { useT } from '@/lib/i18n';
 import { EXPERTISES } from '@/lib/cube';
+import { EXPERTISE_EVENT } from '@/lib/intro';
 import { cn } from '@/lib/utils';
 
 const ICONS = {
@@ -22,6 +23,13 @@ export default function Services() {
   const s = t.services;
   const [activeKey, setActiveKey] = useState(EXPERTISES[0].key);
   const active = EXPERTISES.find((e) => e.key === activeKey);
+
+  // A side picked in the intro is highlighted here.
+  useEffect(() => {
+    const onPick = (e) => setActiveKey(e.detail);
+    window.addEventListener(EXPERTISE_EVENT, onPick);
+    return () => window.removeEventListener(EXPERTISE_EVENT, onPick);
+  }, []);
 
   return (
     <section id="diensten" className="relative py-24 sm:py-32 bg-[#0A0A12] border-y border-white/5 scroll-mt-20">
@@ -62,6 +70,7 @@ export default function Services() {
               return (
                 <motion.div
                   key={e.key}
+                  data-expertise={e.key}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}

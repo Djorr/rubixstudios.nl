@@ -861,3 +861,123 @@ body.v2-body {
     display: none;
   }
 }
+
+/* ---------- the opening screen of the homepage */
+.v2-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  background: #070913;
+  cursor: default;
+  touch-action: none;
+  transition: opacity 0.65s ease, filter 0.65s ease;
+}
+
+.v2-intro.is-over {
+  cursor: pointer;
+}
+
+.v2-intro.is-fading {
+  opacity: 0;
+  filter: blur(10px) brightness(1.5);
+  pointer-events: none;
+}
+
+.v2-intro-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.v2-intro-stage.is-ready {
+  opacity: 1;
+}
+
+.v2-intro-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px clamp(16px, 3vw, 44px);
+}
+
+.v2-intro-head {
+  position: absolute;
+  top: clamp(86px, 13vh, 150px);
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  text-align: center;
+  text-shadow: 0 4px 40px rgba(5, 6, 14, 0.85);
+  pointer-events: none;
+}
+
+.v2-intro-title {
+  font-size: clamp(42px, min(6.6vw, 11vh), 104px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.v2-intro-sub {
+  margin-top: 14px;
+  font-size: clamp(15px, 1.35vw, 20px);
+  color: rgba(244, 242, 251, 0.72);
+}
+
+.v2-intro-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+}
+
+.v2-intro .v2-button {
+  --v2-accent: #a99bff;
+  padding: 15px 30px;
+  font-size: 17px;
+}
+
+.v2-intro-head,
+.v2-intro-foot,
+.v2-intro-top {
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.v2-intro:not(.is-open) .v2-intro-head {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+.v2-intro:not(.is-open) .v2-intro-foot,
+.v2-intro:not(.is-open) .v2-intro-top {
+  opacity: 0;
+}
+
+.v2-intro-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 7px 13px;
+  border: 1px solid rgba(244, 242, 251, 0.16);
+  border-radius: 12px;
+  background: rgba(8, 9, 20, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .v2-intro-title {
+    font-size: clamp(42px, 12vw, 84px);
+  }
+}

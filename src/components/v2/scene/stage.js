@@ -75,13 +75,14 @@ const additive = (extra) => new SpriteMaterial({ transparent: true, depthWrite: 
 /**
  * @param {HTMLElement} host element that receives the canvas
  * @param {{ labels: Record<string,string>, tiles: {key:string,color:string}[], screens: {src:string,color:string}[],
- *           onHover?: (hit: {key:string,x:number,y:number}|null) => void, onSelect?: (key:string) => void }} options
+ *           clickable?: string[], onHover?: (hit: {key:string,x:number,y:number}|null) => void, onSelect?: (key:string) => void }} options
  */
-export function createStage(host, { labels, tiles, screens, onHover, onSelect }) {
+export function createStage(host, { labels, tiles, screens, clickable, onHover, onSelect }) {
+  const hitKeys = clickable || EXPERTISES.map((e) => e.key);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = window.matchMedia('(max-width: 820px)').matches;
   const renderer = new WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-  const ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+  const ratio = Math.min(window.devicePixelRatio || 1, small ? 1.35 : 1.75);
   renderer.setPixelRatio(ratio);
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -240,7 +241,7 @@ export function createStage(host, { labels, tiles, screens, onHover, onSelect })
   });
 
   // ---- post processing
-  const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: small ? 2 : 4 });
+  const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: small ? 0 : 4 });
   const composer = new EffectComposer(renderer, target);
   composer.setPixelRatio(ratio);
   composer.addPass(new RenderPass(scene, camera));
@@ -285,15 +286,31 @@ export function createStage(host, { labels, tiles, screens, onHover, onSelect })
     };
     const hidden = (i) => ({ p: new Vector3((i - 3.5) * 0.5, -6.5, -2), s: 0.2, o: 0, g: 0, ry: 0, rz: 0 });
 
-    if (step.type === 'hero') {
-      const centre = narrow ? new Vector3(0, -0.85, 0) : new Vector3(0, -1.2, 0);
+    if (step.type === 'enter') {
+      // Leaving the intro: the cube (or the chosen side) comes at you and the rest flies off.
+      const chosen = tiles.findIndex((t) => t.key === step.key);
+      out.cube.set(0, chosen < 0 ? -0.2 : -1.2, chosen < 0 ? 3.4 : -2);
+      out.cubeScale = chosen < 0 ? (narrow ? 0.9 : 1.45) : 0.5;
+      quaternion.copy(TILT).multiply(spin.setFromAxisAngle(UP, time * 2.6));
+      out.tiles = tiles.map((_, i) => {
+        if (i === chosen) return { p: new Vector3(0, 0, 6), s: narrow ? 2 : 3.2, o: 1, g: 1, ry: 0, rz: 0 };
+        const a = (180 + 4 + (i * 172) / (tiles.length - 1)) * DEG;
+        return { p: new Vector3(Math.cos(a) * (W + 5), Math.sin(a) * 7, 2), s: 0.7, o: 0, g: 0.5, ry: 0, rz: Math.cos(a) };
+      });
+      out.origin.set(0, 0, 1.5);
+      out.rays = 2.4;
+      if (chosen >= 0) out.color = tiles[chosen].color;
+    } else if (step.type === 'hero') {
+      // `lift` moves the arc up to leave room for a button underneath (the intro).
+      const lift = narrow ? 0 : step.lift || 0;
+      const centre = narrow ? new Vector3(0, -0.85, 0) : new Vector3(0, -1.2 + lift, 0);
       out.cube.copy(centre);
       out.cubeScale = narrow ? 0.4 : 0.53 * Math.max(0.8, k);
       quaternion.copy(TILT).multiply(spin.setFromAxisAngle(UP, time * 0.28));
       // The tiles hang in a wide arc that dips in front of the cube.
       const rx = narrow ? W * 0.8 : Math.min(W * 0.66, 4.7);
-      const ry = narrow ? 1.8 : 1.95;
-      const top = narrow ? -0.6 : -0.42;
+      const ry = narrow ? 1.8 : 1.95 - lift * 0.8;
+      const top = narrow ? -0.6 : -0.42 + lift;
       out.tiles = tiles.map((_, i) => {
         const a = (180 + 4 + (i * 172) / (tiles.length - 1)) * DEG;
         const bob = Math.sin(time * 1.2 + i * 1.7) * 0.07;
@@ -533,7 +550,7 @@ export function createStage(host, { labels, tiles, screens, onHover, onSelect })
     raycaster.setFromCamera(ndc, camera);
     const hit = raycaster.intersectObjects(tileObjects.filter((t) => t.group.visible).map((t) => t.hit), false)[0];
     const id = hit?.object.userData.tile;
-    return id && EXPERTISES.some((e) => e.key === id) ? id : null;
+    return id && hitKeys.includes(id) ? id : null;
   };
   const setPointer = (e) => {
     const rect = renderer.domElement.getBoundingClientRect();
@@ -593,6 +610,11 @@ export function createStage(host, { labels, tiles, screens, onHover, onSelect })
   run();
 
   return {
+    /** The tile under a click, if any. */
+    hitTest(event) {
+      setPointer(event);
+      return pick();
+    },
     setStep(next) {
       step = next;
       hovered = null;

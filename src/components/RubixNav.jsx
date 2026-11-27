@@ -47,7 +47,7 @@ export default function RubixNav() {
             scrolled || open ? 'glass-dark shadow-lg shadow-black/40' : 'bg-transparent'
           )}
         >
-          <a href="/" className="flex items-center gap-3 min-w-0 rounded-xl" aria-label="Rubix Studios">
+          <a href="/#top" className="flex items-center gap-3 min-w-0 rounded-xl" aria-label="Rubix Studios">
             <div className="relative h-10 w-10 shrink-0 rounded-xl overflow-hidden ring-1 ring-white/15">
               <Image src={LOGO_URL} alt="" className="h-full w-full object-cover" />
             </div>

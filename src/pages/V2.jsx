@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import LanguageToggle from '@/components/LanguageToggle';
 import { V2_COPY, V2_TILES, V2_WORK } from '@/components/v2/copy';
+import { loadFont } from '@/components/v2/font';
 import { HeroPanel, ProcessPanel, ServicePanel, StartPanel, WorkPanel } from '@/components/v2/Panels';
 import { createStage } from '@/components/v2/scene/stage';
 import { EXPERTISES } from '@/lib/cube';
@@ -10,25 +11,6 @@ import { useI18n } from '@/lib/i18n';
 import { LOGO_URL } from '@/lib/site';
 import { PROJECTS, pick } from '@/lib/work';
 import '@/components/v2/v2.css';
-
-const FONT_URL = 'https://fonts.googleapis.com/css2?family=Urbanist:wght@200;300;400;500;600;700&display=swap';
-
-/** Loads the page's own typeface once; resolves when it can be drawn on a canvas. */
-function loadFont() {
-  let link = document.querySelector(`link[href="${FONT_URL}"]`);
-  const loaded = new Promise((resolve) => {
-    if (link) return resolve();
-    link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = FONT_URL;
-    link.onload = resolve;
-    link.onerror = resolve;
-    document.head.appendChild(link);
-    return undefined;
-  });
-  const timeout = new Promise((resolve) => window.setTimeout(resolve, 1500));
-  return Promise.race([loaded.then(() => document.fonts?.load('500 38px Urbanist')).catch(() => {}), timeout]);
-}
 
 /** /v2 is a preview: keep it out of search results and restore the tags on leaving. */
 function usePreviewMeta(title) {
