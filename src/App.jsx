@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -12,6 +13,8 @@ import Home from './pages/Home';
 import Work from './pages/Work';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
+// The second design is loaded only when someone opens /v2.
+const V2 = lazy(() => import('./pages/V2'));
 
 const AuthenticatedApp = () => {
   const { authError, navigateToLogin } = useAuth();
@@ -37,6 +40,7 @@ const AuthenticatedApp = () => {
     {/* Add your page Route elements here */}
     <Route path="/" element={<Home />} />
     <Route path="/work" element={<Work />} />
+    <Route path="/v2" element={<Suspense fallback={<div style={{ minHeight: '100vh', background: '#070913' }} />}><V2 /></Suspense>} />
     <Route path="/algemene-voorwaarden" element={<Terms />} />
     <Route path="/privacybeleid" element={<Privacy />} />
     <Route path="*" element={<PageNotFound />} />
