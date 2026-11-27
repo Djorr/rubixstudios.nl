@@ -25,12 +25,10 @@ function FeaturedCase({ project, onOpen, flip }) {
       transition={{ duration: 0.6 }}
       className="relative card-dark rounded-3xl p-4 sm:p-6 lg:p-8 overflow-hidden"
     >
-      <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full blur-[100px] opacity-25" style={{ background: project.color }} aria-hidden="true" />
       <div className={cn('relative grid lg:grid-cols-[1fr_1.15fr] gap-6 lg:gap-10', flip && 'lg:[&>*:first-child]:order-2')}>
         <div className="flex flex-col">
           <span
-            className="self-start inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold"
-            style={{ background: `${project.color}22`, color: project.color }}
+            className="self-start inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold bg-white/5 text-brand"
           >
             {pick(project.tag, lang)}
           </span>
@@ -40,7 +38,7 @@ function FeaturedCase({ project, onOpen, flip }) {
           <ul className="mt-5 space-y-2">
             {highlights.map((h) => (
               <li key={h} className="flex gap-2.5 text-sm text-white/75 leading-snug">
-                <Check size={16} className="shrink-0 mt-0.5" style={{ color: project.color }} /> {h}
+                <Check size={16} className="shrink-0 mt-0.5 text-brand" /> {h}
               </li>
             ))}
           </ul>
@@ -48,7 +46,7 @@ function FeaturedCase({ project, onOpen, flip }) {
           <dl className="mt-6 grid grid-cols-3 gap-2">
             {project.stats.map((s) => (
               <div key={s.value} className="rounded-xl bg-white/5 p-3">
-                <dd className="font-display font-extrabold text-xl sm:text-2xl" style={{ color: project.color }}>{s.value}</dd>
+                <dd className="font-display font-extrabold text-xl sm:text-2xl text-white">{s.value}</dd>
                 <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/55 leading-tight">{pick(s.label, lang)}</dt>
               </div>
             ))}
@@ -57,8 +55,7 @@ function FeaturedCase({ project, onOpen, flip }) {
           <button
             type="button"
             onClick={() => onOpen(project, 0)}
-            className="mt-6 lg:mt-auto lg:pt-6 self-start inline-flex items-center gap-2 font-mono-tech text-sm font-bold hover:underline underline-offset-4"
-            style={{ color: project.color }}
+            className="mt-6 lg:mt-auto lg:pt-6 self-start inline-flex items-center gap-2 font-mono-tech text-sm font-bold text-brand hover:underline underline-offset-4"
           >
             <Images size={16} aria-hidden="true" /> {t.showcase.viewAll(project.images.length)} <ArrowUpRight size={14} aria-hidden="true" />
           </button>
@@ -125,19 +122,19 @@ function ProjectCard({ project, onOpen, i }) {
         ) : (
           <div
             className="h-full w-full flex items-center justify-center"
-            style={{ background: `radial-gradient(circle at 30% 20%, ${project.color}55, transparent 60%), linear-gradient(135deg, ${project.color}22, #0B0B14)` }}
+            style={{ background: 'linear-gradient(135deg, #1A1F2D, #0E1118)' }}
           >
-            <Icon size={56} style={{ color: project.color }} className="transition-transform duration-500 group-hover:scale-110" />
+            <Icon size={56} className="text-brand transition-transform duration-500 group-hover:scale-110" />
           </div>
         )}
       </div>
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold" style={{ color: project.color }}>{pick(project.tag, lang)}</span>
+          <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold text-brand">{pick(project.tag, lang)}</span>
           <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] text-white/55 shrink-0">
             {project.url && (
-              <span className="inline-flex items-center gap-1 text-[#32CD32]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#32CD32]" /> Live
+              <span className="inline-flex items-center gap-1 text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live
               </span>
             )}
             {project.period}
@@ -173,7 +170,7 @@ export default function Showcase({ full = false }) {
     <section id="portfolio" className={cn('relative scroll-mt-20', full ? 'pt-32 pb-24 sm:pb-32' : 'py-24 sm:py-32')}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl mb-14">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{s.eyebrow}</span>
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-brand">{s.eyebrow}</span>
           <Heading className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
             {full ? s.allTitleBefore : s.titleBefore}
             <span className="text-gradient-rubix">{full ? s.allTitleGradient : s.titleGradient}</span>

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import Seo from '@/components/Seo';
 import RubixNav from '@/components/RubixNav';
 import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
 import Partners from '@/components/Partners';
 import PainPoints from '@/components/PainPoints';
 import Services from '@/components/Services';
@@ -66,7 +65,6 @@ export default function Home() {
         <main id="main">
           <Hero />
           <PainPoints />
-          <Marquee />
           <Partners />
           <Showcase />
           <Services />

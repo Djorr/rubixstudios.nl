@@ -185,8 +185,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             </button>
           )}
           <span
-            className="inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold"
-            style={{ background: `${project.color}22`, color: project.color }}
+            className="inline-flex rounded-full px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest font-bold bg-white/5 text-brand"
           >
             {pick(project.tag, lang)}
           </span>
@@ -198,7 +197,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             <dl className="mt-5 grid grid-cols-3 gap-2">
               {project.stats.map((s) => (
                 <div key={s.value} className="rounded-xl bg-white/5 p-3">
-                  <dd className="font-display font-extrabold text-xl" style={{ color: project.color }}>{s.value}</dd>
+                  <dd className="font-display font-extrabold text-xl text-white">{s.value}</dd>
                   <dt className="font-mono-tech text-[10px] uppercase tracking-wider text-white/55 leading-tight">{pick(s.label, lang)}</dt>
                 </div>
               ))}
@@ -209,7 +208,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
             <ul className="mt-6 space-y-2.5">
               {highlights.map((h) => (
                 <li key={h} className="flex gap-2.5 text-sm text-white/75 leading-snug">
-                  <Check size={16} className="shrink-0 mt-0.5" style={{ color: project.color }} /> {h}
+                  <Check size={16} className="shrink-0 mt-0.5 text-brand" /> {h}
                 </li>
               ))}
             </ul>
@@ -242,7 +241,7 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
           <a
             href="/#contact"
             onClick={onClose}
-            className="mt-3 flex items-center justify-center rounded-xl bg-[#FF0055] px-5 py-3.5 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors"
+            className="mt-3 flex items-center justify-center rounded-xl bg-white px-5 py-3.5 font-mono-tech text-sm font-bold text-[#0A0C12] hover:bg-white/85 transition-colors"
           >
             {t.showcase.cta}
           </a>

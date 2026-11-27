@@ -245,7 +245,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
   const composer = new EffectComposer(renderer, target);
   composer.setPixelRatio(ratio);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(256, 256), small ? 0.46 : 0.56, 0.5, 0.8);
+  const bloom = new UnrealBloomPass(new Vector2(256, 256), small ? 0.16 : 0.2, 0.4, 0.92);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -260,6 +260,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
   const raycaster = new Raycaster();
   const now = { origin: new Vector3(0, 0.4, 1), rays: 0, floor: 0, bokeh: 0, sparks: 0, color: new Color('#8F7CFF') };
   const sparkColor = new Color();
+  const tint = new Color();
   const vector = new Vector3();
   const quaternion = new Quaternion();
   const spin = new Quaternion();
@@ -287,18 +288,15 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
     const hidden = (i) => ({ p: new Vector3((i - 3.5) * 0.5, -6.5, -2), s: 0.2, o: 0, g: 0, ry: 0, rz: 0 });
 
     if (step.type === 'enter') {
-      // Leaving the intro: the cube (or the chosen side) comes at you and the rest flies off.
+      // Leaving the intro: the cube comes closer while the website appears.
       const chosen = tiles.findIndex((t) => t.key === step.key);
-      out.cube.set(0, chosen < 0 ? -0.2 : -1.2, chosen < 0 ? 3.4 : -2);
-      out.cubeScale = chosen < 0 ? (narrow ? 0.9 : 1.45) : 0.5;
-      quaternion.copy(TILT).multiply(spin.setFromAxisAngle(UP, time * 2.6));
-      out.tiles = tiles.map((_, i) => {
-        if (i === chosen) return { p: new Vector3(0, 0, 6), s: narrow ? 2 : 3.2, o: 1, g: 1, ry: 0, rz: 0 };
-        const a = (180 + 4 + (i * 172) / (tiles.length - 1)) * DEG;
-        return { p: new Vector3(Math.cos(a) * (W + 5), Math.sin(a) * 7, 2), s: 0.7, o: 0, g: 0.5, ry: 0, rz: Math.cos(a) };
-      });
+      out.cube.set(0, -0.3, 2.2);
+      out.cubeScale = narrow ? 0.7 : 1.05;
+      quaternion.copy(TILT).multiply(spin.setFromAxisAngle(UP, time * 0.5));
+      out.tiles = tiles.map((_, i) => hidden(i));
+      if (chosen >= 0) quaternion.copy(faceQuaternion(EXPERTISES.find((e) => e.key === step.key)?.face ?? 4));
       out.origin.set(0, 0, 1.5);
-      out.rays = 2.4;
+      out.rays = 1.2;
       if (chosen >= 0) out.color = tiles[chosen].color;
     } else if (step.type === 'hero') {
       // `lift` moves the arc up to leave room for a button underneath (the intro).
@@ -306,7 +304,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
       const centre = narrow ? new Vector3(0, -0.85, 0) : new Vector3(0, -1.2 + lift, 0);
       out.cube.copy(centre);
       out.cubeScale = narrow ? 0.4 : 0.53 * Math.max(0.8, k);
-      quaternion.copy(TILT).multiply(spin.setFromAxisAngle(UP, time * 0.28));
+      quaternion.copy(TILT).multiply(spin.setFromAxisAngle(UP, time * 0.16));
       // The tiles hang in a wide arc that dips in front of the cube.
       const rx = narrow ? W * 0.8 : Math.min(W * 0.66, 4.7);
       const ry = narrow ? 1.8 : 1.95 - lift * 0.8;
@@ -325,6 +323,12 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
       });
       out.origin.set(centre.x - 0.05, centre.y + (narrow ? 1.0 : 1.38), 1.2);
       out.rays = 0.95;
+      if (step.bare) {
+        // The intro: just the cube, centred between the headline and the buttons.
+        out.cube.set(0, narrow ? -0.2 : -0.5, 0);
+        out.cubeScale = narrow ? 0.48 : 0.58 * Math.max(0.8, k);
+        out.tiles = tiles.map((_, i) => hidden(i));
+      }
     } else if (step.type === 'service') {
       const expertise = EXPERTISES[step.index];
       const selected = tiles.findIndex((t) => t.key === expertise.key);
@@ -402,7 +406,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
       out.origin.set(centre.x - (narrow ? 0.75 : 1.45 * k), centre.y + (narrow ? 0.95 : 1.65 * k), 1.5);
       out.rays = 0.35;
       out.floor = 1;
-      out.color = ['#8F7CFF', '#FF6FA8', '#FFB45E', '#5EE6C8'][step.index];
+      out.color = '#6F86B8';
     } else {
       out.cube.set(0, narrow ? 2.05 : 1.45, -0.4);
       out.cubeScale = narrow ? 0.36 : 0.5;
@@ -452,11 +456,11 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
     cubeSpin.quaternion.slerp(want.cubeQuat, f(5));
     // The cube arrives mixed up and every step turns one layer back, so step four is solved.
     cube.setStory(step.type === 'process' ? 3 - step.index : 0);
-    cube.update(instant ? 5 : dt, step.type === 'hero' && !reduced);
+    cube.update(instant ? 5 : dt, false);
 
     const activeFace = step.type === 'service' ? EXPERTISES[step.index].face : -1;
     cube.stickers.forEach((m, i) => {
-      const glowTo = activeFace < 0 ? 0.28 : i === activeFace ? 0.55 : 0.05;
+      const glowTo = activeFace < 0 ? (step.bare || step.type === 'enter' ? 0.34 : 0.12) : i === activeFace ? 0.26 : 0.04;
       m.emissiveIntensity += (glowTo - m.emissiveIntensity) * f(5);
     });
 
@@ -477,8 +481,8 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
       tile.glass.opacity = 0.96 * state.o;
       tile.face.opacity = state.o;
       tile.border.opacity = state.o;
-      tile.border.color.copy(tile.color).multiplyScalar(0.8 + state.g * 1.55);
-      tile.light.opacity = state.g * 0.2 * state.o;
+      tile.border.color.copy(tile.color).multiplyScalar(0.7 + state.g * 0.45);
+      tile.light.opacity = state.g * 0.06 * state.o;
     });
 
     screenObjects.forEach((screen, i) => {
@@ -494,8 +498,8 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
       }
       screen.face.opacity += (opacity - screen.face.opacity) * f(5);
       screen.border.opacity = screen.face.opacity;
-      screen.border.color.copy(screen.color).multiplyScalar(i === step.index ? 2.4 : 0.8);
-      screen.light.opacity = screen.face.opacity * (i === step.index ? 0.4 : 0.05);
+      screen.border.color.copy(screen.color).multiplyScalar(i === step.index ? 1.1 : 0.6);
+      screen.light.opacity = screen.face.opacity * (i === step.index ? 0.1 : 0.02);
       group.visible = screen.face.opacity > 0.01;
     });
 
@@ -504,12 +508,13 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
     now.floor += (want.floor - now.floor) * f(3);
     now.bokeh += (want.bokeh - now.bokeh) * f(2.5);
     now.sparks += (want.sparks - now.sparks) * f(3);
-    now.color.lerp(sparkColor.set(want.color), f(3.5));
+    // One cool tone, with only a hint of the colour of the current subject.
+    now.color.lerp(sparkColor.set('#6F86B8').lerp(tint.set(want.color), 0.18), f(3.5));
 
     flare.position.copy(now.origin);
     const pulse = 1 + Math.sin(time * 2.3) * 0.08;
     core.scale.set(0.72 * pulse, 0.72 * pulse, 1);
-    const flareOn = step.type === 'start' ? 0.25 : 1;
+    const flareOn = step.type === 'enter' ? 0.35 : 0;
     core.material.opacity = flareOn;
     across.material.opacity = 0.65 * flareOn;
     down.material.opacity = 0.45 * flareOn;
@@ -518,7 +523,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
     toUv(cubeRig.position, backdropUniforms.uGlow.value);
     backdropUniforms.uTime.value = reduced ? 0 : time;
     backdropUniforms.uColor.value.copy(now.color);
-    backdropUniforms.uRays.value = now.rays;
+    backdropUniforms.uRays.value = now.rays * 0.28;
     rim.color.copy(now.color);
     floorUniforms.uTime.value = time;
     floorUniforms.uOpacity.value = now.floor;
@@ -530,7 +535,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
       const life = (spark.phase + time * 0.22) % 1;
       if (glyph) spark.sprite.material.map = glyph;
       spark.sprite.material.color.copy(now.color).multiplyScalar(1.5);
-      spark.sprite.material.opacity = Math.sin(life * Math.PI) * now.sparks * 0.7;
+      spark.sprite.material.opacity = Math.sin(life * Math.PI) * now.sparks * 0.12;
       spark.sprite.position.set(want.sparkAt.x + spark.drift * 0.8 + Math.sin(time + spark.phase * 20) * 0.08, want.sparkAt.y + life * 1.25 - 0.15, want.sparkAt.z - 0.2);
       spark.sprite.scale.setScalar(0.13 + (1 - life) * 0.2);
     });
@@ -538,7 +543,7 @@ export function createStage(host, { labels, tiles, screens, clickable, onHover, 
     const W = HALF_HEIGHT * aspect;
     bokeh.forEach((b, i) => {
       b.sprite.position.set(b.x * W * 1.25 + Math.sin(time * 0.2 + i) * 0.3, b.y * HALF_HEIGHT * 1.15 + Math.cos(time * 0.17 + i) * 0.2, -3.5);
-      b.sprite.material.opacity = now.bokeh * 0.55;
+      b.sprite.material.opacity = now.bokeh * 0.08;
     });
 
     composer.render();

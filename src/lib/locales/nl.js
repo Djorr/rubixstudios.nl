@@ -85,13 +85,13 @@ export const nl = {
   ],
 
   partners: {
-    eyebrow: '// Vertrouwd door',
+    eyebrow: 'Vertrouwd door',
     title: 'Partners die op ons bouwen',
     hint: 'Beweeg over een logo om te pauzeren, klik om te bekijken.',
   },
 
   pain: {
-    eyebrow: '// Herkenbaar?',
+    eyebrow: 'Herkenbaar?',
     titleBefore: 'Je hebt een idee. ',
     titleGradient: 'En dan begint het gedoe.',
     lead: 'Iedereen met een goed idee of een groeiend bedrijf loopt tegen dezelfde muren aan. Klinkt dit bekend?',
@@ -127,7 +127,7 @@ export const nl = {
   },
 
   services: {
-    eyebrow: '// Expertises',
+    eyebrow: 'Expertises',
     titleBefore: 'Zes kanten, ',
     titleGradient: 'één studio.',
     lead: 'Alles wat je bedrijf online nodig heeft, van je merk tot de software erachter. Geen standaardpakketjes: alles wordt gebouwd rond hoe jouw bedrijf echt werkt.',
@@ -179,7 +179,7 @@ export const nl = {
   },
 
   showcase: {
-    eyebrow: '// Projecten',
+    eyebrow: 'Projecten',
     titleBefore: 'Niet praten, ',
     titleGradient: 'laten zien.',
     lead: (projects, images) =>
@@ -202,13 +202,13 @@ export const nl = {
   },
 
   reviews: {
-    eyebrow: '// Wat klanten zeggen',
+    eyebrow: 'Wat klanten zeggen',
     titleBefore: 'In hun ',
     titleGradient: 'eigen woorden.',
   },
 
   founder: {
-    eyebrow: '// De mensen achter Rubix Studios',
+    eyebrow: 'De mensen achter Rubix Studios',
     titleBefore: 'Een studio van developers, ',
     titleGradient: 'gebouwd op één idee.',
     role: 'Oprichter & developer',
@@ -252,7 +252,7 @@ export const nl = {
   },
 
   process: {
-    eyebrow: '// Zo werkt het',
+    eyebrow: 'Zo werkt het',
     titleBefore: 'Van idee naar live, in ',
     titleGradient: 'vier stappen.',
     steps: {
@@ -264,7 +264,7 @@ export const nl = {
   },
 
   contact: {
-    eyebrow: '// Contact',
+    eyebrow: 'Contact',
     titleBefore: 'Klaar voor het ',
     titleGradient: 'volgende level?',
     lead: 'Kies wat je nodig hebt, vertel over je idee en we reageren binnen 24 uur. Vrijblijvend, hier wordt niets afgerekend.',

@@ -23,7 +23,7 @@ export default function LanguageToggle({ className }) {
           aria-pressed={lang === code}
           className={cn(
             'rounded-md px-2 py-1 font-mono-tech text-xs font-bold uppercase transition-colors',
-            lang === code ? 'bg-[#FF0055] text-white' : 'text-white/50 hover:text-white hover:bg-white/10'
+            lang === code ? 'bg-white text-[#0A0C12]' : 'text-white/50 hover:text-white hover:bg-white/10'
           )}
         >
           {code}

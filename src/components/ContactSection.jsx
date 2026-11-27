@@ -160,7 +160,7 @@ export default function ContactSection() {
     return (
       <section id="contact" className="relative py-24 sm:py-32 scroll-mt-20">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center">
-          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-[#16A34A] text-white glow-green">
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald-600 text-white">
             <Check size={40} />
           </motion.div>
           <h2 className="mt-6 font-display font-extrabold text-4xl text-white">{t.contact.successTitle}</h2>
@@ -191,12 +191,11 @@ export default function ContactSection() {
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden scroll-mt-20">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-[#FF0055]/15 blur-[120px]" />
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF0055]">{t.contact.eyebrow}</span>
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-brand">{t.contact.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-tight">
             {t.contact.titleBefore}
             <span className="text-gradient-rubix">{t.contact.titleGradient}</span>
@@ -204,7 +203,7 @@ export default function ContactSection() {
           <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
           <p className="mt-3 font-mono-tech text-sm text-white/60">
             {t.contact.mailDirect}{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF4D85] hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
               <Mail size={13} aria-hidden="true" /> {CONTACT_EMAIL}
             </a>
           </p>
@@ -223,9 +222,8 @@ export default function ContactSection() {
                   aria-pressed={active}
                   className={cn(
                     'flex flex-col items-center gap-2 rounded-2xl p-4 border-2 transition-all duration-200 text-center',
-                    active ? 'border-transparent text-white shadow-lg shadow-black/30' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white bg-white/5'
+                    active ? 'border-brand/70 bg-brand/15 text-white' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white bg-white/5'
                   )}
-                  style={active ? { background: b.color } : {}}
                 >
                   <Icon size={22} aria-hidden="true" />
                   <span className="font-mono-tech text-xs font-bold">{t.contact.blocks[b.key]}</span>
@@ -267,9 +265,9 @@ export default function ContactSection() {
           <div className="mt-4">
             <Field id="contact-file" label={t.contact.fields.upload}>
               {file ? (
-                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FF0055]/8 border border-[#FF0055]/20 px-4 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-brand/10 border border-brand/20 px-4 py-3">
                   <div className="flex items-center gap-2 text-white min-w-0">
-                    <FileText size={18} className="text-[#FF0055] shrink-0" aria-hidden="true" />
+                    <FileText size={18} className="text-brand shrink-0" aria-hidden="true" />
                     <span className="text-sm font-medium truncate">{file.name}</span>
                   </div>
                   <button
@@ -282,7 +280,7 @@ export default function ContactSection() {
                   </button>
                 </div>
               ) : (
-                <div className="relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/5 px-4 py-8 hover:border-[#FF0055] hover:bg-white/10 focus-within:border-[#FF0055] transition-colors">
+                <div className="relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/5 px-4 py-8 hover:border-brand hover:bg-white/10 focus-within:border-brand transition-colors">
                   <Upload size={22} className="text-white/50" aria-hidden="true" />
                   <span className="font-mono-tech text-xs text-white/60">{t.contact.placeholders.upload}</span>
                   <input
@@ -301,14 +299,14 @@ export default function ContactSection() {
             <CallPicker value={call} onChange={setCall} />
           </div>
 
-          <p role="alert" aria-live="polite" className={cn('font-mono-tech text-sm text-[#FF4D85]', error ? 'mt-4' : 'sr-only')}>
+          <p role="alert" aria-live="polite" className={cn('font-mono-tech text-sm text-brand', error ? 'mt-4' : 'sr-only')}>
             {error}
           </p>
 
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink disabled:opacity-60 disabled:cursor-wait"
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-mono-tech text-sm font-bold text-[#0A0C12] hover:bg-white/85 transition-colors disabled:opacity-60 disabled:cursor-wait"
           >
             {status === 'loading' ? (
               <><Loader2 size={18} className="animate-spin" /> {t.contact.sending}</>
@@ -323,8 +321,8 @@ export default function ContactSection() {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/35 transition-colors hover:border-white/20 focus:outline-none focus:border-[#FF0055] focus:ring-2 focus:ring-[#FF0055]/30';
-const INVALID_CLASS = 'border-[#FF0055]/70 bg-[#FF0055]/5';
+  'w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/35 transition-colors hover:border-white/20 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30';
+const INVALID_CLASS = 'border-brand/70 bg-brand/5';
 
 function Field({ id, label, children }) {
   return (

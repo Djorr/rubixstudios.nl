@@ -11,10 +11,9 @@ export default function Founder() {
 
   return (
     <section id="founder" className="relative py-24 sm:py-32 bg-[#0A0A12] border-y border-white/5 overflow-hidden scroll-mt-20">
-      <div className="absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-[#1E90FF]/10 blur-[140px]" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl mb-12">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#1E90FF]">{f.eyebrow}</span>
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-brand">{f.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
             {f.titleBefore}
             <span className="text-gradient-rubix">{f.titleGradient}</span>
@@ -32,9 +31,8 @@ export default function Founder() {
             transition={{ duration: 0.6 }}
             className="relative mx-auto w-full max-w-sm"
           >
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#FF0055] via-[#FFD600] to-[#1E90FF] opacity-60 blur-xl" aria-hidden="true" />
-            <div className="relative rounded-[2rem] p-[2px] bg-gradient-to-br from-[#FF0055] via-[#FFD600] to-[#1E90FF]">
-              <div className="rounded-[calc(2rem-2px)] bg-[#0C0C16] p-6">
+            <div className="relative rounded-[2rem] p-px bg-white/15">
+              <div className="rounded-[calc(2rem-1px)] bg-[#0C0C16] p-6">
                 <div className="aspect-square rounded-2xl overflow-hidden bg-white/5">
                   {FOUNDER.video ? (
                     <video
@@ -54,7 +52,7 @@ export default function Founder() {
                   <div>
                     <div className="font-display font-extrabold text-2xl text-white">{FOUNDER.realName}</div>
                     <div className="font-mono-tech text-xs text-white/55">{f.knownAs}</div>
-                    <div className="font-mono-tech text-xs uppercase tracking-wider text-[#FF4D85]">{f.role}</div>
+                    <div className="font-mono-tech text-xs uppercase tracking-wider text-brand">{f.role}</div>
                   </div>
                   <div className="flex gap-2">
                     <a
@@ -84,7 +82,7 @@ export default function Founder() {
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <figure>
               <div className="flex items-center gap-3">
-                <Quote size={28} className="text-[#FFD600]" aria-hidden="true" />
+                <Quote size={28} className="text-brand" aria-hidden="true" />
                 <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-white/55">{f.quoteLabel}</span>
               </div>
               <blockquote className="mt-5 space-y-4">

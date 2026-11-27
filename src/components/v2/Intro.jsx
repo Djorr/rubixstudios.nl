@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import LanguageToggle from '@/components/LanguageToggle';
 import { useI18n } from '@/lib/i18n';
 import { LOGO_URL } from '@/lib/site';
-import { pick } from '@/lib/work';
+import { EXPERTISES } from '@/lib/cube';
 import { V2_COPY, V2_TILES } from './copy';
 import { loadFont } from './font';
 import './v2.css';
@@ -27,13 +27,11 @@ export default function Intro({ onReveal, onDone }) {
   const timers = useRef([]);
   const [phase, setPhase] = useState('open'); // open, leaving, fading
   const [ready, setReady] = useState(false);
-  const [tip, setTip] = useState(null);
 
   const enter = useCallback(
     (key) => {
       if (leavingRef.current) return;
       leavingRef.current = true;
-      setTip(null);
       setPhase('leaving');
       const quick = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !stageRef.current;
       stageRef.current?.setStep({ type: 'enter', index: 0, key });
@@ -65,9 +63,8 @@ export default function Intro({ onReveal, onDone }) {
           tiles: V2_TILES,
           screens: [],
           clickable: V2_TILES.map((tile) => tile.key),
-          onHover: (hit) => !leavingRef.current && setTip(hit),
         });
-        stageRef.current.setStep({ type: 'hero', index: 0, lift: 0.24 });
+        stageRef.current.setStep({ type: 'hero', index: 0, bare: true });
         setReady(true);
       })
       .catch((error) => console.warn('3D intro unavailable', error));
@@ -113,13 +110,11 @@ export default function Intro({ onReveal, onDone }) {
 
   const onClick = (e) => {
     if (e.target.closest('button,a,[role="group"]')) return;
-    enter(stageRef.current?.hitTest(e) || undefined);
+    enter();
   };
 
-  const tipLabel = tip && (t.services.items[tip.key] ? pick(t.services.items[tip.key].title, lang) : tip.key === 'bot' ? 'Discord bots' : 'Games');
-
   return (
-    <div className={`v2 v2-intro is-${phase}${tip ? ' is-over' : ''}`} role="dialog" aria-label="Rubix Studios" onClick={onClick}>
+    <div className={`v2 v2-intro is-${phase}`} role="dialog" aria-label="Rubix Studios" onClick={onClick}>
       <div ref={hostRef} className={`v2-intro-stage${ready ? ' is-ready' : ''}`} aria-hidden="true" />
       <div className="v2-intro-top">
         <span className="v2-brand">
@@ -137,15 +132,17 @@ export default function Intro({ onReveal, onDone }) {
         <p className="v2-intro-sub">{copy.introSub}</p>
       </div>
       <div className="v2-intro-foot">
+        <div className="v2-intro-links">
+          {EXPERTISES.map((expertise) => (
+            <button key={expertise.key} type="button" onClick={() => enter(expertise.key)}>
+              {t.services.items[expertise.key].title}
+            </button>
+          ))}
+        </div>
         <button type="button" className="v2-button" onClick={() => enter()}>
           {copy.introCta} <ArrowRight size={16} aria-hidden="true" />
         </button>
       </div>
-      {tip && (
-        <span className="v2-intro-tip" style={{ transform: `translate(${tip.x + 18}px, ${tip.y - 14}px)` }} aria-hidden="true">
-          {tipLabel}
-        </span>
-      )}
     </div>
   );
 }
