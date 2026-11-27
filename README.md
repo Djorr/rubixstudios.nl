@@ -62,11 +62,13 @@ When you use `base44 dev`, the command injects the local Base44 values for you, 
 
 ## Publish Your Changes
 
-After pushing your changes to git, open the Base44 dashboard and publish the app:
+The website is hosted on Vercel: every push to `main` is built and published there.
 
-```bash
-base44 dashboard open
-```
+- `vercel.json` holds the build settings. It forwards `/api` to Base44, which still provides the backend
+  (contact form, e-mail, uploads and the AI analysis), and serves `index.html` for every page.
+- `.env.production` holds the public app id the build needs. Do not put secrets in it.
+
+Changes to the backend itself (the entities in `base44/`) are still deployed with `base44 deploy`.
 
 ## Docs & Support
 
