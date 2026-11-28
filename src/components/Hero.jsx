@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp, ArrowRight, Bot, Check, Clapperboard, Globe, Loader2, Megaphone, Palette, RotateCcw, Sparkles, Zap } from 'lucide-react';
+import Cube3D from '@/components/three/Cube3D';
 import { IDEA_MAX, IDEA_MIN, analyzeIdea, isCached } from '@/lib/analyzer';
 import { EXPERTISES } from '@/lib/cube';
 import { useI18n } from '@/lib/i18n';
@@ -8,11 +9,11 @@ import { IDEA_EVENT, IDEA_STORAGE_KEY, SERVICE_FOR_EXPERTISE } from '@/lib/site'
 import { cn } from '@/lib/utils';
 
 const ICONS = { branding: Palette, web: Globe, software: Zap, marketing: Megaphone, content: Clapperboard, ai: Bot };
-const COLORS = Object.fromEntries(EXPERTISES.map((e) => [e.key, '#7EA0F5']));
+const COLORS = Object.fromEntries(EXPERTISES.map((e) => [e.key, e.color]));
 const PANEL = 'mt-5 rounded-3xl border border-white/10 bg-[#0C0C16]/95 p-5 sm:p-6 shadow-2xl shadow-black/60';
 const LABEL = 'font-mono-tech text-[11px] uppercase tracking-[0.16em]';
 const BTN_PRIMARY =
-  'group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-mono-tech text-xs font-bold text-[#0A0C12] hover:bg-white/85 transition-colors';
+  'group inline-flex items-center gap-2 rounded-full bg-[#FF0055] px-5 py-3 font-mono-tech text-xs font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink';
 const BTN_GHOST =
   'inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 font-mono-tech text-xs font-bold text-white/75 hover:text-white transition-colors';
 const FADE = { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { duration: 0.3 } };
@@ -80,7 +81,7 @@ function useTypewriter(examples, active) {
 function PanelLabel({ children }) {
   return (
     <p className={cn(LABEL, 'flex items-center gap-2 text-white/60')}>
-      <Sparkles size={13} aria-hidden="true" className="text-brand" /> {children}
+      <Sparkles size={13} aria-hidden="true" className="text-[#FF0055]" /> {children}
     </p>
   );
 }
@@ -205,17 +206,30 @@ export default function Hero() {
   return (
     <section id="top" className="relative isolate min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 sm:pb-20">
       <div className="absolute inset-0 -z-10 grid-bg-dark" />
+      {/* Phones get gradients instead of the blurred glows below (see index.css). */}
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 md:hidden"
         aria-hidden="true"
-        style={{ background: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(78,108,190,0.16), transparent 70%)' }}
+        style={{
+          background:
+            'radial-gradient(circle at 0% 0%, rgba(255,0,85,0.28), transparent 55%), radial-gradient(circle at 100% 45%, rgba(30,144,255,0.22), transparent 55%), radial-gradient(circle at 30% 100%, rgba(0,194,168,0.16), transparent 55%)',
+        }}
       />
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <div className="absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[#FF0055]/25 blur-[140px]" />
+        <div className="absolute top-1/3 -right-40 h-[32rem] w-[32rem] rounded-full bg-[#1E90FF]/20 blur-[140px]" />
+        <div className="absolute -bottom-40 left-1/4 h-[28rem] w-[28rem] rounded-full bg-[#00C2A8]/15 blur-[140px]" />
+      </div>
 
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
+          {/* A real Rubik's cube that scrambles and solves itself. Desktop only, and only when there is room. */}
+          <Cube3D mode="solve" className="pointer-events-none mx-auto -mt-8 mb-2 h-[180px] w-[180px] [@media(max-height:860px)]:hidden" />
+
           <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 mb-6">
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#32CD32] opacity-75 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#32CD32]" />
             </span>
             <span className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.16em] text-white/70">{h.badge}</span>
           </div>
@@ -246,6 +260,7 @@ export default function Hero() {
           <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-white/65 leading-relaxed">{h.lead}</p>
 
           <form onSubmit={submit} className="relative mx-auto mt-9 max-w-2xl text-left">
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#FF0055]/30 via-[#1E90FF]/20 to-[#00C2A8]/30 blur-2xl" aria-hidden="true" />
             <div className="relative rounded-3xl border border-white/10 bg-[#0C0C16]/95 p-4 sm:p-5 shadow-2xl shadow-black/60 transition-colors focus-within:border-white/25">
               <label htmlFor="hero-idea" className="sr-only">{h.prompt.label}</label>
               <textarea
@@ -289,7 +304,7 @@ export default function Hero() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group ml-auto inline-flex items-center gap-2 rounded-full bg-white py-2 pl-4 pr-2 font-mono-tech text-xs font-bold text-[#0A0C12] hover:bg-white/85 transition-colors disabled:opacity-70"
+                  className="group ml-auto inline-flex items-center gap-2 rounded-full bg-[#FF0055] py-2 pl-4 pr-2 font-mono-tech text-xs font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink disabled:opacity-70"
                 >
                   <Sparkles size={14} aria-hidden="true" />
                   {h.prompt.send}
@@ -306,7 +321,7 @@ export default function Hero() {
             <p
               id="hero-idea-note"
               role={tooShort ? 'alert' : undefined}
-              className={cn('relative mt-3 px-2 text-center text-xs', tooShort ? 'text-amber-300' : 'text-white/45')}
+              className={cn('relative mt-3 px-2 text-center text-xs', tooShort ? 'text-[#FF6B9A]' : 'text-white/45')}
             >
               {tooShort ? h.prompt.tooShort : h.prompt.note}
             </p>
@@ -322,8 +337,8 @@ export default function Hero() {
                     {a.steps.map((label, i) => (
                       <li key={label} className={cn('flex items-center gap-3 text-sm transition-colors duration-300', i <= step ? 'text-white' : 'text-white/35')}>
                         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5">
-                          {i < step && <Check size={13} aria-hidden="true" className="text-emerald-400" />}
-                          {i === step && <Loader2 size={13} aria-hidden="true" className="animate-spin text-brand" />}
+                          {i < step && <Check size={13} aria-hidden="true" className="text-[#32CD32]" />}
+                          {i === step && <Loader2 size={13} aria-hidden="true" className="animate-spin text-[#1E90FF]" />}
                           {i > step && <span className="h-1.5 w-1.5 rounded-full bg-white/25" aria-hidden="true" />}
                         </span>
                         {label}

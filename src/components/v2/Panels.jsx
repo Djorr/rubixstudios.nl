@@ -194,7 +194,7 @@ export function StartPanel({ copy, t }) {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         <Link to="/privacybeleid">{t.footer.privacy}</Link>
         <Link to="/algemene-voorwaarden">{t.footer.terms}</Link>
-        <Link to="/#top">{copy.current}</Link>
+        <Link to="/">{copy.current}</Link>
       </footer>
     </div>
   );

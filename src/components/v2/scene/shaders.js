@@ -32,7 +32,7 @@ export const backdropFragment = /* glsl */ `
 
   void main() {
     vec2 uv = vUv;
-    vec3 col = mix(vec3(0.0033, 0.0042, 0.0075), vec3(0.0085, 0.0112, 0.0205), smoothstep(0.0, 1.0, 1.0 - distance(uv, vec2(0.5, 0.45))));
+    vec3 col = mix(vec3(0.0035, 0.0042, 0.0115), vec3(0.0095, 0.0115, 0.033), smoothstep(0.0, 1.0, 1.0 - distance(uv, vec2(0.6, 0.4))));
 
     vec2 d = (uv - uOrigin) * vec2(uAspect, 1.0);
     float dist = length(d);
@@ -45,13 +45,13 @@ export const backdropFragment = /* glsl */ `
     col += uColor * exp(-dist * 6.0) * uRays * 0.12;
 
     vec2 g = (uv - uGlow) * vec2(uAspect, 1.0);
-    col += mix(uColor, vec3(0.07, 0.11, 0.25), 0.85) * exp(-dot(g, g) * 7.0) * 0.09;
+    col += mix(uColor, vec3(0.2, 0.12, 0.65), 0.82) * exp(-dot(g, g) * 7.0) * 0.12;
 
     // A few quiet stars.
     vec2 sky = uv * vec2(uAspect, 1.0) * 150.0;
     vec2 cell = floor(sky);
     float star = step(0.995, hash(cell)) * smoothstep(0.32, 0.0, length(fract(sky) - 0.5));
-    col += vec3(0.5, 0.56, 0.7) * star * 0.05 * (0.6 + 0.4 * sin(uTime * 1.4 + hash(cell + 3.0) * 30.0));
+    col += vec3(0.5, 0.56, 0.8) * star * 0.22 * (0.6 + 0.4 * sin(uTime * 1.4 + hash(cell + 3.0) * 30.0));
 
     col *= 1.0 - 0.55 * pow(distance(uv, vec2(0.5)), 2.0);
     col += (hash(uv * 917.0 + fract(uTime)) - 0.5) * 0.0022;

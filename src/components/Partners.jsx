@@ -26,7 +26,7 @@ function PartnerLogo({ partner }) {
       ) : (
         <div
           className="flex h-14 w-14 items-center justify-center rounded-xl font-display font-extrabold text-xl text-white/80 transition duration-300 group-hover/logo:text-white"
-          style={{ background: 'rgba(255,255,255,0.06)' }}
+          style={{ background: `${partner.color}33` }}
         >
           {partner.name.slice(0, 1)}
         </div>
@@ -36,7 +36,7 @@ function PartnerLogo({ partner }) {
         <div className="font-mono-tech text-[10px] uppercase tracking-widest text-white/55 whitespace-nowrap">{partner.tag[lang] || partner.tag.nl}</div>
         {review && (
           <p className="mt-1 max-w-[16rem] text-xs text-white/65 leading-snug line-clamp-2">
-            <Quote size={10} className="inline -mt-1 mr-1 text-brand" aria-hidden="true" />
+            <Quote size={10} className="inline -mt-1 mr-1 text-[#FFD600]" aria-hidden="true" />
             {review}
           </p>
         )}
@@ -56,7 +56,7 @@ export default function Partners() {
     <section aria-label={t.partners.title} className="relative py-14 border-b border-white/5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div>
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-brand">{t.partners.eyebrow}</span>
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#00C2A8]">{t.partners.eyebrow}</span>
           <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-white">{t.partners.title}</h2>
         </div>
         <p className="hidden sm:block font-mono-tech text-xs text-white/55">{t.partners.hint}</p>

@@ -48,7 +48,7 @@ export default function CallPicker({ value, onChange }) {
     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand">
+          <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF0055]/15 text-[#FF4D85]">
             <CalendarClock size={20} />
           </div>
           <div>
@@ -80,7 +80,7 @@ export default function CallPicker({ value, onChange }) {
               aria-label={d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
               className={cn(
                 'shrink-0 w-16 rounded-xl border px-2 py-2 text-center transition-colors',
-                active ? 'border-transparent bg-white text-[#0A0C12]' : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25 hover:text-white'
+                active ? 'border-transparent bg-[#FF0055] text-white' : 'border-white/10 bg-white/5 text-white/75 hover:border-white/25 hover:text-white'
               )}
             >
               <div className="font-mono-tech text-[10px] uppercase">{d.toLocaleDateString(locale, { weekday: 'short' })}</div>

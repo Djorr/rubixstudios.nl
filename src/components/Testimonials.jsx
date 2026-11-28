@@ -13,7 +13,7 @@ export default function Testimonials() {
     <section id="reviews" className="relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl mb-12">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-brand">{t.reviews.eyebrow}</span>
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{t.reviews.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.05]">
             {t.reviews.titleBefore}
             <span className="text-gradient-rubix">{t.reviews.titleGradient}</span>
@@ -30,7 +30,7 @@ export default function Testimonials() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="card-dark rounded-3xl p-6 sm:p-7 flex flex-col hover:border-white/20 transition-colors duration-300"
             >
-              <Quote size={26} className="text-brand" aria-hidden="true" />
+              <Quote size={26} className="text-[#FFD600]" aria-hidden="true" />
               <blockquote className="mt-4 text-white/80 leading-relaxed flex-1">{r.quote[lang] || r.quote.en}</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
                 {r.logo ? (

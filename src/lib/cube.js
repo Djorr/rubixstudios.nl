@@ -5,12 +5,12 @@
  * `face` is the index the 3D cube turns towards. EXPERTISES is the reading order.
  */
 export const CUBE_FACES = [
-  { key: 'web', color: '#3E6DB0' },
-  { key: 'marketing', color: '#C0763D' },
-  { key: 'software', color: '#C7A64B' },
-  { key: 'content', color: '#71609F' },
-  { key: 'branding', color: '#A94058' },
-  { key: 'ai', color: '#2E8C80' },
+  { key: 'web', color: '#1E90FF' },
+  { key: 'marketing', color: '#FF8A00' },
+  { key: 'software', color: '#FFD600' },
+  { key: 'content', color: '#A855F7' },
+  { key: 'branding', color: '#FF0055' },
+  { key: 'ai', color: '#00C2A8' },
 ];
 
 export const EXPERTISES = ['branding', 'web', 'software', 'marketing', 'content', 'ai'].map((key) => {

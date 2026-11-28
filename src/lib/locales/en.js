@@ -85,13 +85,13 @@ export const en = {
   ],
 
   partners: {
-    eyebrow: 'Trusted by',
+    eyebrow: '// Trusted by',
     title: 'Partners who build with us',
     hint: 'Hover a logo to pause, click to visit.',
   },
 
   pain: {
-    eyebrow: 'Sound familiar?',
+    eyebrow: '// Sound familiar?',
     titleBefore: 'You have an idea. ',
     titleGradient: 'Then the hassle starts.',
     lead: 'Everyone with a good idea or a growing business runs into the same walls. Recognise any of these?',
@@ -127,7 +127,7 @@ export const en = {
   },
 
   services: {
-    eyebrow: 'Expertises',
+    eyebrow: '// Expertises',
     titleBefore: 'Six sides, ',
     titleGradient: 'one studio.',
     lead: 'Everything your business needs online, from your brand to the software behind it. No off-the-shelf packages: everything is built around how your business actually works.',
@@ -179,7 +179,7 @@ export const en = {
   },
 
   showcase: {
-    eyebrow: 'Work',
+    eyebrow: '// Work',
     titleBefore: 'Less talk, ',
     titleGradient: 'more proof.',
     lead: (projects, images) =>
@@ -202,13 +202,13 @@ export const en = {
   },
 
   reviews: {
-    eyebrow: 'What clients say',
+    eyebrow: '// What clients say',
     titleBefore: 'In their ',
     titleGradient: 'own words.',
   },
 
   founder: {
-    eyebrow: 'The people behind Rubix Studios',
+    eyebrow: '// The people behind Rubix Studios',
     titleBefore: 'A studio of developers, ',
     titleGradient: 'built on one idea.',
     role: 'Founder & developer',
@@ -252,7 +252,7 @@ export const en = {
   },
 
   process: {
-    eyebrow: 'How it works',
+    eyebrow: '// How it works',
     titleBefore: 'From idea to live, in ',
     titleGradient: 'four steps.',
     steps: {
@@ -264,7 +264,7 @@ export const en = {
   },
 
   contact: {
-    eyebrow: 'Contact',
+    eyebrow: '// Contact',
     titleBefore: 'Ready for the ',
     titleGradient: 'next level?',
     lead: 'Pick what you need, tell us about your idea and we’ll reply within 24 hours. No obligation, nothing is paid for here.',
