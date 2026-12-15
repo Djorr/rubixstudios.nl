@@ -74,13 +74,14 @@ export default function AmbientStageScene() {
     const world = new Group();
     scene.add(world);
 
-    // ---- Floating 3D beveled Rubik's cubes distributed left/right to frame content
-    const boxGeo = new RoundedBoxGeometry(1, 1, 1, 2, 0.12);
+    // ---- Floating 3D beveled Rubik's cubes in calm matte-obsidian studio lighting
+    // Positioned strictly along outer cinematic margins & deep parallax background
+    const boxGeo = new RoundedBoxGeometry(1, 1, 1, 2, 0.14);
     const edgeGeo = new EdgesGeometry(boxGeo, 28);
     const darkMat = new MeshStandardMaterial({
-      color: '#0D0D1A',
-      roughness: 0.25,
-      metalness: 0.65,
+      color: '#11121E',
+      roughness: 0.42,
+      metalness: 0.62,
     });
 
     const accentMats = PALETTE.map(
@@ -88,9 +89,9 @@ export default function AmbientStageScene() {
         new MeshStandardMaterial({
           color: hex,
           emissive: hex,
-          emissiveIntensity: 0.35,
-          roughness: 0.28,
-          metalness: 0.25,
+          emissiveIntensity: 0.14,
+          roughness: 0.44,
+          metalness: 0.28,
         })
     );
     const edgeMats = PALETTE.map(
@@ -98,46 +99,42 @@ export default function AmbientStageScene() {
         new LineBasicMaterial({
           color: hex,
           transparent: true,
-          opacity: 0.55,
+          opacity: 0.26,
         })
     );
 
-    // Deterministic layout along left & right outer margins across vertical scroll depth
-    // so 3D cubes frame the page dramatically without sitting directly behind headline/card text.
+    // Restrained outer framing cubes so center copy stays 100% calm and legible
     const specs = [
-      [-9.2, 4.8, -2.5, 1.25, 0],
-      [9.4, 3.6, -3.2, 1.4, 1],
-      [-8.4, -2.2, -5.2, 0.95, 2],
-      [8.8, -3.5, -4.0, 1.15, 3],
-      [-11.4, -8.8, -2.4, 1.35, 4],
-      [11.2, -10.5, -3.5, 1.25, 5],
-      [-10.8, -16.2, -4.2, 1.45, 1],
-      [11.0, -17.8, -2.8, 1.1, 0],
-      [-11.5, -23.5, -3.0, 1.3, 3],
-      [11.3, -25.0, -4.8, 1.4, 2],
-      [-10.8, -31.2, -2.8, 1.15, 5],
-      [11.1, -33.0, -3.8, 1.35, 0],
-      [-11.4, -39.0, -3.4, 1.25, 1],
-      [11.0, -40.8, -2.6, 1.2, 4],
-      [-7.2, 7.4, -14.5, 0.72, 3],
-      [7.6, -13.0, -15.5, 0.75, 2],
-      [-7.8, -27.5, -14.5, 0.78, 0],
-      [8.0, -36.5, -15.5, 0.72, 5],
+      [-10.6, 5.0, -3.2, 1.18, 0],
+      [10.8, 3.8, -3.8, 1.3, 1],
+      [-12.2, -2.6, -5.8, 0.9, 2],
+      [12.4, -3.8, -4.8, 1.05, 3],
+      [-12.6, -9.5, -3.4, 1.25, 4],
+      [12.6, -11.2, -4.2, 1.18, 5],
+      [-11.6, -17.5, -4.6, 1.32, 1],
+      [11.8, -19.0, -3.6, 1.02, 0],
+      [-12.2, -25.2, -3.8, 1.22, 3],
+      [12.0, -26.8, -5.0, 1.3, 2],
+      [-11.6, -33.2, -3.8, 1.08, 5],
+      [11.9, -34.8, -4.4, 1.24, 0],
+      [-12.2, -40.8, -4.0, 1.16, 1],
+      [11.8, -42.4, -3.6, 1.12, 4],
     ];
 
     const cubes = specs.map(([x, y, z, scale, colorIdx], idx) => {
       const group = new Group();
+      // Only 2 subtle accent faces per cube, 4 deep matte obsidian faces for quiet luxury
       const mats = [
         accentMats[colorIdx],
         darkMat,
         accentMats[(colorIdx + 2) % PALETTE.length],
         darkMat,
         darkMat,
-        accentMats[(colorIdx + 4) % PALETTE.length],
+        darkMat,
       ];
       const mesh = new Mesh(boxGeo, mats);
       const wire = new LineSegments(edgeGeo, edgeMats[colorIdx]);
-      wire.scale.setScalar(1.03);
+      wire.scale.setScalar(1.025);
       group.add(mesh);
       group.add(wire);
       group.position.set(x, y, z);
@@ -149,22 +146,21 @@ export default function AmbientStageScene() {
         baseX: x,
         baseY: y,
         baseZ: z,
-        speedX: (idx % 2 === 0 ? 1 : -1) * (0.14 + (idx % 5) * 0.04),
-        speedY: (idx % 3 === 0 ? -1 : 1) * (0.18 + (idx % 4) * 0.05),
-        bobAmp: 0.35 + (idx % 4) * 0.14,
-        bobSpeed: 0.65 + (idx % 5) * 0.15,
+        speedX: (idx % 2 === 0 ? 1 : -1) * (0.09 + (idx % 5) * 0.025),
+        speedY: (idx % 3 === 0 ? -1 : 1) * (0.12 + (idx % 4) * 0.03),
+        bobAmp: 0.28 + (idx % 4) * 0.1,
+        bobSpeed: 0.5 + (idx % 5) * 0.1,
         phase: idx * 1.3,
       };
     });
 
-    // ---- Glowing 3D particle field spanning the full vertical scroll tunnel
-    const particleCount = 260;
+    // ---- Subtle ambient dust motes (quiet luxury depth, never noisy)
+    const particleCount = 150;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const paletteColors = PALETTE.map((hex) => new Color(hex));
 
     for (let i = 0; i < particleCount; i += 1) {
-      // Deterministic pseudo-random distribution
       const s1 = Math.sin(i * 12.9898) * 43758.5453;
       const s2 = Math.sin(i * 78.233) * 43758.5453;
       const s3 = Math.sin(i * 39.425) * 43758.5453;
@@ -174,7 +170,7 @@ export default function AmbientStageScene() {
 
       positions[i * 3] = (r1 - 0.5) * 34;
       positions[i * 3 + 1] = 10 - r2 * 58;
-      positions[i * 3 + 2] = -2 - r3 * 22;
+      positions[i * 3 + 2] = -4 - r3 * 22;
 
       const c = paletteColors[i % paletteColors.length];
       colors[i * 3] = c.r;
@@ -186,10 +182,10 @@ export default function AmbientStageScene() {
     pGeo.setAttribute('position', new BufferAttribute(positions, 3));
     pGeo.setAttribute('color', new BufferAttribute(colors, 3));
     const pMat = new PointsMaterial({
-      size: 0.16,
+      size: 0.12,
       vertexColors: true,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.32,
       blending: AdditiveBlending,
       depthWrite: false,
     });
@@ -256,16 +252,16 @@ export default function AmbientStageScene() {
       lightB.position.set(10 + Math.cos(elapsed * 0.35) * 3, travelY - 4, 6);
       lightC.position.set(Math.sin(elapsed * 0.25) * 5, travelY - 8, 5);
 
-      const boost = 1 + Math.min(8, scrollVelocity * 18);
+      const boost = 1 + Math.min(4.5, scrollVelocity * 10);
       for (let i = 0; i < cubes.length; i += 1) {
         const c = cubes[i];
         c.group.rotation.x += c.speedX * dt * boost;
         c.group.rotation.y += c.speedY * dt * boost;
         c.group.position.y = c.baseY + Math.sin(elapsed * c.bobSpeed + c.phase) * c.bobAmp;
-        c.group.position.x = c.baseX + Math.cos(elapsed * 0.4 + c.phase) * 0.28;
+        c.group.position.x = c.baseX + Math.cos(elapsed * 0.35 + c.phase) * 0.22;
       }
 
-      particles.rotation.y = elapsed * 0.015 + scrollCurrent * 0.35;
+      particles.rotation.y = elapsed * 0.01 + scrollCurrent * 0.22;
 
       renderer.render(scene, camera);
       if (!document.hidden && !reduced) raf = requestAnimationFrame(frame);
@@ -306,5 +302,5 @@ export default function AmbientStageScene() {
     };
   }, []);
 
-  return <div ref={hostRef} className="pointer-events-none fixed inset-0 z-0 opacity-85" aria-hidden="true" />;
+  return <div ref={hostRef} className="pointer-events-none fixed inset-0 z-0 opacity-70" aria-hidden="true" />;
 }

@@ -1,12 +1,12 @@
 import Seo from '@/components/Seo';
 import RubixNav from '@/components/RubixNav';
+import AmbientStage3D from '@/components/three/AmbientStage3D';
 import ArchitecturalChrome from '@/components/ArchitecturalChrome';
 import Hero from '@/components/Hero';
 import Partners from '@/components/Partners';
-import RubixManifesto from '@/components/RubixManifesto';
-import RubixJourney from '@/components/RubixJourney';
+import RubixScrollStage from '@/components/RubixScrollStage';
+import RubixReel from '@/components/RubixReel';
 import Showcase from '@/components/Showcase';
-import RubixArchitecture from '@/components/RubixArchitecture';
 import Services from '@/components/Services';
 import PainPoints from '@/components/PainPoints';
 import Process from '@/components/Process';
@@ -20,15 +20,15 @@ export default function Home() {
   return (
     <div className="relative min-h-screen bg-ink text-white overflow-x-clip">
       <Seo titleKey="home" path="/" />
+      <AmbientStage3D />
       <ArchitecturalChrome />
       <RubixNav />
       <main id="main" className="relative z-10">
         <Hero />
         <Partners />
-        <RubixManifesto />
-        <RubixJourney />
+        <RubixScrollStage />
+        <RubixReel />
         <Showcase />
-        <RubixArchitecture />
         <Services />
         <PainPoints />
         <Process />
