@@ -13,7 +13,7 @@ export const en = {
     services: 'Expertises',
     portfolio: 'Work',
     work: 'All work',
-    founder: 'About us',
+    founder: 'Team',
     contact: 'Contact',
     cta: 'Book a call',
     menu: 'Menu',
@@ -56,19 +56,19 @@ export const en = {
       summaryLabel: 'What we understand',
       solutionsLabel: 'How Rubix Studios can help',
       firstStepLabel: 'A good first step',
-      disclaimer: 'This is a first analysis by AI, not a quote. A developer always goes through it with you before we propose anything.',
+      disclaimer: 'This is a first analysis by AI, not a quote. Our team always goes through it with you before we propose anything.',
       cta: 'Plan a call about this',
       again: 'Analyse something else',
       retry: 'Try again',
       errorTitle: 'The analysis is not available right now',
-      errorBody: 'Send us your message and a developer will answer you personally.',
-      limitBody: 'You have used all analyses for today. Send us your message and a developer will answer you personally.',
+      errorBody: 'Send us your message and our team will answer you personally.',
+      limitBody: 'You have used all analyses for today. Send us your message and our team will answer you personally.',
       errorCta: 'Send it to the team',
       handoff: (titles) => `From the AI analysis: ${titles}.`,
     },
     stats: [
       { value: '2017', label: 'Building since' },
-      { value: '3', label: 'Founders, direct contact' },
+      { value: '3', label: 'Founders on the team' },
       { value: '60K+', label: 'Users served by one bot' },
     ],
   },
@@ -101,16 +101,16 @@ export const en = {
         desc: 'The idea is in your head, but which tech, which steps, what first? You get stuck planning.',
       },
       search: {
-        title: 'Hours searching for a developer',
+        title: 'Hours searching for the right team',
         desc: 'Fiverr, LinkedIn, freelance sites… Everyone promises everything, nobody shows what you’re after.',
       },
       expensive: {
-        title: 'Developers are ridiculously expensive',
-        desc: 'Agencies charge €100+ an hour and quote tens of thousands before a single line of code exists.',
+        title: 'Agencies are ridiculously expensive',
+        desc: 'Big agencies charge €100+ an hour and quote tens of thousands before a single line of code exists.',
       },
       ghosted: {
         title: 'Half-finished work, or you get ghosted',
-        desc: 'Project half done, developer gone. Now you’re stuck with code nobody understands.',
+        desc: 'Project half done, builders gone. Now you’re stuck with code nobody understands.',
       },
       manual: {
         title: 'Everything is still done by hand',
@@ -121,8 +121,8 @@ export const en = {
         desc: 'Everyone talks about AI and chatbots, but how do you actually put it to work in your business?',
       },
     },
-    turnTitle: 'That’s what Rubix Studios is for.',
-    turnBody: 'A studio that thinks along, tells you honestly what it costs and just builds it. From idea to live, and we stay reachable afterwards.',
+    turnTitle: 'That’s what our team is for.',
+    turnBody: 'A tight-knit team of founders and engineers who think along, tell you honestly what it costs and just build it. From idea to live, and we stay reachable afterwards.',
     turnCta: 'How we help',
   },
 
@@ -202,23 +202,23 @@ export const en = {
   },
 
   reviews: {
-    eyebrow: '// What clients say',
+    eyebrow: '// What clients say about our team',
     titleBefore: 'In their ',
     titleGradient: 'own words.',
   },
 
   founder: {
-    eyebrow: '// The founders of Rubix Studios',
+    eyebrow: '// The team behind Rubix Studios',
     titleBefore: 'Three founders, ',
-    titleGradient: 'one shared vision.',
+    titleGradient: 'one tight-knit team.',
     bio: [
-      'Rubix Studios is led by three technical founders: La‑Shawn (Djorr), Thomas Berrens and Jaimy Putter. What started in 2017 with early code and community projects grew into a studio building brands, websites, custom software, B2B SaaS and AI for businesses.',
-      'We are small enough that you always talk straight to the founders building your project, and broad enough in engineering depth to take everything from architecture and design to AI and production.',
+      'Rubix Studios is a technical team led by three founders: La‑Shawn (Djorr), Thomas Berrens and Jaimy Putter. Building software since 2017 and operating as a founding team since 2020, we build brands, websites, custom software, B2B SaaS and AI for businesses.',
+      'We are small enough that you always talk straight to the team building your product, and broad enough in engineering depth to handle everything from architecture and design to AI, GTM and production.',
     ],
     members: {
       'la-shawn': {
         role: 'Founder · AI & GTM Engineering',
-        knownAs: 'Known online as Djorr',
+        knownAs: 'Founder since 2017 · Djorr',
         bio: 'Started Rubix Studios in 2017. Builds full-stack web apps, AI automations, GTM systems, Discord platforms and complete Minecraft ecosystems from first idea to live.',
         tags: ['AI & GTM Engineering', 'Full-stack Web', 'Discord & Games'],
       },
@@ -230,25 +230,25 @@ export const en = {
       },
       'jaimy-putter': {
         role: 'Co-founder & Systems Engineer',
-        knownAs: 'Computer Science @ UvA',
-        bio: 'Programming since age 12 with a background in large-scale game systems and web development. Strong in systems architecture, distributed computing, Python, C, Java and Three.js.',
+        knownAs: 'Co-founder since 2020',
+        bio: 'Studies Computer Science at the University of Amsterdam and has been building systems, games and web apps since age 12. Strong in architecture, distributed systems, Python, C, Java and Three.js.',
         tags: ['Systems & Architecture', 'Web & Three.js', 'Python / C / Java'],
       },
     },
-    quoteLabel: 'Our philosophy',
+    quoteLabel: 'Our team philosophy',
     quote: [
-      'We run Rubix Studios by one rule: nothing is impossible.',
-      'Whether it is a B2B platform, an AI agent, a webshop or a full game ecosystem: if it does not exist yet, we build it.',
-      'You bring the idea. We make it possible.',
+      'As a team at Rubix Studios, we work by one rule: nothing is impossible.',
+      'Whether it is a B2B platform, an AI agent, a webshop or a full game ecosystem: if it does not exist yet, we build it together.',
+      'You bring the idea. Our team makes it possible.',
     ],
-    quoteBy: 'La‑Shawn, Thomas & Jaimy — founders of Rubix Studios',
+    quoteBy: 'La‑Shawn, Thomas & Jaimy — founding team of Rubix Studios',
     facts: [
       { value: '2017', label: 'First commit' },
       { value: '3', label: 'Founders' },
       { value: '215+', label: 'Repos on GitHub' },
       { value: '10+', label: 'Organisations' },
     ],
-    factsNote: 'Over 215 public and private repos across organisations on the main GitHub alone. Most projects are built for clients and kept private.',
+    factsNote: 'Shared codebases and 215+ public and private repos across organisations. Most projects are built for clients and kept private.',
     languagesTitle: 'Languages & core tech',
     repos: (n) => `${n} repo${n === 1 ? '' : 's'}`,
     languages: [
@@ -349,7 +349,7 @@ export const en = {
     home: {
       title: 'Rubix Studios | Branding, websites, software & AI',
       description:
-        'Rubix Studios does branding, websites and webshops, software and automation, online marketing, content creation and AI. One studio, direct contact, fair prices.',
+        'Rubix Studios is a Dutch team for branding, websites and webshops, software and automation, online marketing, content creation and AI. One team, direct contact, fair prices.',
     },
     work: {
       title: 'All work | Rubix Studios',

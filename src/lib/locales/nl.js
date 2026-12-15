@@ -13,7 +13,7 @@ export const nl = {
     services: 'Expertises',
     portfolio: 'Projecten',
     work: 'Al het werk',
-    founder: 'Over ons',
+    founder: 'Team',
     contact: 'Contact',
     cta: 'Plan een gesprek',
     menu: 'Menu',
@@ -56,19 +56,19 @@ export const nl = {
       summaryLabel: 'Wat we begrijpen',
       solutionsLabel: 'Zo kan Rubix Studios helpen',
       firstStepLabel: 'Een goede eerste stap',
-      disclaimer: 'Dit is een eerste analyse door AI, geen offerte. Een developer loopt het altijd met je door voordat we iets voorstellen.',
+      disclaimer: 'Dit is een eerste analyse door AI, geen offerte. Ons team loopt het altijd met je door voordat we iets voorstellen.',
       cta: 'Plan hier een call over',
       again: 'Iets anders analyseren',
       retry: 'Opnieuw proberen',
       errorTitle: 'De analyse is nu even niet beschikbaar',
-      errorBody: 'Stuur ons je bericht en een developer antwoordt je persoonlijk.',
-      limitBody: 'Je hebt alle analyses voor vandaag gebruikt. Stuur ons je bericht en een developer antwoordt je persoonlijk.',
+      errorBody: 'Stuur ons je bericht en ons team antwoordt je persoonlijk.',
+      limitBody: 'Je hebt alle analyses voor vandaag gebruikt. Stuur ons je bericht en ons team antwoordt je persoonlijk.',
       errorCta: 'Stuur het naar het team',
       handoff: (titles) => `Uit de AI-analyse: ${titles}.`,
     },
     stats: [
       { value: '2017', label: 'Aan het bouwen sinds' },
-      { value: '3', label: 'Oprichters, direct contact' },
+      { value: '3', label: 'Oprichters in het team' },
       { value: '60K+', label: 'Gebruikers bediend door één bot' },
     ],
   },
@@ -101,16 +101,16 @@ export const nl = {
         desc: 'Het idee zit in je hoofd, maar welke tech, welke stappen, wat eerst? Je blijft hangen in plannen maken.',
       },
       search: {
-        title: 'Uren googlen naar een developer',
+        title: 'Uren googlen naar het juiste team',
         desc: 'Fiverr, LinkedIn, freelance-sites… Iedereen belooft alles, niemand laat iets zien wat jij zoekt.',
       },
       expensive: {
-        title: 'Developers zijn belachelijk duur',
-        desc: 'Bureaus vragen €100+ per uur en een offerte van tienduizenden euro’s voordat er één regel code staat.',
+        title: 'Bureaus zijn belachelijk duur',
+        desc: 'Grote bureaus vragen €100+ per uur en een offerte van tienduizenden euro’s voordat er één regel code staat.',
       },
       ghosted: {
         title: 'Half werk, of je wordt geghost',
-        desc: 'Project half af, developer onbereikbaar. Nu zit je met code die niemand meer snapt.',
+        desc: 'Project half af, bouwer onbereikbaar. Nu zit je met code die niemand meer snapt.',
       },
       manual: {
         title: 'Alles gaat nog met de hand',
@@ -121,8 +121,8 @@ export const nl = {
         desc: 'Iedereen praat over AI en chatbots, maar hoe zet je het écht aan het werk in je bedrijf?',
       },
     },
-    turnTitle: 'Daar is Rubix Studios voor.',
-    turnBody: 'Een studio die meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live, en daarna blijven we bereikbaar.',
+    turnTitle: 'Daar is ons team voor.',
+    turnBody: 'Een hecht team van oprichters en engineers dat meedenkt, eerlijk zegt wat het kost en het gewoon bouwt. Van idee tot live, en daarna blijven we bereikbaar.',
     turnCta: 'Zo helpen we je',
   },
 
@@ -202,23 +202,23 @@ export const nl = {
   },
 
   reviews: {
-    eyebrow: '// Wat klanten zeggen',
+    eyebrow: '// Wat klanten over ons team zeggen',
     titleBefore: 'In hun ',
     titleGradient: 'eigen woorden.',
   },
 
   founder: {
-    eyebrow: '// De oprichters van Rubix Studios',
+    eyebrow: '// Het team achter Rubix Studios',
     titleBefore: 'Drie oprichters, ',
-    titleGradient: 'één gedeelde visie.',
+    titleGradient: 'één hecht team.',
     bio: [
-      'Rubix Studios wordt geleid door drie technische oprichters: La‑Shawn (Djorr), Thomas Berrens en Jaimy Putter. Wat in 2017 begon met de eerste code en community-projecten groeide uit tot een studio die merken, websites, maatwerksoftware, B2B SaaS en AI bouwt voor bedrijven.',
-      'We zijn klein genoeg dat je altijd direct schakelt met de oprichters die jouw project bouwen, en breed genoeg in kennis om alles van architectuur en design tot AI en productie strak neer te zetten.',
+      'Rubix Studios is een technisch team onder leiding van drie oprichters: La‑Shawn (Djorr), Thomas Berrens en Jaimy Putter. Samen bouwen we sinds 2017 aan software en sinds 2020 als oprichtersteam aan merken, websites, maatwerksoftware, B2B SaaS en AI voor bedrijven.',
+      'We zijn klein genoeg dat je altijd rechtstreeks schakelt met het team dat jouw product bouwt, en breed genoeg in expertise om alles van architectuur en design tot AI, GTM en productie strak neer te zetten.',
     ],
     members: {
       'la-shawn': {
         role: 'Oprichter · AI & GTM Engineering',
-        knownAs: 'Online bekend als Djorr',
+        knownAs: 'Oprichter sinds 2017 · Djorr',
         bio: 'Startte Rubix Studios in 2017. Bouwt full-stack webapps, AI-automatiseringen, GTM-systemen, Discord-platformen en complete Minecraft-ecosystemen van eerste idee tot live.',
         tags: ['AI & GTM Engineering', 'Full-stack Web', 'Discord & Games'],
       },
@@ -230,25 +230,25 @@ export const nl = {
       },
       'jaimy-putter': {
         role: 'Medeoprichter & Systems Engineer',
-        knownAs: 'Computer Science @ UvA',
-        bio: 'Programmeerfanaat sinds zijn twaalfde met een achtergrond in grootschalige game-systemen en webontwikkeling. Sterk in architectuur, distributed systems, Python, C, Java en Three.js.',
+        knownAs: 'Medeoprichter sinds 2020',
+        bio: 'Studeert Computer Science aan de UvA en bouwt al sinds zijn twaalfde aan systemen, games en webapps. Sterk in architectuur, distributed systems, Python, C, Java en Three.js.',
         tags: ['Systems & Architectuur', 'Web & Three.js', 'Python / C / Java'],
       },
     },
-    quoteLabel: 'Onze filosofie',
+    quoteLabel: 'Onze teamfilosofie',
     quote: [
-      'We werken bij Rubix Studios vanuit één regel: niets is onmogelijk.',
-      'Of het nu gaat om een slim B2B-platform, een AI-agent, een webshop of een compleet game-ecosysteem: als het nog niet bestaat, bouwen we het.',
-      'Jij brengt het idee. Wij maken het mogelijk.',
+      'Als team werken we bij Rubix Studios vanuit één regel: niets is onmogelijk.',
+      'Of het nu gaat om een slim B2B-platform, een AI-agent, een webshop of een compleet game-ecosysteem: als het nog niet bestaat, bouwen we het samen.',
+      'Jij brengt het idee. Ons team maakt het mogelijk.',
     ],
-    quoteBy: 'La‑Shawn, Thomas & Jaimy — oprichters van Rubix Studios',
+    quoteBy: 'La‑Shawn, Thomas & Jaimy — het oprichtersteam van Rubix Studios',
     facts: [
       { value: '2017', label: 'Eerste commit' },
       { value: '3', label: 'Oprichters' },
       { value: '215+', label: 'Repo’s op GitHub' },
       { value: '10+', label: 'Organisaties' },
     ],
-    factsNote: 'Alleen al op de hoofd-GitHub staan 215+ publieke en privé-repo’s over alle organisaties heen. De meeste projecten zijn voor klanten en daarom niet openbaar.',
+    factsNote: 'Gezamenlijke codebases en 215+ publieke en privé-repo’s over alle organisaties heen. De meeste projecten bouwen we voor klanten en zijn daarom niet openbaar.',
     languagesTitle: 'Talen & kerntechnologie',
     repos: (n) => `${n} repo${n === 1 ? '' : '’s'}`,
     languages: [
@@ -349,7 +349,7 @@ export const nl = {
     home: {
       title: 'Rubix Studios | Branding, websites, software & AI',
       description:
-        'Rubix Studios doet branding, websites en webshops, software en automatisering, online marketing, content creatie en AI. Eén studio, direct contact, eerlijke prijzen.',
+        'Rubix Studios is een Nederlands team voor branding, websites en webshops, software en automatisering, online marketing, content creatie en AI. Eén team, direct contact, eerlijke prijzen.',
     },
     work: {
       title: 'Al het werk | Rubix Studios',

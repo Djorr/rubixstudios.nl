@@ -18,7 +18,7 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 - **Thomas Berrens**: co-founder and full-stack developer (co-founder since 2020). Builds
   B2B SaaS products, full-stack web platforms, data visualisations, Three.js and security-focused software.
   LinkedIn: https://www.linkedin.com/in/thomas-berrens-4698141a4/
-- **Jaimy Putter**: co-founder and systems engineer (Computer Science @ UvA). Specialises in
+- **Jaimy Putter**: co-founder and systems engineer (co-founder since 2020, Computer Science @ UvA). Specialises in
   systems architecture, distributed computing, web apps, Three.js, Python, C, Java and game systems.
   LinkedIn: https://www.linkedin.com/in/jaimy-putter-845659181/
   Portfolio: https://jaimyputter.nl
