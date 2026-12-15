@@ -1,3 +1,5 @@
+import { pagesCopyNl } from './pagesCopy';
+
 export const nl = {
   code: 'nl',
   label: 'Nederlands',
@@ -9,6 +11,7 @@ export const nl = {
   },
 
   nav: {
+    about: 'Over ons',
     problems: 'Herkenbaar?',
     services: 'Expertises',
     portfolio: 'Projecten',
@@ -403,6 +406,10 @@ export const nl = {
       title: 'Al het werk | Rubix Studios',
       description: 'Alle projecten van Rubix Studios met echte screenshots: websites en platforms, AI en automatisering, Discord bots en Minecraft-servers.',
     },
+    about: {
+      title: 'Over ons & de Rubik’s Cube-logica | Rubix Studios',
+      description: 'Waarom Rubix Studios naar de Rubik’s Cube is vernoemd, hoe wij out-of-the-box denken (alles is mogelijk) en waarom we in weken leveren in plaats van maanden.',
+    },
     terms: {
       title: 'Algemene voorwaarden | Rubix Studios',
       description: 'De algemene voorwaarden die gelden voor elke offerte, aanbieding en overeenkomst met Rubix Studios.',
@@ -493,4 +500,5 @@ export const nl = {
     titleMuted: 'Scroll door onze laatste projecten.',
     hint: 'Klik op een scherm om het project te bekijken',
   },
+  ...pagesCopyNl,
 };

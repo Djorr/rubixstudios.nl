@@ -29,23 +29,25 @@ function setLink(rel, href) {
  * Per-page title, description and canonical URL. The crawlable defaults live in
  * index.html; this keeps them correct per route and per language.
  */
-export default function Seo({ titleKey, path = '/' }) {
+export default function Seo({ titleKey, title, description, path = '/' }) {
   const { lang, t } = useI18n();
-  const page = t.seo[titleKey];
+  const fallback = (titleKey && t.seo[titleKey]) || t.seo.home;
+  const pageTitle = title || fallback.title;
+  const pageDesc = description || fallback.description;
   const url = `${SITE_URL}${path === '/' ? '/' : path}`;
 
   useEffect(() => {
-    document.title = page.title;
-    setMeta('meta[name="description"]', 'content', page.description);
-    setMeta('meta[property="og:title"]', 'content', page.title);
-    setMeta('meta[property="og:description"]', 'content', page.description);
+    document.title = pageTitle;
+    setMeta('meta[name="description"]', 'content', pageDesc);
+    setMeta('meta[property="og:title"]', 'content', pageTitle);
+    setMeta('meta[property="og:description"]', 'content', pageDesc);
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:locale"]', 'content', lang === 'nl' ? 'nl_NL' : 'en_US');
     setMeta('meta[property="og:locale:alternate"]', 'content', lang === 'nl' ? 'en_US' : 'nl_NL');
-    setMeta('meta[name="twitter:title"]', 'content', page.title);
-    setMeta('meta[name="twitter:description"]', 'content', page.description);
+    setMeta('meta[name="twitter:title"]', 'content', pageTitle);
+    setMeta('meta[name="twitter:description"]', 'content', pageDesc);
     setLink('canonical', url);
-  }, [page.title, page.description, url, lang]);
+  }, [pageTitle, pageDesc, url, lang]);
 
   return null;
 }

@@ -48,9 +48,16 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    background-color: #07070D;
+    color: #FFFFFF;
+    overflow-x: clip;
+  }
   body {
-    @apply bg-background text-foreground font-body antialiased;
-    overflow-x: hidden;
+    @apply font-body antialiased;
+    background-color: #07070D;
+    color: #FFFFFF;
+    overflow-x: clip;
   }
   h1, h2, h3, h4, h5 {
     @apply font-display;

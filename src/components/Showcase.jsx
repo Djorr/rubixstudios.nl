@@ -22,7 +22,7 @@ function FeaturedCase({ project, onOpen, flip }) {
     <motion.article
       initial={{ opacity: 0, y: 34, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.65, ease: 'easeOut' }}
     >
       <SpotlightCard color={project.color} className="relative card-dark shine-sweep rounded-3xl p-4 sm:p-6 lg:p-8 hover:border-white/20 transition-colors">
@@ -110,7 +110,7 @@ function ProjectCard({ project, onOpen, i }) {
       <motion.div
         initial={{ opacity: 0, y: 28, rotateX: 8 }}
         whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.5, delay: (i % 3) * 0.07, ease: 'easeOut' }}
         className="h-full"
       >
@@ -187,7 +187,7 @@ export default function Showcase({ full = false }) {
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
           className="max-w-3xl mb-10 sm:mb-14"
         >

@@ -7,6 +7,7 @@ import SpotlightCard from '@/components/SpotlightCard';
 import Tilt from '@/components/Tilt';
 import { useT } from '@/lib/i18n';
 import { EXPERTISES } from '@/lib/cube';
+import { SERVICE_SLUG_BY_EXPERTISE } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const ICONS = {
@@ -57,7 +58,7 @@ export default function Services() {
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
           className="max-w-3xl mb-10 sm:mb-14"
         >
@@ -112,7 +113,7 @@ export default function Services() {
                   data-expertise={e.key}
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, rotateX: 10 }}
                   whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0, rotateX: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
                   onMouseEnter={() => {
                     hoverLockRef.current = true;
@@ -156,14 +157,14 @@ export default function Services() {
                             </li>
                           ))}
                         </ul>
-                        <a
-                          href="#contact"
-                          className="mt-6 self-start font-mono-tech text-xs font-bold hover:underline underline-offset-4"
+                        <Link
+                          to={`/diensten/${SERVICE_SLUG_BY_EXPERTISE[e.key]}`}
+                          className="mt-6 self-start inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold hover:underline underline-offset-4"
                           style={{ color: e.color }}
-                          aria-label={`${s.more} ${copy.title}`}
+                          aria-label={`${t.servicePageUi.cardExplore}: ${copy.title}`}
                         >
-                          {s.more}
-                        </a>
+                          {t.servicePageUi.cardExplore} <ArrowRight size={13} aria-hidden="true" />
+                        </Link>
                       </div>
                     </SpotlightCard>
                   </Tilt>

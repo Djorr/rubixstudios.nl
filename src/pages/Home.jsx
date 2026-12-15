@@ -4,6 +4,7 @@ import AmbientStage3D from '@/components/three/AmbientStage3D';
 import Hero from '@/components/Hero';
 import Partners from '@/components/Partners';
 import RubixScrollStage from '@/components/RubixScrollStage';
+import RubixCubeLogic from '@/components/RubixCubeLogic';
 import RubixReel from '@/components/RubixReel';
 import Showcase from '@/components/Showcase';
 import Services from '@/components/Services';
@@ -25,6 +26,7 @@ export default function Home() {
         <Hero />
         <Partners />
         <RubixScrollStage />
+        <RubixCubeLogic />
         <RubixReel />
         <Showcase />
         <Services />

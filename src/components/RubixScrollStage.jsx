@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { Bot, Check, Cpu, Globe, Palette } from 'lucide-react';
+import { ArrowRight, Bot, Check, Cpu, Globe, Palette } from 'lucide-react';
 import Cube3D from '@/components/three/Cube3D';
 import { useT } from '@/lib/i18n';
 
@@ -9,6 +10,13 @@ const CHAPTER_ICONS = {
   web: Globe,
   software: Cpu,
   ai: Bot,
+};
+
+const CHAPTER_SLUGS = {
+  brand: 'branding',
+  web: 'websites',
+  software: 'software',
+  ai: 'ai',
 };
 
 /**
@@ -49,11 +57,11 @@ export default function RubixScrollStage() {
   const Icon = CHAPTER_ICONS[chapter.key] || Palette;
 
   return (
-    <section ref={trackRef} className="relative lg:h-[290vh] border-t border-white/[0.06]">
-      <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-14 sm:py-20 lg:py-28">
+    <section ref={trackRef} className="relative lg:h-[220vh] border-t border-white/[0.06]">
+      <div className="lg:sticky lg:top-0 lg:min-h-[100svh] flex items-center py-14 sm:py-20 lg:py-16">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           {/* Header + clickable face selector pills */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 lg:mb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 lg:mb-10">
             <div className="max-w-2xl">
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">
                 {s.eyebrow}
@@ -137,6 +145,14 @@ export default function RubixScrollStage() {
                       </li>
                     ))}
                   </ul>
+
+                  <Link
+                    to={`/diensten/${CHAPTER_SLUGS[chapter.key]}`}
+                    className="mt-6 inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold hover:underline underline-offset-4"
+                    style={{ color: chapter.color }}
+                  >
+                    {t.servicePageUi.cardExplore} <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
                 </motion.div>
               </AnimatePresence>
             </div>

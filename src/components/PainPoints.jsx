@@ -29,7 +29,7 @@ export default function PainPoints() {
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-3xl mb-10 sm:mb-14"
         >
@@ -50,7 +50,7 @@ export default function PainPoints() {
                 key={item.key}
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: 22 }}
                 whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.07, ease: 'easeOut' }}
                 className="h-full"
               >

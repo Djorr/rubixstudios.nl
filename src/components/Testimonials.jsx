@@ -20,7 +20,7 @@ export default function Testimonials() {
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
           className="max-w-3xl mb-8 sm:mb-12"
         >
@@ -39,7 +39,7 @@ export default function Testimonials() {
                 key={r.key}
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30, rotateX: 10 }}
                 whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: i * 0.09 }}
                 className="h-full"
               >

@@ -21,12 +21,68 @@ export const IDEA_EVENT = 'rubix:idea';
 export const IDEA_STORAGE_KEY = 'rubix-idea';
 
 export const NAV_LINKS = [
-  { key: 'problems', href: '/#herkenbaar' },
+  { key: 'about', href: '/over-ons' },
   { key: 'services', href: '/#diensten' },
   { key: 'work', href: '/work' },
   { key: 'founder', href: '/#founder' },
   { key: 'contact', href: '/#contact' },
 ];
+
+/** Dedicated /diensten/:slug metadata linking each expertise to its 3D cube face & portfolio cases. */
+export const SERVICE_PAGES = [
+  {
+    slug: 'branding',
+    expertiseKey: 'branding',
+    contactKey: 'Branding',
+    face: 0,
+    color: '#FF0055',
+    projectKeys: ['sharkvisuals85mm', 'rebuild', 'crashville'],
+  },
+  {
+    slug: 'websites',
+    expertiseKey: 'web',
+    contactKey: 'Website',
+    face: 1,
+    color: '#1E90FF',
+    projectKeys: ['sharkvisuals85mm', 'rebuild', 'drivin2solutions', 'angel-makelaar'],
+  },
+  {
+    slug: 'software',
+    expertiseKey: 'software',
+    contactKey: 'Automation',
+    face: 2,
+    color: '#FFD600',
+    projectKeys: ['bouwplanner', 'daybreak', 'leadstorm', 'iumo'],
+  },
+  {
+    slug: 'marketing',
+    expertiseKey: 'marketing',
+    contactKey: 'Online marketing',
+    face: 4,
+    color: '#FF8A00',
+    projectKeys: ['leadstorm', 'rebuild', 'angel-makelaar'],
+  },
+  {
+    slug: 'content',
+    expertiseKey: 'content',
+    contactKey: 'Content creation',
+    face: 5,
+    color: '#A855F7',
+    projectKeys: ['sharkvisuals85mm', 'crashville', 'yt-builds'],
+  },
+  {
+    slug: 'ai',
+    expertiseKey: 'ai',
+    contactKey: 'AI agent',
+    face: 3,
+    color: '#00C2A8',
+    projectKeys: ['mreinstein', 'bouwplanner', 'rebuild', 'daybreak'],
+  },
+];
+
+export const SERVICE_SLUG_BY_EXPERTISE = Object.fromEntries(
+  SERVICE_PAGES.map((s) => [s.expertiseKey, s.slug])
+);
 
 /** The three founders behind Rubix Studios. */
 export const FOUNDERS = [

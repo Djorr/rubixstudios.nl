@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, X, Check, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ChevronLeft, ChevronRight, X, Check, ExternalLink } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { pick } from '@/lib/work';
 import { cn } from '@/lib/utils';
@@ -96,15 +97,24 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
                 {index + 1} / {count} · {pick(current.cap, lang)}
               </div>
             </div>
-            <button
-              type="button"
-              data-close
-              onClick={onClose}
-              aria-label={t.showcase.close}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors"
-            >
-              <X size={20} />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                to={`/werk/${project.key}`}
+                onClick={onClose}
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-mono-tech text-[11px] font-bold text-white/85 hover:bg-white hover:text-[#07070D] transition-colors"
+              >
+                {t.servicePageUi.viewCase} <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                data-close
+                onClick={onClose}
+                aria-label={t.showcase.close}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors"
+              >
+                <X size={20} />
+              </button>
+            </div>
           </div>
 
           <div

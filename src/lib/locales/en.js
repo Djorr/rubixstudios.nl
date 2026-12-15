@@ -1,3 +1,5 @@
+import { pagesCopyEn } from './pagesCopy';
+
 export const en = {
   code: 'en',
   label: 'English',
@@ -9,6 +11,7 @@ export const en = {
   },
 
   nav: {
+    about: 'About us',
     problems: 'Sound familiar?',
     services: 'Expertises',
     portfolio: 'Work',
@@ -403,6 +406,10 @@ export const en = {
       title: 'All work | Rubix Studios',
       description: 'Every Rubix Studios project with real screenshots: websites and platforms, AI and automation, Discord bots and Minecraft servers.',
     },
+    about: {
+      title: 'About us & the Rubik’s Cube logic | Rubix Studios',
+      description: 'Why Rubix Studios is named after the Rubik’s Cube, our out-of-the-box everything-is-possible mindset, and why we ship in weeks instead of months.',
+    },
     terms: {
       title: 'Terms & Conditions | Rubix Studios',
       description: 'The terms and conditions that apply to every quote, offer and agreement with Rubix Studios.',
@@ -493,4 +500,5 @@ export const en = {
     titleMuted: 'Built with test-safe precision.',
     hint: 'Click any screen to inspect the full case',
   },
+  ...pagesCopyEn,
 };

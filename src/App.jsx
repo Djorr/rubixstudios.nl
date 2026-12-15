@@ -10,6 +10,9 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import Home from './pages/Home';
+import About from './pages/About';
+import ServiceDetail from './pages/ServiceDetail';
+import CaseDetail from './pages/CaseDetail';
 import Work from './pages/Work';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
@@ -39,6 +42,9 @@ const AuthenticatedApp = () => {
     <Routes>
     {/* Add your page Route elements here */}
     <Route path="/" element={<Home />} />
+    <Route path="/over-ons" element={<About />} />
+    <Route path="/diensten/:slug" element={<ServiceDetail />} />
+    <Route path="/werk/:slug" element={<CaseDetail />} />
     <Route path="/work" element={<Work />} />
     <Route path="/v2" element={<Suspense fallback={<div style={{ minHeight: '100vh', background: '#070913' }} />}><V2 /></Suspense>} />
     <Route path="/algemene-voorwaarden" element={<Terms />} />

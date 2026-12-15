@@ -32,20 +32,22 @@ export default function RubixReel() {
     offset: ['start end', 'end start'],
   });
 
-  const row1X = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [30, -220]);
-  const row2X = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-200, 50]);
+  const row1X = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-32, -290]);
+  const row2X = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-300, -24]);
 
   const row1 = selectProjects(ROW_ONE_KEYS);
   const row2 = selectProjects(ROW_TWO_KEYS);
+  const row1Loop = [...row1, ...row1];
+  const row2Loop = [...row2, ...row2];
   const mobileCards = [...row1, ...row2];
 
-  const renderCard = (project, mobile = false) => (
+  const renderCard = (project, keyPrefix) => (
     <button
-      key={`${mobile ? 'm' : 'd'}-${project.key}`}
+      key={`${keyPrefix}-${project.key}`}
       type="button"
       onClick={() => setSelected(project)}
       className={
-        mobile
+        keyPrefix === 'm'
           ? 'group relative w-[80vw] max-w-[305px] shrink-0 snap-start text-left rounded-2xl card-dark metal-rim overflow-hidden focus-ring'
           : 'group relative w-[330px] lg:w-[370px] shrink-0 text-left rounded-2xl card-dark metal-rim overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/25 focus-ring'
       }
@@ -95,22 +97,22 @@ export default function RubixReel() {
 
       {/* Mobile: clean touch-swipe snap carousel, zero clipped cards */}
       <div className="md:hidden flex gap-3.5 overflow-x-auto snap-x snap-mandatory px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {mobileCards.map((p) => renderCard(p, true))}
+        {mobileCards.map((p) => renderCard(p, 'm'))}
       </div>
 
-      {/* Desktop: counter-scrolling filmstrips with soft edge fade masks */}
+      {/* Desktop: counter-scrolling filmstrips wide enough for ultrawide monitors with zero side gaps */}
       <div
         className="hidden md:block space-y-5"
         style={{
-          maskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+          maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
         }}
       >
-        <motion.div style={{ x: row1X }} className="flex gap-5 pl-6 will-change-transform">
-          {row1.map((p) => renderCard(p, false))}
+        <motion.div style={{ x: row1X }} className="flex gap-5 will-change-transform">
+          {row1Loop.map((p, idx) => renderCard(p, `r1-${idx}`))}
         </motion.div>
-        <motion.div style={{ x: row2X }} className="flex gap-5 pl-6 will-change-transform">
-          {row2.map((p) => renderCard(p, false))}
+        <motion.div style={{ x: row2X }} className="flex gap-5 will-change-transform">
+          {row2Loop.map((p, idx) => renderCard(p, `r2-${idx}`))}
         </motion.div>
       </div>
 

@@ -53,7 +53,7 @@ export default function Founder() {
                 <motion.article
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.55, delay: idx * 0.08 }}
                   onClick={() => setSelectedKey(person.key)}
                   className="relative group flex flex-col h-full cursor-pointer"

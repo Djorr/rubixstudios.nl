@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { Image } from '@/components/ui/image';
@@ -58,7 +59,7 @@ export default function RubixNav() {
             scrolled || open ? 'glass-dark shadow-lg shadow-black/40' : 'bg-[#07070D]/75 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border border-white/[0.06] sm:border-transparent'
           )}
         >
-          <a href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 rounded-xl" aria-label="Rubix Studios">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 rounded-xl" aria-label="Rubix Studios">
             <div className="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-lg sm:rounded-xl overflow-hidden ring-1 ring-white/15">
               <Image src={LOGO_URL} alt="" className="h-full w-full object-cover" />
             </div>
@@ -70,18 +71,28 @@ export default function RubixNav() {
                 {t.brand.tagline}
               </span>
             </div>
-          </a>
+          </Link>
 
           <nav className="hidden xl:flex items-center gap-1">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="px-3 py-2 rounded-lg font-mono-tech text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
-              >
-                {t.nav[l.key]}
-              </a>
-            ))}
+            {NAV_LINKS.map((l) =>
+              l.href.includes('#') ? (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="px-3 py-2 rounded-lg font-mono-tech text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                >
+                  {t.nav[l.key]}
+                </a>
+              ) : (
+                <Link
+                  key={l.href}
+                  to={l.href}
+                  className="px-3 py-2 rounded-lg font-mono-tech text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                >
+                  {t.nav[l.key]}
+                </Link>
+              )
+            )}
             <LanguageToggle className="ml-2" />
             <a
               href="/#contact"
@@ -117,16 +128,27 @@ export default function RubixNav() {
             transition={{ duration: reduced ? 0 : 0.2, ease: 'easeOut' }}
             className="xl:hidden mt-2 glass-dark rounded-2xl p-3 flex flex-col gap-1 shadow-lg shadow-black/40 origin-top"
           >
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-lg font-mono-tech text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
-              >
-                {t.nav[l.key]}
-              </a>
-            ))}
+            {NAV_LINKS.map((l) =>
+              l.href.includes('#') ? (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="px-4 py-3 rounded-lg font-mono-tech text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
+                >
+                  {t.nav[l.key]}
+                </a>
+              ) : (
+                <Link
+                  key={l.href}
+                  to={l.href}
+                  onClick={() => setOpen(false)}
+                  className="px-4 py-3 rounded-lg font-mono-tech text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
+                >
+                  {t.nav[l.key]}
+                </Link>
+              )
+            )}
             <a
               href="/#contact"
               onClick={() => setOpen(false)}
