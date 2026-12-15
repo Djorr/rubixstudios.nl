@@ -20,14 +20,14 @@ export default function Process() {
   const lineScale = useTransform(scrollYProgress, [0.12, 0.92], [reduced ? 1 : 0, 1]);
 
   return (
-    <section ref={sectionRef} id="proces" className="relative py-24 sm:py-32 border-t border-white/[0.06] scroll-mt-20">
+    <section ref={sectionRef} id="proces" className="relative py-14 sm:py-24 lg:py-32 border-t border-white/[0.06] scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl mb-14"
+          className="max-w-2xl mb-10 sm:mb-14"
         >
           <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">{t.process.eyebrow}</span>
           <h2 className="mt-3 font-display font-bold text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight">

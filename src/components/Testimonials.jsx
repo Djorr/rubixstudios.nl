@@ -15,14 +15,14 @@ export default function Testimonials() {
   if (!items.length) return null;
 
   return (
-    <section id="reviews" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="reviews" className="relative py-14 sm:py-24 lg:py-32 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-12"
+          className="max-w-3xl mb-8 sm:mb-12"
         >
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{t.reviews.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.05]">

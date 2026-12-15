@@ -105,8 +105,8 @@ export default function AmbientStageScene() {
 
     // Restrained outer framing cubes so center copy stays 100% calm and legible
     const specs = [
-      [-10.6, 5.0, -3.2, 1.18, 0],
-      [10.8, 3.8, -3.8, 1.3, 1],
+      [-12.2, 5.4, -3.4, 1.15, 0],
+      [12.2, 4.2, -3.8, 1.25, 1],
       [-12.2, -2.6, -5.8, 0.9, 2],
       [12.4, -3.8, -4.8, 1.05, 3],
       [-12.6, -9.5, -3.4, 1.25, 4],

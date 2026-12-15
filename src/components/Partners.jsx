@@ -19,7 +19,7 @@ function PartnerLogo({ partner }) {
           alt={`${partner.name} logo`}
           width="56"
           height="56"
-          loading="lazy"
+          loading="eager"
           decoding="async"
           className="h-14 w-14 rounded-xl object-cover grayscale opacity-70 transition duration-300 group-hover/logo:grayscale-0 group-hover/logo:opacity-100"
         />

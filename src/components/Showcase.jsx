@@ -141,9 +141,9 @@ function ProjectCard({ project, onOpen, i }) {
           </div>
         )}
       </div>
-      <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold" style={{ color: project.color }}>{pick(project.tag, lang)}</span>
+      <div className="p-4 sm:p-5 flex flex-col flex-1">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <span className="font-mono-tech text-[10px] uppercase tracking-widest font-bold min-w-0 truncate" style={{ color: project.color }}>{pick(project.tag, lang)}</span>
           <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] text-white/55 shrink-0">
             {project.url && (
               <span className="inline-flex items-center gap-1 text-[#32CD32]">
@@ -182,14 +182,14 @@ export default function Showcase({ full = false }) {
   const Heading = full ? 'h1' : 'h2';
 
   return (
-    <section id="portfolio" className={cn('relative scroll-mt-20', full ? 'pt-32 pb-24 sm:pb-32' : 'py-24 sm:py-32')}>
+    <section id="portfolio" className={cn('relative scroll-mt-20', full ? 'pt-24 sm:pt-32 pb-16 sm:pb-32' : 'py-14 sm:py-24 lg:py-32')}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="max-w-3xl mb-14"
+          className="max-w-3xl mb-10 sm:mb-14"
         >
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{s.eyebrow}</span>
           <Heading className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">

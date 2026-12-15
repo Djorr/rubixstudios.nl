@@ -209,7 +209,7 @@ export default function Hero() {
   };
 
   return (
-    <section ref={sectionRef} id="top" className="relative isolate min-h-[96svh] flex items-center overflow-hidden pt-28 pb-16 sm:pb-24">
+    <section ref={sectionRef} id="top" className="relative isolate min-h-[92svh] sm:min-h-[96svh] flex items-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-24">
       <div className="absolute inset-0 -z-10 grid-bg-dark opacity-70" />
       {/* Calm atmospheric studio sky-mist wash — restrained and serene */}
       <div
@@ -237,15 +237,15 @@ export default function Hero() {
             <Cube3D mode="solve" className="pointer-events-none relative z-10 h-[176px] w-[176px]" />
           </motion.div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-1.5 mb-6 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 sm:px-4 py-1.5 mb-5 sm:mb-6 backdrop-blur-md">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#32CD32] opacity-60 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#32CD32]" />
             </span>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/70">{h.badge}</span>
+            <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/70">{h.badge}</span>
           </div>
 
-          <h1 className="font-display font-bold leading-[1.04] tracking-tight text-white text-[2.1rem] sm:text-6xl lg:text-[4.35rem]">
+          <h1 className="font-display font-bold leading-[1.06] sm:leading-[1.04] tracking-tight text-white text-[1.95rem] sm:text-6xl lg:text-[4.35rem]">
             <span className="block text-white/45">{h.line1}</span>
             <span className="block">
               <span className="text-gradient-rubix">{h.lineGradient}</span> {h.line2}
@@ -268,10 +268,10 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-white/60 leading-relaxed">{h.lead}</p>
+          <p className="mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg text-white/60 leading-relaxed">{h.lead}</p>
 
-          <form onSubmit={submit} className="relative mx-auto mt-10 max-w-2xl text-left">
-            <div className="relative rounded-[1.6rem] bg-[#0D0E16]/95 p-4 sm:p-5 metal-rim transition-colors duration-300 focus-within:border-white/25">
+          <form onSubmit={submit} className="relative mx-auto mt-7 sm:mt-10 max-w-2xl text-left">
+            <div className="relative rounded-2xl sm:rounded-[1.6rem] bg-[#0D0E16]/95 p-3.5 sm:p-5 metal-rim transition-colors duration-300 focus-within:border-white/25">
               <label htmlFor="hero-idea" className="sr-only">{h.prompt.label}</label>
               <textarea
                 id="hero-idea"
@@ -291,8 +291,8 @@ export default function Hero() {
                 aria-invalid={tooShort || undefined}
                 className="block w-full resize-none bg-transparent px-1 text-base sm:text-lg text-white placeholder-white/35 outline-none focus-visible:outline-none"
               />
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div role="group" aria-label={h.prompt.kindLabel} className="flex gap-2">
+              <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div role="group" aria-label={h.prompt.kindLabel} className="grid grid-cols-2 sm:flex gap-2">
                   {['business', 'idea'].map((k) => (
                     <button
                       key={k}
@@ -303,7 +303,7 @@ export default function Hero() {
                       }}
                       aria-pressed={kind === k}
                       className={cn(
-                        'rounded-full px-3.5 sm:px-4 py-2 font-mono-tech text-xs font-semibold transition-colors',
+                        'rounded-full px-3 sm:px-4 py-2 font-mono-tech text-[11px] sm:text-xs font-semibold transition-colors text-center',
                         kind === k ? 'bg-white text-[#07070D]' : 'border border-white/10 bg-white/[0.03] text-white/60 hover:text-white'
                       )}
                     >
@@ -314,7 +314,7 @@ export default function Hero() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group ml-auto inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] py-1.5 pl-4 pr-1.5 font-mono-tech text-xs font-semibold text-white hover:bg-white hover:text-[#07070D] transition-all disabled:opacity-70"
+                  className="group w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] py-1.5 pl-4 pr-1.5 font-mono-tech text-xs font-semibold text-white hover:bg-white hover:text-[#07070D] transition-all disabled:opacity-70"
                 >
                   <Sparkles size={13} aria-hidden="true" />
                   {h.prompt.send}
@@ -442,15 +442,15 @@ export default function Hero() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <dl className="flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            <dl className="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto">
               {h.stats.map((s) => (
                 <div
                   key={s.label}
-                  className="flex items-baseline gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-white/[0.08] hover:-translate-y-0.5"
+                  className="flex flex-col sm:flex-row sm:items-baseline items-center justify-center gap-0.5 sm:gap-2.5 rounded-2xl sm:rounded-full border border-white/10 bg-white/[0.04] px-2.5 sm:px-4 py-2.5 sm:py-2 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-white/[0.08]"
                 >
-                  <dt className="order-2 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/60">{s.label}</dt>
-                  <dd className="font-display font-extrabold text-lg sm:text-xl text-white">{s.value}</dd>
+                  <dd className="font-display font-extrabold text-base sm:text-xl text-white leading-none">{s.value}</dd>
+                  <dt className="font-mono-tech text-[9px] sm:text-[11px] uppercase tracking-wider text-white/55 text-center leading-tight">{s.label}</dt>
                 </div>
               ))}
             </dl>

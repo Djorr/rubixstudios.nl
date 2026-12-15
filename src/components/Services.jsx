@@ -52,14 +52,14 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="diensten" className="relative py-24 sm:py-32 bg-[#0A0A12]/88 border-y border-white/5 scroll-mt-20">
+    <section id="diensten" className="relative py-14 sm:py-24 lg:py-32 bg-[#0A0A12]/88 border-y border-white/5 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-14"
+          className="max-w-3xl mb-10 sm:mb-14"
         >
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#00C2A8]">{s.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">

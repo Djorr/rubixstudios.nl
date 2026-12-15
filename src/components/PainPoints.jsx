@@ -24,14 +24,14 @@ export default function PainPoints() {
   const bannerY = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 40, 0]);
 
   return (
-    <section id="herkenbaar" className="relative py-28 sm:py-36 overflow-hidden scroll-mt-20 border-t border-dashed border-white/[0.08]">
+    <section id="herkenbaar" className="relative py-14 sm:py-24 lg:py-32 overflow-hidden scroll-mt-20 border-t border-dashed border-white/[0.08]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <motion.div
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="max-w-3xl mb-14"
+          className="max-w-3xl mb-10 sm:mb-14"
         >
           <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">{p.eyebrow}</span>
           <h2 className="mt-4 font-display font-semibold text-3xl sm:text-5xl lg:text-[3.25rem] text-white leading-[1.08] tracking-tight">

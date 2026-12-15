@@ -16,9 +16,9 @@ function selectProjects(keys) {
 }
 
 /**
- * Scroll-driven counter-moving portfolio showreel:
- * Two rows of real Rubix Studios builds glide smoothly in opposite directions as you scroll.
- * Click any screen to inspect the full case in ProjectModal.
+ * Scroll-driven portfolio showreel:
+ * - Desktop (md+): two counter-scrolling horizontal filmstrips linked to vertical scroll.
+ * - Mobile (< md): clean native horizontal touch-swipe snap carousel with zero clipped titles.
  */
 export default function RubixReel() {
   const { lang, t } = useI18n();
@@ -37,13 +37,18 @@ export default function RubixReel() {
 
   const row1 = selectProjects(ROW_ONE_KEYS);
   const row2 = selectProjects(ROW_TWO_KEYS);
+  const mobileCards = [...row1, ...row2];
 
-  const renderCard = (project) => (
+  const renderCard = (project, mobile = false) => (
     <button
-      key={project.key}
+      key={`${mobile ? 'm' : 'd'}-${project.key}`}
       type="button"
       onClick={() => setSelected(project)}
-      className="group relative w-[290px] sm:w-[370px] shrink-0 text-left rounded-2xl card-dark metal-rim overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/25 focus-ring"
+      className={
+        mobile
+          ? 'group relative w-[80vw] max-w-[305px] shrink-0 snap-start text-left rounded-2xl card-dark metal-rim overflow-hidden focus-ring'
+          : 'group relative w-[330px] lg:w-[370px] shrink-0 text-left rounded-2xl card-dark metal-rim overflow-hidden transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/25 focus-ring'
+      }
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0A12]">
         <Image
@@ -74,13 +79,13 @@ export default function RubixReel() {
   );
 
   return (
-    <section ref={sectionRef} className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.06]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section ref={sectionRef} className="relative py-14 sm:py-24 lg:py-32 overflow-hidden border-t border-white/[0.06]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 mb-7 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="max-w-2xl">
           <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">
             {r.eyebrow}
           </span>
-          <h2 className="mt-3 font-display font-bold text-3xl sm:text-5xl text-white leading-[1.06] tracking-tight">
+          <h2 className="mt-2.5 sm:mt-3 font-display font-bold text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight">
             {r.titleBefore}
             <span className="text-white/45">{r.titleMuted}</span>
           </h2>
@@ -88,19 +93,24 @@ export default function RubixReel() {
         <p className="font-mono-tech text-xs text-white/45">{r.hint}</p>
       </div>
 
-      {/* Counter-scrolling filmstrips with soft edge fade masks */}
+      {/* Mobile: clean touch-swipe snap carousel, zero clipped cards */}
+      <div className="md:hidden flex gap-3.5 overflow-x-auto snap-x snap-mandatory px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {mobileCards.map((p) => renderCard(p, true))}
+      </div>
+
+      {/* Desktop: counter-scrolling filmstrips with soft edge fade masks */}
       <div
-        className="space-y-4 sm:space-y-5"
+        className="hidden md:block space-y-5"
         style={{
           maskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
         }}
       >
-        <motion.div style={{ x: row1X }} className="flex gap-4 sm:gap-5 pl-6 will-change-transform">
-          {row1.map(renderCard)}
+        <motion.div style={{ x: row1X }} className="flex gap-5 pl-6 will-change-transform">
+          {row1.map((p) => renderCard(p, false))}
         </motion.div>
-        <motion.div style={{ x: row2X }} className="flex gap-4 sm:gap-5 pl-6 will-change-transform">
-          {row2.map(renderCard)}
+        <motion.div style={{ x: row2X }} className="flex gap-5 pl-6 will-change-transform">
+          {row2.map((p) => renderCard(p, false))}
         </motion.div>
       </div>
 

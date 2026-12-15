@@ -21,12 +21,12 @@ export default function Founder() {
   const orbY2 = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 70, reduced ? 0 : -70]);
 
   return (
-    <section ref={sectionRef} id="founder" className="relative py-28 sm:py-36 bg-[#080910] border-b border-dashed border-white/[0.08] overflow-hidden scroll-mt-20">
+    <section ref={sectionRef} id="founder" className="relative py-14 sm:py-24 lg:py-32 bg-[#080910] border-b border-dashed border-white/[0.08] overflow-hidden scroll-mt-20">
       <motion.div style={{ y: orbY1 }} className="pointer-events-none absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full bg-[#1E90FF]/8 blur-[150px]" aria-hidden="true" />
       <motion.div style={{ y: orbY2 }} className="pointer-events-none absolute -left-40 bottom-10 h-[26rem] w-[26rem] rounded-full bg-[#FF0055]/7 blur-[150px]" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-10 sm:mb-16">
           <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">{f.eyebrow}</span>
           <h2 className="mt-4 font-display font-semibold text-3xl sm:text-5xl lg:text-[3.25rem] text-white leading-[1.08] tracking-tight">
             {f.titleBefore}

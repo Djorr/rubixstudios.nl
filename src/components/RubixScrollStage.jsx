@@ -13,8 +13,8 @@ const CHAPTER_ICONS = {
 
 /**
  * Signature Rubix Studios scroll stage:
- * Scrolling rotates the real 3D Rubik's cube center-stage across 4 studio chapters,
- * morphing the narrative and live telemetry preview alongside each turned face.
+ * - On desktop (lg+): scrolling rotates the real 3D Rubik's cube center-stage across 4 studio chapters.
+ * - On mobile (< lg): compact interactive 3×3 tactile cube face switcher with zero empty gaps and smooth 60fps transitions.
  */
 export default function RubixScrollStage() {
   const t = useT();
@@ -50,21 +50,21 @@ export default function RubixScrollStage() {
 
   return (
     <section ref={trackRef} className="relative lg:h-[290vh] border-t border-white/[0.06]">
-      <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-24 sm:py-28">
+      <div className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-14 sm:py-20 lg:py-28">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          {/* Calm header + clickable face pills */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-14">
+          {/* Header + clickable face selector pills */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 lg:mb-14">
             <div className="max-w-2xl">
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">
                 {s.eyebrow}
               </span>
-              <h2 className="mt-3 font-display font-bold text-3xl sm:text-5xl text-white leading-[1.06] tracking-tight">
+              <h2 className="mt-2.5 sm:mt-3 font-display font-bold text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight">
                 {s.titleBefore}
                 <span className="text-gradient-rubix">{s.titleHighlight}</span>
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={s.scrollHint}>
+            <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-2" role="tablist" aria-label={s.scrollHint}>
               {s.chapters.map((ch, idx) => {
                 const active = idx === activeIdx;
                 return (
@@ -74,7 +74,7 @@ export default function RubixScrollStage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => choose(idx)}
-                    className="inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono-tech text-[11px] font-semibold transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border px-3 py-2 font-mono-tech text-[11px] font-semibold transition-all duration-300"
                     style={
                       active
                         ? {
@@ -100,17 +100,17 @@ export default function RubixScrollStage() {
             </div>
           </div>
 
-          {/* 3-Column Sculptural Cube Stage: Narrative | 3D Cube | Live Telemetry Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr_1fr] gap-8 lg:gap-10 items-center">
+          {/* 3-Column Sculptural Cube Stage on desktop, compact crisp stack on mobile */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr_1fr] gap-6 lg:gap-10 items-center">
             {/* Left: Narrative cross-fade */}
-            <div className="min-h-[260px] flex items-center">
+            <div className="lg:min-h-[260px] flex items-center">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={chapter.key}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                  transition={{ duration: reduced ? 0 : 0.3, ease: 'easeOut' }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                  transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
                   className="w-full"
                 >
                   <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em]" style={{ color: chapter.color }}>
@@ -118,15 +118,15 @@ export default function RubixScrollStage() {
                     <span>{chapter.tag}</span>
                   </div>
 
-                  <h3 className="mt-4 font-display font-bold text-2xl sm:text-4xl text-white leading-[1.12] tracking-tight">
+                  <h3 className="mt-3 font-display font-bold text-2xl sm:text-4xl text-white leading-[1.14] tracking-tight">
                     {chapter.title}
                   </h3>
 
-                  <p className="mt-4 text-base text-white/65 leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-white/65 leading-relaxed">
                     {chapter.desc}
                   </p>
 
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-5 flex flex-wrap gap-2">
                     {chapter.pills.map((pill) => (
                       <li
                         key={pill}
@@ -141,8 +141,8 @@ export default function RubixScrollStage() {
               </AnimatePresence>
             </div>
 
-            {/* Center: Sculpted 3D Rubik's Cube turning smoothly with scroll */}
-            <div className="relative mx-auto flex items-center justify-center w-full max-w-[360px] aspect-square">
+            {/* Center: Real WebGL 3D Cube on desktop (lg+) */}
+            <div className="hidden lg:flex relative mx-auto items-center justify-center w-full max-w-[360px] aspect-square">
               <div
                 className="pointer-events-none absolute inset-[16%] rounded-full blur-[90px] opacity-30 transition-colors duration-700"
                 style={{ backgroundColor: chapter.color }}
@@ -160,51 +160,63 @@ export default function RubixScrollStage() {
               <Cube3D mode="faces" face={chapter.face} className="relative z-10 w-full h-full" />
             </div>
 
-            {/* Right: Calm live telemetry preview card reacting to each cube face */}
-            <div className="min-h-[260px] flex items-center">
+            {/* Right (and mobile visual telemetry): Calm live telemetry card with sculpted 3×3 Rubix grid */}
+            <div className="lg:min-h-[260px] flex items-center">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`preview-${chapter.key}`}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.98 }}
-                  transition={{ duration: reduced ? 0 : 0.3, ease: 'easeOut' }}
-                  className="w-full rounded-3xl card-dark metal-rim p-6 sm:p-7"
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+                  transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
+                  className="w-full rounded-3xl card-dark metal-rim p-5 sm:p-7"
                 >
                   <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
                     <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-white/60">
                       {chapter.previewTitle}
                     </span>
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: chapter.color, boxShadow: `0 0 12px ${chapter.color}` }}
                     />
                   </div>
 
-                  {/* Subtle geometric 3×3 indicator matching the active cube face */}
-                  <div className="mt-5 grid grid-cols-3 gap-1.5 w-20" aria-hidden="true">
-                    {Array.from({ length: 9 }).map((_, sq) => (
-                      <span
-                        key={sq}
-                        className="h-5 rounded-md border border-white/10 transition-colors duration-500"
-                        style={{
-                          backgroundColor:
-                            sq % 2 === activeIdx % 2 || sq === 4
-                              ? `${chapter.color}38`
-                              : 'rgba(255,255,255,0.03)',
-                        }}
-                      />
-                    ))}
+                  {/* Sculpted 3×3 Rubik's face tiles — prominent on mobile, subtle accent on desktop */}
+                  <div className="mt-5 flex items-center justify-between gap-4">
+                    <div className="grid grid-cols-3 gap-1.5 w-24 sm:w-20" aria-hidden="true">
+                      {Array.from({ length: 9 }).map((_, sq) => {
+                        const lit = sq % 2 === activeIdx % 2 || sq === 4;
+                        return (
+                          <span
+                            key={sq}
+                            className="h-6 sm:h-5 rounded-md border transition-colors duration-500"
+                            style={{
+                              borderColor: lit ? `${chapter.color}77` : 'rgba(255,255,255,0.08)',
+                              backgroundColor: lit ? `${chapter.color}42` : 'rgba(255,255,255,0.03)',
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="lg:hidden text-right">
+                      <div className="font-display text-2xl font-extrabold" style={{ color: chapter.color }}>
+                        0{activeIdx + 1}
+                        <span className="text-white/25">/04</span>
+                      </div>
+                      <div className="font-mono-tech text-[10px] uppercase tracking-wider text-white/45">
+                        Rubix Cube Face
+                      </div>
+                    </div>
                   </div>
 
-                  <dl className="mt-6 space-y-3.5">
+                  <dl className="mt-5 space-y-2.5 sm:space-y-3.5">
                     {chapter.previewStats.map((stat) => (
                       <div
                         key={stat.label}
-                        className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-2.5"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 sm:px-4 py-2.5"
                       >
                         <dt className="text-xs text-white/50">{stat.label}</dt>
-                        <dd className="font-mono-tech text-xs font-semibold text-white">{stat.value}</dd>
+                        <dd className="font-mono-tech text-xs font-semibold text-white text-right">{stat.value}</dd>
                       </div>
                     ))}
                   </dl>

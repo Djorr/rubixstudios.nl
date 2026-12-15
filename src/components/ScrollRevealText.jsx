@@ -1,9 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 function Word({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
+  const opacity = useTransform(progress, range, [0.42, 1]);
   return (
     <motion.span style={{ opacity }} className="inline-block mr-[0.26em] will-change-[opacity]">
       {children}
@@ -12,18 +12,27 @@ function Word({ children, progress, range }) {
 }
 
 /**
- * Editorial scroll-scrubbed word illumination:
- * Each word gently brightens from muted slate to crisp white as the visitor scrolls past.
+ * Editorial scroll-scrubbed word illumination on desktop; always crisp and fully readable on mobile.
  */
 export default function ScrollRevealText({ text, as: Tag = 'p', className }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.86', 'end 0.42'],
+    offset: ['start 0.9', 'end 0.55'],
   });
 
-  if (reduced) {
+  if (reduced || !isDesktop) {
     return <Tag className={className}>{text}</Tag>;
   }
 

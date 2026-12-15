@@ -37,7 +37,7 @@ export default function RubixNav() {
   }, [open]);
 
   return (
-    <header className={cn('fixed top-0 inset-x-0 z-50 transition-all duration-300', scrolled ? 'py-3' : 'py-5')}>
+    <header className={cn('fixed top-0 inset-x-0 z-50 transition-all duration-300', scrolled ? 'py-2.5 sm:py-3' : 'py-3 sm:py-5')}>
       {!reduced && (
         <motion.div
           aria-hidden="true"
@@ -51,19 +51,19 @@ export default function RubixNav() {
       >
         {t.nav.skip}
       </a>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6">
         <div
           className={cn(
-            'flex items-center justify-between rounded-2xl px-3 sm:px-4 py-2.5 transition-all duration-300',
-            scrolled || open ? 'glass-dark shadow-lg shadow-black/40' : 'bg-transparent'
+            'flex items-center justify-between gap-2 rounded-2xl px-2.5 sm:px-4 py-2 sm:py-2.5 transition-all duration-300',
+            scrolled || open ? 'glass-dark shadow-lg shadow-black/40' : 'bg-[#07070D]/75 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border border-white/[0.06] sm:border-transparent'
           )}
         >
-          <a href="/" className="flex items-center gap-3 min-w-0 rounded-xl" aria-label="Rubix Studios">
-            <div className="relative h-10 w-10 shrink-0 rounded-xl overflow-hidden ring-1 ring-white/15">
+          <a href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 rounded-xl" aria-label="Rubix Studios">
+            <div className="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-lg sm:rounded-xl overflow-hidden ring-1 ring-white/15">
               <Image src={LOGO_URL} alt="" className="h-full w-full object-cover" />
             </div>
             <div className="leading-none min-w-0">
-              <span className="block font-display font-extrabold text-lg tracking-tight text-white">
+              <span className="block font-display font-extrabold text-[15px] sm:text-lg tracking-tight text-white truncate">
                 Rubix<span className="text-[#FF0055]"> Studios</span>
               </span>
               <span className="hidden sm:block whitespace-nowrap font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/40">
@@ -91,17 +91,17 @@ export default function RubixNav() {
             </a>
           </nav>
 
-          <div className="xl:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageToggle />
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-colors"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-colors"
               onClick={() => setOpen((v) => !v)}
               aria-label={t.nav.menu}
               aria-expanded={open}
               aria-controls="mobile-menu"
             >
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
         </div>
