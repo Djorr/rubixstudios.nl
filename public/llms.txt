@@ -29,7 +29,7 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
 All dashboard and app screenshots on the site use test/demo data only.
 
-- **MrEinstein Analytics** (https://mreinsteinanalytics.nl): a forecasting hospitality dashboard with a built-in AI assistant, cockpit gauges, 8-day revenue predictions, guest insights and Posilio/Guestplan/Claude MCP integrations.
+- **MrEinstein Analytics** (https://mreinsteinanalytics.nl/login): a forecasting hospitality dashboard with a built-in AI assistant, cockpit gauges, 8-day revenue predictions, guest insights and POS/scheduling/reservation integrations.
 - **Rebuild** (https://www.rebuildnow.nl): the website of an AI automation company from Amsterdam,
   with an AI check, a chatbot and case pages.
 - **SharkVisuals85mm** (https://sharkvisuals85mm.com): a bilingual (NL/EN) editorial portfolio and 4-step online booking website for Amsterdam photographer & videographer Rabbi, with an interactive before/after photo-editing slider and transparent packages.
