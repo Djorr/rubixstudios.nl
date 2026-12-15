@@ -11,8 +11,8 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
 ## Who
 
-- **La-Shawn, known as Djorr**: founder and lead developer. Programming since 2017; builds
-  full-stack web apps, AI automations, Discord platforms and Minecraft ecosystems.
+- **La-Shawn, known as Djorr**: founder, AI & GTM engineering and full-stack developer. Programming since 2017; builds
+  full-stack web apps, AI automations, GTM systems, Discord platforms and Minecraft ecosystems.
   LinkedIn: https://www.linkedin.com/in/la-shawn-pufflijk/
   GitHub: https://github.com/djorr
 - **Thomas Berrens**: co-founder and full-stack developer (co-founder since 2020). Builds

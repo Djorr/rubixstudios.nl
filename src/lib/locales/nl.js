@@ -217,10 +217,10 @@ export const nl = {
     ],
     members: {
       'la-shawn': {
-        role: 'Oprichter & Lead Developer',
+        role: 'Oprichter · AI & GTM Engineering',
         knownAs: 'Online bekend als Djorr',
-        bio: 'Startte Rubix Studios in 2017. Bouwt full-stack webapps, AI-automatiseringen, Discord-platformen en complete Minecraft-ecosystemen van eerste idee tot live.',
-        tags: ['Full-stack Web', 'AI & Automatisering', 'Discord & Games'],
+        bio: 'Startte Rubix Studios in 2017. Bouwt full-stack webapps, AI-automatiseringen, GTM-systemen, Discord-platformen en complete Minecraft-ecosystemen van eerste idee tot live.',
+        tags: ['AI & GTM Engineering', 'Full-stack Web', 'Discord & Games'],
       },
       'thomas-berrens': {
         role: 'Medeoprichter & Full-stack Developer',
