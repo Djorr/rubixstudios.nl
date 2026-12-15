@@ -29,19 +29,13 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
 All dashboard and app screenshots on the site use test/demo data only.
 
-- **MrEinstein Analytics** (https://mreinsteinanalytics.nl): a dashboard for hospitality businesses
-  that shows revenue, staff costs and hours per location and forecasts the revenue of the coming days.
+- **MrEinstein Analytics** (https://mreinsteinanalytics.nl): a forecasting hospitality dashboard with a built-in AI assistant, cockpit gauges, 8-day revenue predictions, guest insights and Posilio/Guestplan/Claude MCP integrations.
 - **Rebuild** (https://www.rebuildnow.nl): the website of an AI automation company from Amsterdam,
   with an AI check, a chatbot and case pages.
-- **AI construction planner**: an AI-assisted construction project control web app with Gantt planning,
-  crew capacity checks, voice proposals, material calculations and quote reminders.
-- **Leadstorm**: a B2B lead intelligence and outreach SaaS platform with company discovery,
-  website enrichment, ICP scoring and email/LinkedIn flows.
-- **iumo**: an ad-free private e-mail platform with bilingual marketing site, webmail client,
-  custom design system and Stalwart integration.
-- **Angel Makelaar & Advies**: a bilingual real estate website with database-backed listings,
-  viewing requests and a custom CRM.
-- **Daybreak Trader**: an AI trading bot for MetaTrader 5 with a web app and Telegram signals.
+- **SharkVisuals85mm** (https://sharkvisuals85mm.com): a bilingual (NL/EN) editorial portfolio and 4-step online booking website for Amsterdam photographer & videographer Rabbi, with an interactive before/after photo-editing slider and transparent packages.
+- **AI construction planner**: an AI-assisted construction project control web app with Today action dashboard, interactive construction drawings with automated symbol counting, Gantt scheduling, crew capacity checks, material order lists and an on-site mobile view.
+- **Leadstorm**: a B2B lead intelligence and outreach CRM with company & vacancy discovery, website enrichment, ICP scoring, multi-step email/LinkedIn flows with approvals and a 3-column conversations inbox.
+- **Daybreak Trader**: Daybreak 2.0 algorithmic trading platform for MetaTrader 5 with HUD terminal, 8 built-in team agents, Telegram signals and customer portal.
 - **BioVerse**: a community Discord bot for a server with 60,000+ members.
 - **CashVille / VIBE RP**: a complete Dutch roleplay server in Minecraft with its own website,
   launcher and client.
