@@ -216,9 +216,9 @@ export default function Hero() {
         }}
       />
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[#FF0055]/25 blur-[140px]" />
-        <div className="absolute top-1/3 -right-40 h-[32rem] w-[32rem] rounded-full bg-[#1E90FF]/20 blur-[140px]" />
-        <div className="absolute -bottom-40 left-1/4 h-[28rem] w-[28rem] rounded-full bg-[#00C2A8]/15 blur-[140px]" />
+        <div className="float-a absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[#FF0055]/25 blur-[140px]" />
+        <div className="float-b absolute top-1/3 -right-40 h-[32rem] w-[32rem] rounded-full bg-[#1E90FF]/20 blur-[140px]" />
+        <div className="float-c absolute -bottom-40 left-1/4 h-[28rem] w-[28rem] rounded-full bg-[#00C2A8]/15 blur-[140px]" />
       </div>
 
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">

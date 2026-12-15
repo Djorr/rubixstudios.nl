@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -8,6 +9,9 @@ import { cn } from '@/lib/utils';
 
 export default function RubixNav() {
   const t = useT();
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -34,6 +38,13 @@ export default function RubixNav() {
 
   return (
     <header className={cn('fixed top-0 inset-x-0 z-50 transition-all duration-300', scrolled ? 'py-3' : 'py-5')}>
+      {!reduced && (
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-[#FF0055] via-[#FFD600] to-[#00C2A8]"
+          style={{ scaleX: progress }}
+        />
+      )}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-[#FF0055] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-sm focus:font-bold focus:text-white"
@@ -95,8 +106,17 @@ export default function RubixNav() {
           </div>
         </div>
 
-        {open && (
-          <nav id="mobile-menu" aria-label={t.nav.menu} className="xl:hidden mt-2 glass-dark rounded-2xl p-3 flex flex-col gap-1 shadow-lg shadow-black/40">
+        <AnimatePresence initial={false}>
+          {open && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label={t.nav.menu}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: reduced ? 0 : 0.2, ease: 'easeOut' }}
+            className="xl:hidden mt-2 glass-dark rounded-2xl p-3 flex flex-col gap-1 shadow-lg shadow-black/40 origin-top"
+          >
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
@@ -114,8 +134,9 @@ export default function RubixNav() {
             >
               {t.nav.cta} <ArrowRight size={14} />
             </a>
-          </nav>
-        )}
+          </motion.nav>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );

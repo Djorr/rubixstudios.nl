@@ -172,14 +172,20 @@ export default function Showcase({ full = false }) {
   return (
     <section id="portfolio" className={cn('relative scroll-mt-20', full ? 'pt-32 pb-24 sm:pb-32' : 'py-24 sm:py-32')}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-3xl mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="max-w-3xl mb-14"
+        >
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FFD600]">{s.eyebrow}</span>
           <Heading className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
             {full ? s.allTitleBefore : s.titleBefore}
             <span className="text-gradient-rubix">{full ? s.allTitleGradient : s.titleGradient}</span>
           </Heading>
           <p className="mt-5 text-white/60 text-lg">{s.lead(PROJECTS.length, totalImages)}</p>
-        </div>
+        </motion.div>
 
         {full && (
           <div className="space-y-6 mb-16">

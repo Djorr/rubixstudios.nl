@@ -4,7 +4,7 @@ import RubixNav from '@/components/RubixNav';
 import Footer from '@/components/Footer';
 
 const SECTIONS = [
-  { h: '1. Inleiding', p: 'Rubix Studios hecht veel waar aan jouw privacy. In dit privacybeleid leggen we uit welke persoonsgegevens we verzamelen, waarom we dat doen en hoe we ermee omgaan.' },
+  { h: '1. Inleiding', p: 'Rubix Studios hecht veel waarde aan jouw privacy. In dit privacybeleid leggen we uit welke persoonsgegevens we verzamelen, waarom we dat doen en hoe we ermee omgaan.' },
   { h: '2. Welke gegevens we verwerken', p: 'Via het contactformulier kunnen we je voor- en achternaam, e-mailadres, telefoonnummer, je vraag en een eventueel geüpload bestand verwerken. Deze gegevens gebruiken we uitsluitend om contact met je op te nemen en je aanvraag te beantwoorden.' },
   { h: '3. Rechtsgrond', p: 'De verwerking vindt plaats op basis van jouw toestemming bij het insturen van het formulier, en om de overeenkomst van opdracht uit te voeren of voor te bereiden.' },
   { h: '4. Bewaartermijn', p: 'We bewaren je gegevens niet langer dan nodig is voor het doel waarvoor ze zijn verzameld, of langer wettelijk verplicht is.' },
@@ -25,7 +25,7 @@ export default function Privacy() {
         </a>
         <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF0055]">// Juridisch</span>
         <h1 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-[#0A0A14]">Privacybeleid</h1>
-        <p className="mt-3 text-[#0A0A14]/50 font-mono-tech text-sm">Laatst bijgewerkt: juli 2026</p>
+        <p className="mt-3 text-[#0A0A14]/50 font-mono-tech text-sm">Laatst bijgewerkt: december 2026</p>
 
         <div className="mt-10 space-y-8">
           {SECTIONS.map((s) => (

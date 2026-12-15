@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, ArrowUpRight, Quote } from 'lucide-react';
+import { Github, Globe, Linkedin, ArrowUpRight, Quote } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { useT } from '@/lib/i18n';
-import { FOUNDER } from '@/lib/site';
+import { FOUNDERS, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 
-/** The studio and its founder: who started it, and a word from one of the developers. */
+/** The studio and its three founders: La-Shawn, Thomas Berrens and Jaimy Putter. */
 export default function Founder() {
   const t = useT();
   const f = t.founder;
@@ -12,8 +12,10 @@ export default function Founder() {
   return (
     <section id="founder" className="relative py-24 sm:py-32 bg-[#0A0A12] border-y border-white/5 overflow-hidden scroll-mt-20">
       <div className="absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-[#1E90FF]/10 blur-[140px]" aria-hidden="true" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-3xl mb-12">
+      <div className="absolute -left-40 bottom-10 h-[28rem] w-[28rem] rounded-full bg-[#FF0055]/10 blur-[140px]" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="max-w-3xl mb-14">
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#1E90FF]">{f.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
             {f.titleBefore}
@@ -24,67 +26,119 @@ export default function Founder() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative mx-auto w-full max-w-sm"
-          >
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#FF0055] via-[#FFD600] to-[#1E90FF] opacity-60 blur-xl" aria-hidden="true" />
-            <div className="relative rounded-[2rem] p-[2px] bg-gradient-to-br from-[#FF0055] via-[#FFD600] to-[#1E90FF]">
-              <div className="rounded-[calc(2rem-2px)] bg-[#0C0C16] p-6">
-                <div className="aspect-square rounded-2xl overflow-hidden bg-white/5">
-                  {FOUNDER.video ? (
-                    <video
-                      src={FOUNDER.video}
-                      poster={FOUNDER.avatar}
-                      controls
-                      playsInline
-                      preload="none"
-                      className="h-full w-full object-cover"
-                      aria-label={f.videoLabel}
-                    />
-                  ) : (
-                    <Image src={FOUNDER.avatar} alt={`${FOUNDER.realName}, ${f.role}`} className="h-full w-full object-cover" />
-                  )}
-                </div>
-                <div className="mt-5 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-display font-extrabold text-2xl text-white">{FOUNDER.realName}</div>
-                    <div className="font-mono-tech text-xs text-white/55">{f.knownAs}</div>
-                    <div className="font-mono-tech text-xs uppercase tracking-wider text-[#FF4D85]">{f.role}</div>
-                  </div>
-                  <div className="flex gap-2">
-                    <a
-                      href={FOUNDER.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={f.linkedin}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-[#0A66C2] hover:border-transparent transition-colors"
-                    >
-                      <Linkedin size={20} aria-hidden="true" />
-                    </a>
-                    <a
-                      href={FOUNDER.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={f.github}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white hover:text-[#07070D] transition-colors"
-                    >
-                      <Github size={20} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+        {/* Three founders grid */}
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          {FOUNDERS.map((person, idx) => {
+            const copy = f.members[person.key];
+            return (
+              <motion.article
+                key={person.key}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.55, delay: idx * 0.08 }}
+                className="relative group flex flex-col"
+              >
+                <div
+                  className="absolute -inset-1.5 rounded-[1.85rem] opacity-30 group-hover:opacity-55 blur-xl transition-opacity duration-500"
+                  style={{ background: `linear-gradient(135deg, ${person.accent}, #1E90FF 55%, #FFD600)` }}
+                  aria-hidden="true"
+                />
+                <div
+                  className="relative flex flex-col flex-1 rounded-[1.75rem] p-[1.5px]"
+                  style={{ background: `linear-gradient(145deg, ${person.accent}cc, rgba(255,255,255,0.12) 55%, rgba(30,144,255,0.4))` }}
+                >
+                  <div className="flex flex-col flex-1 rounded-[calc(1.75rem-1.5px)] bg-[#0C0C16] p-5 sm:p-6">
+                    <div className="aspect-square rounded-2xl overflow-hidden bg-white/5 ring-1 ring-white/10">
+                      <Image
+                        src={person.avatar}
+                        alt={`${person.realName}, ${copy.role}`}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
 
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+                    <div className="mt-5 flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-display font-extrabold text-2xl text-white leading-tight">{person.realName}</h3>
+                        {copy.knownAs && (
+                          <div className="mt-0.5 font-mono-tech text-xs text-white/50">{copy.knownAs}</div>
+                        )}
+                        <div
+                          className="mt-1 font-mono-tech text-[11px] uppercase tracking-wider font-bold"
+                          style={{ color: person.accent }}
+                        >
+                          {copy.role}
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 gap-2">
+                        {person.linkedin && (
+                          <a
+                            href={person.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${person.realName} — ${f.linkedin}`}
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-[#0A66C2] hover:border-transparent transition-colors"
+                          >
+                            <Linkedin size={18} aria-hidden="true" />
+                          </a>
+                        )}
+                        {person.github && (
+                          <a
+                            href={person.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${person.realName} — ${f.github}`}
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white hover:text-[#07070D] transition-colors"
+                          >
+                            <Github size={18} aria-hidden="true" />
+                          </a>
+                        )}
+                        {person.website && (
+                          <a
+                            href={person.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${person.realName} — ${f.website}`}
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-[#FFD600] hover:text-[#07070D] hover:border-transparent transition-colors"
+                          >
+                            <Globe size={18} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="mt-4 text-sm text-white/65 leading-relaxed flex-1">{copy.bio}</p>
+
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {copy.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono-tech text-[11px] text-white/75"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        {/* Studio philosophy + metrics */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-14 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start card-dark rounded-3xl p-6 sm:p-8 lg:p-10"
+        >
+          <div>
             <figure>
               <div className="flex items-center gap-3">
-                <Quote size={28} className="text-[#FFD600]" aria-hidden="true" />
+                <Quote size={26} className="text-[#FFD600]" aria-hidden="true" />
                 <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-white/55">{f.quoteLabel}</span>
               </div>
               <blockquote className="mt-5 space-y-4">
@@ -94,7 +148,7 @@ export default function Founder() {
                     className={
                       i === 0 || i === f.quote.length - 1
                         ? 'font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug'
-                        : 'text-lg text-white/70 leading-relaxed'
+                        : 'text-base sm:text-lg text-white/70 leading-relaxed'
                     }
                   >
                     {line}
@@ -104,9 +158,30 @@ export default function Founder() {
               <figcaption className="mt-5 font-mono-tech text-xs uppercase tracking-wider text-white/55">{f.quoteBy}</figcaption>
             </figure>
 
-            <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-[#0b74dd] transition-colors"
+              >
+                <Linkedin size={16} aria-hidden="true" /> {f.studioLinkedin} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
+              >
+                <Github size={16} aria-hidden="true" /> {f.github} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {f.facts.map((fact) => (
-                <div key={fact.label} className="card-dark rounded-2xl p-4">
+                <div key={fact.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <dd className="font-display font-extrabold text-2xl sm:text-3xl text-white">{fact.value}</dd>
                   <dt className="mt-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/55">{fact.label}</dt>
                 </div>
@@ -114,7 +189,7 @@ export default function Founder() {
             </dl>
             <p className="mt-3 font-mono-tech text-[11px] text-white/55">{f.factsNote}</p>
 
-            <div className="mt-8 font-mono-tech text-[10px] uppercase tracking-widest text-white/55">{f.languagesTitle}</div>
+            <div className="mt-7 font-mono-tech text-[10px] uppercase tracking-widest text-white/55">{f.languagesTitle}</div>
             <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
               {f.languages.map((l) => (
                 <li key={l.name} className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2">
@@ -129,27 +204,8 @@ export default function Founder() {
                 <li key={s} className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono-tech text-xs text-white/75">{s}</li>
               ))}
             </ul>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={FOUNDER.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0A66C2] px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-[#0b74dd] transition-colors"
-              >
-                <Linkedin size={16} aria-hidden="true" /> {f.linkedin} <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <a
-                href={FOUNDER.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
-              >
-                <Github size={16} aria-hidden="true" /> {f.github} <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

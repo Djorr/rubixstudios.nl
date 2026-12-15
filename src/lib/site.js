@@ -28,19 +28,44 @@ export const NAV_LINKS = [
   { key: 'contact', href: '/#contact' },
 ];
 
-/** Rubix Studios is a one-person studio. */
-export const FOUNDER = {
-  name: 'Djorr',
-  // First name only, by request; Djorr is the nickname everyone uses.
-  realName: 'La-Shawn',
-  github: GITHUB_URL,
-  linkedin: 'https://www.linkedin.com/in/la-shawn-pufflijk/',
-  avatar: '/team/la-shawn.webp',
-  // Path to the founder video (e.g. '/team/founder.mp4'); null shows the photo.
-  video: null,
-  // First commit on GitHub; used for "years building" counters.
-  since: 2017,
-};
+/** The three founders behind Rubix Studios. */
+export const FOUNDERS = [
+  {
+    key: 'la-shawn',
+    name: 'Djorr',
+    realName: 'La-Shawn',
+    avatar: '/team/la-shawn.webp',
+    linkedin: 'https://www.linkedin.com/in/la-shawn-pufflijk/',
+    github: GITHUB_URL,
+    website: null,
+    accent: '#FF0055',
+    since: 2017,
+  },
+  {
+    key: 'thomas-berrens',
+    name: 'Thomas',
+    realName: 'Thomas Berrens',
+    avatar: '/team/thomas-berrens.webp',
+    linkedin: 'https://www.linkedin.com/in/thomas-berrens-4698141a4/',
+    github: null,
+    website: null,
+    accent: '#1E90FF',
+    since: 2020,
+  },
+  {
+    key: 'jaimy-putter',
+    name: 'Jaimy',
+    realName: 'Jaimy Putter',
+    avatar: '/team/jaimy-putter.webp',
+    linkedin: 'https://www.linkedin.com/in/jaimy-putter-845659181/',
+    github: null,
+    website: 'https://jaimyputter.nl',
+    accent: '#FFD600',
+    since: 2016,
+  },
+];
+
+export const FOUNDER = FOUNDERS[0];
 
 /** Canonical service keys stored on the Lead entity; labels are translated. */
 export const SERVICE_BLOCKS = [
