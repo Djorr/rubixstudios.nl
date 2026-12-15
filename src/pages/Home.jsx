@@ -1,5 +1,7 @@
 import Seo from '@/components/Seo';
 import RubixNav from '@/components/RubixNav';
+import AmbientStage3D from '@/components/three/AmbientStage3D';
+import CursorAura from '@/components/CursorAura';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Partners from '@/components/Partners';
@@ -16,8 +18,10 @@ export default function Home() {
   return (
     <div className="relative min-h-screen bg-ink text-white overflow-x-clip">
       <Seo titleKey="home" path="/" />
+      <AmbientStage3D />
+      <CursorAura />
       <RubixNav />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Hero />
         <PainPoints />
         <Marquee />
@@ -29,7 +33,9 @@ export default function Home() {
         <Process />
         <ContactSection />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUp, ArrowRight, Bot, Check, Clapperboard, Globe, Loader2, Megaphone, Palette, RotateCcw, Sparkles, Zap } from 'lucide-react';
 import Cube3D from '@/components/three/Cube3D';
 import { IDEA_MAX, IDEA_MIN, analyzeIdea, isCached } from '@/lib/analyzer';
@@ -99,10 +99,17 @@ export default function Hero() {
   const [tooShort, setTooShort] = useState(false);
   const fieldRef = useRef(null);
   const panelRef = useRef(null);
+  const sectionRef = useRef(null);
   const runRef = useRef(0);
   // What was last sent to the AI: { text, kind, lang }.
   const lastRef = useRef(null);
   const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 90]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 0.94]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, reduced ? 1 : 0.25]);
+  const cubeY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -60]);
+  const gridY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 120]);
   const word = useRotating(h.rotating);
   const placeholder = useTypewriter(h.prompt.examples[kind], idea === '');
   const loading = phase === 'loading';
@@ -204,8 +211,14 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="relative isolate min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 sm:pb-20">
+    <section ref={sectionRef} id="top" className="relative isolate min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 sm:pb-24">
       <div className="absolute inset-0 -z-10 grid-bg-dark" />
+      {/* 3D perspective cyber floor grid that glides with scroll */}
+      <motion.div
+        style={{ y: gridY }}
+        className="pointer-events-none absolute inset-x-0 bottom-[-12%] h-[58vh] -z-10 perspective-grid opacity-75"
+        aria-hidden="true"
+      />
       {/* Phones get gradients instead of the blurred glows below (see index.css). */}
       <div
         className="absolute inset-0 -z-10 md:hidden"
@@ -216,39 +229,48 @@ export default function Hero() {
         }}
       />
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <div className="float-a absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[#FF0055]/25 blur-[140px]" />
-        <div className="float-b absolute top-1/3 -right-40 h-[32rem] w-[32rem] rounded-full bg-[#1E90FF]/20 blur-[140px]" />
-        <div className="float-c absolute -bottom-40 left-1/4 h-[28rem] w-[28rem] rounded-full bg-[#00C2A8]/15 blur-[140px]" />
+        <div className="float-a absolute -top-40 -left-40 h-[38rem] w-[38rem] rounded-full bg-[#FF0055]/30 blur-[140px]" />
+        <div className="float-b absolute top-1/3 -right-40 h-[34rem] w-[34rem] rounded-full bg-[#1E90FF]/25 blur-[140px]" />
+        <div className="float-c absolute -bottom-40 left-1/4 h-[30rem] w-[30rem] rounded-full bg-[#00C2A8]/20 blur-[140px]" />
       </div>
 
-      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
-          {/* A real Rubik's cube that scrambles and solves itself. Desktop only, and only when there is room. */}
-          <Cube3D mode="solve" className="pointer-events-none mx-auto -mt-8 mb-2 h-[180px] w-[180px] [@media(max-height:860px)]:hidden" />
+      <motion.div
+        style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
+        className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center"
+      >
+        <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
+          {/* Real 3D Rubik's cube framed by a spinning neon orbital halo */}
+          <motion.div style={{ y: cubeY }} className="relative mx-auto -mt-6 mb-3 hidden lg:flex h-[200px] w-[200px] items-center justify-center">
+            <div className="orbit-ring absolute inset-5 rounded-full opacity-45 blur-xl" aria-hidden="true" />
+            <div className="orbit-ring absolute inset-7 rounded-full p-[1.5px] opacity-60" aria-hidden="true">
+              <div className="h-full w-full rounded-full bg-[#07070D]" />
+            </div>
+            <Cube3D mode="solve" className="pointer-events-none relative z-10 h-[196px] w-[196px]" />
+          </motion.div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 mb-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 mb-6 shadow-lg shadow-black/40 backdrop-blur-md">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#32CD32] opacity-75 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#32CD32]" />
             </span>
-            <span className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.16em] text-white/70">{h.badge}</span>
+            <span className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.16em] text-white/80">{h.badge}</span>
           </div>
 
-          <h1 className="font-display font-extrabold leading-[1.02] tracking-tight text-white text-[2.05rem] sm:text-6xl lg:text-7xl">
+          <h1 className="font-display font-extrabold leading-[1.02] tracking-tight text-white text-[2.05rem] sm:text-6xl lg:text-7xl drop-shadow-[0_6px_32px_rgba(0,0,0,0.65)]">
             <span className="block text-white/55">{h.line1}</span>
             <span className="block">
               <span className="text-gradient-rubix">{h.lineGradient}</span> {h.line2}
             </span>
             {/* The full list is there for screen readers; the animation is decoration. */}
             <span className="sr-only">{h.rotating.join(', ')}</span>
-            <span className="relative block h-[1.15em] overflow-hidden" aria-hidden="true">
+            <span className="relative block h-[1.15em] overflow-hidden [perspective:600px]" aria-hidden="true">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={word}
-                  initial={{ y: '60%', opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: '-60%', opacity: 0 }}
-                  transition={{ duration: 0.38, ease: 'easeOut' }}
+                  initial={reduced ? { opacity: 0 } : { y: '65%', rotateX: -55, opacity: 0 }}
+                  animate={reduced ? { opacity: 1 } : { y: 0, rotateX: 0, opacity: 1 }}
+                  exit={reduced ? { opacity: 0 } : { y: '-65%', rotateX: 55, opacity: 0 }}
+                  transition={{ duration: 0.42, ease: 'easeOut' }}
                   className="absolute inset-x-0 top-0 whitespace-nowrap"
                 >
                   {word}
@@ -257,11 +279,12 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-white/65 leading-relaxed">{h.lead}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-white/70 leading-relaxed">{h.lead}</p>
 
           <form onSubmit={submit} className="relative mx-auto mt-9 max-w-2xl text-left">
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#FF0055]/30 via-[#1E90FF]/20 to-[#00C2A8]/30 blur-2xl" aria-hidden="true" />
-            <div className="relative rounded-3xl border border-white/10 bg-[#0C0C16]/95 p-4 sm:p-5 shadow-2xl shadow-black/60 transition-colors focus-within:border-white/25">
+            <div className="border-beam absolute -inset-1.5 rounded-[1.85rem] opacity-40 blur-xl transition-opacity duration-500 focus-within:opacity-75" aria-hidden="true" />
+            <div className="border-beam relative rounded-[1.6rem] p-[1.5px] shadow-2xl shadow-black/70">
+              <div className="relative rounded-[calc(1.6rem-1.5px)] bg-[#0B0B15]/95 p-4 sm:p-5">
               <label htmlFor="hero-idea" className="sr-only">{h.prompt.label}</label>
               <textarea
                 id="hero-idea"
@@ -317,6 +340,7 @@ export default function Hero() {
                   </span>
                 </button>
               </div>
+            </div>
             </div>
             <p
               id="hero-idea-note"
@@ -432,21 +456,27 @@ export default function Hero() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            <dl className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <dl className="flex flex-wrap items-center justify-center gap-3">
               {h.stats.map((s) => (
-                <div key={s.label} className="flex items-baseline gap-2">
-                  <dt className="order-2 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/55">{s.label}</dt>
-                  <dd className="font-display font-extrabold text-xl text-white">{s.value}</dd>
+                <div
+                  key={s.label}
+                  className="flex items-baseline gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-white/[0.08] hover:-translate-y-0.5"
+                >
+                  <dt className="order-2 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-white/60">{s.label}</dt>
+                  <dd className="font-display font-extrabold text-lg sm:text-xl text-white">{s.value}</dd>
                 </div>
               ))}
             </dl>
-            <a href="#portfolio" className="group inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-white/80 hover:text-white">
+            <a
+              href="#portfolio"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-mono-tech text-xs font-bold text-white/85 hover:bg-white/10 hover:text-white transition-all"
+            >
               {h.ctaSecondary} <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </a>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

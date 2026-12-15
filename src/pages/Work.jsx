@@ -1,17 +1,23 @@
 import Seo from '@/components/Seo';
 import RubixNav from '@/components/RubixNav';
+import AmbientStage3D from '@/components/three/AmbientStage3D';
+import CursorAura from '@/components/CursorAura';
 import Showcase from '@/components/Showcase';
 import Footer from '@/components/Footer';
 
 export default function Work() {
   return (
-    <div className="relative min-h-screen bg-ink text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-ink text-white overflow-x-clip">
       <Seo titleKey="work" path="/work" />
+      <AmbientStage3D />
+      <CursorAura />
       <RubixNav />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Showcase full />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

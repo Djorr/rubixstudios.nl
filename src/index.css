@@ -69,10 +69,12 @@
   }
 
   .text-gradient-rubix {
-    background: linear-gradient(90deg, #FF0055, #FF8A00, #FFD600, #00C2A8, #1E90FF);
+    background: linear-gradient(90deg, #FF0055, #FF8A00, #FFD600, #00C2A8, #1E90FF, #FF0055);
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: gradientFlow 7s linear infinite;
   }
 
   .grid-bg {
@@ -138,6 +140,78 @@
   to { transform: translateX(-50%); }
 }
 
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes borderBeam {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes scanBeam {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+/* Flowing neon border utility */
+.border-beam {
+  background: linear-gradient(120deg, #FF0055, #FF8A00, #FFD600, #00C2A8, #1E90FF, #A855F7, #FF0055);
+  background-size: 300% 300%;
+  animation: borderBeam 6s ease infinite;
+}
+
+/* Spinning conic halo behind 3D cubes */
+.orbit-ring {
+  background: conic-gradient(from 0deg, #FF0055, #FFD600, #00C2A8, #1E90FF, #A855F7, #FF0055);
+  animation: orbitSpin 12s linear infinite;
+}
+
+/* 3D perspective floor grid for booming depth */
+.perspective-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(650px) rotateX(62deg) scale(1.85);
+  transform-origin: center 78%;
+  mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+}
+
+/* Interactive cursor spotlight card */
+.spotlight-card:hover > .spotlight-glow {
+  opacity: 1;
+}
+.spotlight-glow {
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--spot-color, #FF0055) 22%, transparent),
+    transparent 70%
+  );
+}
+
+/* Diagonal glass sheen sweep on hover */
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.shine-sweep:hover::after {
+  animation: scanBeam 0.85s ease-out;
+}
+
 ::selection {
   background: #FF0055;
   color: #fff;
@@ -147,8 +221,9 @@ html { scroll-behavior: smooth; }
 /* Dark landing surfaces */
 .bg-ink { background-color: #07070D; }
 .card-dark {
-  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
-  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, rgba(16, 16, 28, 0.88), rgba(9, 9, 18, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .grid-bg-dark {
   background-image:
@@ -173,7 +248,7 @@ html { scroll-behavior: smooth; }
  */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .partners-track { animation-duration: 120s; }
-  .cube-spin, .float-a, .float-b, .float-c, .pulse-glow, .blink, .animate-ping { animation: none !important; }
+  .cube-spin, .float-a, .float-b, .float-c, .pulse-glow, .blink, .animate-ping, .text-gradient-rubix, .border-beam, .orbit-ring { animation: none !important; }
   html { scroll-behavior: auto; }
 }
 

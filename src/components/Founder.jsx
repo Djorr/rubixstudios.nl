@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Github, Globe, Linkedin, ArrowUpRight, Quote, Sparkles } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import SpotlightCard from '@/components/SpotlightCard';
 import Tilt from '@/components/Tilt';
 import FounderModal from '@/components/FounderModal';
 import { useT } from '@/lib/i18n';
@@ -11,12 +12,17 @@ import { FOUNDERS, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 export default function Founder() {
   const t = useT();
   const f = t.founder;
+  const reduced = useReducedMotion();
+  const sectionRef = useRef(null);
   const [selectedKey, setSelectedKey] = useState(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const orbY1 = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : -70, reduced ? 0 : 70]);
+  const orbY2 = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 70, reduced ? 0 : -70]);
 
   return (
-    <section id="founder" className="relative py-24 sm:py-32 bg-[#0A0A12] border-y border-white/5 overflow-hidden scroll-mt-20">
-      <div className="absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-[#1E90FF]/10 blur-[140px]" aria-hidden="true" />
-      <div className="absolute -left-40 bottom-10 h-[28rem] w-[28rem] rounded-full bg-[#FF0055]/10 blur-[140px]" aria-hidden="true" />
+    <section ref={sectionRef} id="founder" className="relative py-24 sm:py-32 bg-[#0A0A12]/88 border-y border-white/5 overflow-hidden scroll-mt-20">
+      <motion.div style={{ y: orbY1 }} className="absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-[#1E90FF]/14 blur-[140px]" aria-hidden="true" />
+      <motion.div style={{ y: orbY2 }} className="absolute -left-40 bottom-10 h-[28rem] w-[28rem] rounded-full bg-[#FF0055]/14 blur-[140px]" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl mb-14">
@@ -51,9 +57,9 @@ export default function Founder() {
                   />
                   <div
                     className="relative flex flex-col flex-1 rounded-[1.75rem] p-[1.5px] transition-transform duration-300 group-hover:-translate-y-1"
-                    style={{ background: `linear-gradient(145deg, ${person.accent}cc, rgba(255,255,255,0.12) 55%, rgba(30,144,255,0.4))` }}
+                    style={{ background: `linear-gradient(145deg, ${person.accent}cc, rgba(255,255,255,0.14) 55%, rgba(30,144,255,0.45))` }}
                   >
-                    <div className="flex flex-col flex-1 rounded-[calc(1.75rem-1.5px)] bg-[#0C0C16] p-5 sm:p-6">
+                    <SpotlightCard color={person.accent} className="shine-sweep flex flex-col flex-1 rounded-[calc(1.75rem-1.5px)] bg-[#0C0C16] p-5 sm:p-6">
                       {/* Clickable portrait with hover spotlight badge */}
                       <button
                         type="button"
@@ -146,7 +152,7 @@ export default function Founder() {
                           </li>
                         ))}
                       </ul>
-                    </div>
+                    </SpotlightCard>
                   </div>
                 </motion.article>
               </Tilt>
@@ -235,15 +241,11 @@ export default function Founder() {
         </motion.div>
       </div>
 
-      <AnimatePresence>
-        {selectedKey && (
-          <FounderModal
-            activeKey={selectedKey}
-            onSelect={setSelectedKey}
-            onClose={() => setSelectedKey(null)}
-          />
-        )}
-      </AnimatePresence>
+      <FounderModal
+        activeKey={selectedKey}
+        onSelect={setSelectedKey}
+        onClose={() => setSelectedKey(null)}
+      />
     </section>
   );
 }

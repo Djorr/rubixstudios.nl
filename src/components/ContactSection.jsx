@@ -190,44 +190,53 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden scroll-mt-20">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-[#FF0055]/15 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-[-10%] h-[50vh] -z-10 perspective-grid opacity-55" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <div className="float-a absolute top-0 left-1/2 -translate-x-1/2 h-96 w-[36rem] rounded-full bg-[#FF0055]/18 blur-[130px]" />
+        <div className="float-b absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#1E90FF]/15 blur-[130px]" />
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-12"
+        >
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF0055]">{t.contact.eyebrow}</span>
           <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-tight">
             {t.contact.titleBefore}
             <span className="text-gradient-rubix">{t.contact.titleGradient}</span>
           </h2>
-          <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
+          <p className="mt-4 text-white/65 text-lg">{t.contact.lead}</p>
           <p className="mt-3 font-mono-tech text-sm text-white/60">
             {t.contact.mailDirect}{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF4D85] hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
               <Mail size={13} aria-hidden="true" /> {CONTACT_EMAIL}
             </a>
           </p>
-        </div>
+        </motion.div>
 
-        <form onSubmit={onSubmit} noValidate className="card-dark rounded-3xl p-6 sm:p-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            {SERVICE_BLOCKS.map((b) => {
-              const Icon = ICONS[b.icon];
-              const active = selected.includes(b.key);
-              return (
-                <button
-                  type="button"
-                  key={b.key}
-                  onClick={() => toggle(b.key)}
-                  aria-pressed={active}
-                  className={cn(
-                    'flex flex-col items-center gap-2 rounded-2xl p-4 border-2 transition-all duration-200 text-center',
-                    active ? 'border-transparent text-white shadow-lg shadow-black/30' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white bg-white/5'
-                  )}
-                  style={active ? { background: b.color } : {}}
-                >
-                  <Icon size={22} aria-hidden="true" />
+        <div className="border-beam relative rounded-[1.85rem] p-[1.5px] shadow-2xl shadow-black/60">
+          <form onSubmit={onSubmit} noValidate className="relative rounded-[calc(1.85rem-1.5px)] bg-[#0B0B15]/95 p-6 sm:p-10">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+              {SERVICE_BLOCKS.map((b) => {
+                const Icon = ICONS[b.icon];
+                const active = selected.includes(b.key);
+                return (
+                  <button
+                    type="button"
+                    key={b.key}
+                    onClick={() => toggle(b.key)}
+                    aria-pressed={active}
+                    className={cn(
+                      'flex flex-col items-center gap-2 rounded-2xl p-4 border-2 transition-all duration-200 text-center hover:-translate-y-0.5',
+                      active ? 'border-transparent text-white shadow-lg shadow-black/40 scale-[1.02]' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white bg-white/5'
+                    )}
+                    style={active ? { background: b.color, boxShadow: `0 12px 28px -10px ${b.color}aa` } : {}}
+                  >
+                    <Icon size={22} aria-hidden="true" />
                   <span className="font-mono-tech text-xs font-bold">{t.contact.blocks[b.key]}</span>
                 </button>
               );
@@ -316,7 +325,8 @@ export default function ContactSection() {
               <>{t.contact.submit} <Send size={16} /></>
             )}
           </button>
-        </form>
+          </form>
+        </div>
       </div>
     </section>
   );

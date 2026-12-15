@@ -21,12 +21,12 @@ export default function ProjectModal({ project, startIndex = 0, onClose }) {
   // Lock page scroll, move focus into the dialog (close button) and give it back on close.
   useEffect(() => {
     const opener = document.activeElement;
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialogRef.current?.querySelector('button[data-close]')?.focus();
     return () => {
-      document.body.style.overflow = prevOverflow;
-      if (opener instanceof HTMLElement) opener.focus();
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
     };
   }, []);
 

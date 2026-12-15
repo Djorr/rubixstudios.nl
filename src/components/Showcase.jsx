@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Images, ArrowUpRight, ArrowRight, Check, Gamepad2, MessageSquareCode, Globe, Zap } from 'lucide-react';
 
 import ProjectModal from '@/components/ProjectModal';
+import SpotlightCard from '@/components/SpotlightCard';
 import Tilt from '@/components/Tilt';
 import { useI18n } from '@/lib/i18n';
 import { BY_COMMITS, LANDING_KEYS, PROJECTS, WORK_FILTERS, pick } from '@/lib/work';
@@ -19,13 +20,13 @@ function FeaturedCase({ project, onOpen, flip }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 34, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6 }}
-      className="relative card-dark rounded-3xl p-4 sm:p-6 lg:p-8 overflow-hidden"
+      transition={{ duration: 0.65, ease: 'easeOut' }}
     >
-      <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full blur-[100px] opacity-25" style={{ background: project.color }} aria-hidden="true" />
+      <SpotlightCard color={project.color} className="relative card-dark shine-sweep rounded-3xl p-4 sm:p-6 lg:p-8 hover:border-white/20 transition-colors">
+        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full blur-[100px] opacity-30" style={{ background: project.color }} aria-hidden="true" />
       <div className={cn('relative grid lg:grid-cols-[1fr_1.15fr] gap-6 lg:gap-10', flip && 'lg:[&>*:first-child]:order-2')}>
         <div className="flex flex-col">
           <span
@@ -95,6 +96,7 @@ function FeaturedCase({ project, onOpen, flip }) {
           })}
         </div>
       </div>
+      </SpotlightCard>
     </motion.article>
   );
 }
@@ -104,16 +106,24 @@ function ProjectCard({ project, onOpen, i }) {
   const cover = project.images[0];
   const Icon = CATEGORY_ICON[project.category] || Images;
   return (
-    <Tilt max={5} className="h-full">
-    <motion.button
-      type="button"
-      onClick={() => onOpen(project, 0)}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-      className="group h-full w-full text-left card-dark rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 hover:border-white/20 transition-[transform,border-color] duration-300 focus-ring-inset"
-    >
+    <Tilt max={6} className="h-full">
+      <motion.div
+        initial={{ opacity: 0, y: 28, rotateX: 8 }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.5, delay: (i % 3) * 0.07, ease: 'easeOut' }}
+        className="h-full"
+      >
+        <SpotlightCard
+          color={project.color}
+          className="h-full card-dark shine-sweep rounded-3xl hover:-translate-y-1.5 hover:border-white/25 transition-[transform,border-color,box-shadow] duration-300 hover:shadow-2xl"
+          style={{ boxShadow: '0 10px 34px -18px rgba(0,0,0,0.75)' }}
+        >
+          <button
+            type="button"
+            onClick={() => onOpen(project, 0)}
+            className="group h-full w-full text-left flex flex-col focus-ring-inset"
+          >
       <div className="relative aspect-[16/10] overflow-hidden bg-black">
         {cover ? (
           <>
@@ -149,7 +159,9 @@ function ProjectCard({ project, onOpen, i }) {
           {t.showcase.open} <ArrowUpRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </span>
       </div>
-    </motion.button>
+          </button>
+        </SpotlightCard>
+      </motion.div>
     </Tilt>
   );
 }
