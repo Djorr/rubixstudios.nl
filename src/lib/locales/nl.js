@@ -417,4 +417,109 @@ export const nl = {
     label: 'Taal',
     switchTo: 'Wissel naar Engels',
   },
+
+  floatingCta: 'Vertel wat je wilt bouwen',
+
+  manifesto: {
+    eyebrow: 'RUBIX STUDIOS · ALS ÉÉN GEHEEL',
+    statement:
+      'De meeste bedrijven verdelen hun merk, website, software en AI over vier losse bureaus. Rubix Studios brengt elke kant van jouw digitale bedrijf samen in één rustige, snelle studio.',
+    sub: 'Direct contact met de drie founders die jouw werk ontwerpen, bouwen en live zetten — van eerste schets tot slimme workflows die elke dag draaien.',
+    pillars: [
+      { label: '01 · Merk', value: 'Visuele identiteit & motion' },
+      { label: '02 · Product', value: 'Websites, apps & SaaS' },
+      { label: '03 · Intelligentie', value: 'AI-agents & automatisering' },
+      { label: '04 · Groei', value: 'GTM-engineering & schaal' },
+    ],
+  },
+
+  journey: {
+    eyebrow: 'DE RUBIX REIS',
+    titleDark: 'Goede losse tools zijn een begin.',
+    titleMuted: 'Alles als één kloppend systeem laten werken is het verschil.',
+    lead: 'Scroll door hoe wij ambitieuze bedrijven brengen van eerste idee naar een live digitaal fundament:',
+    footnote: 'Elke stap sluit naadloos aan op de volgende — één codebase, één beeldtaal, één team.',
+    stages: [
+      {
+        key: 'direction',
+        label: 'Richting',
+        color: '#FF0055',
+        body: 'We starten met jouw businessmodel, positionering en knelpunten. Geen dikke rapporten, maar een helder plan dat precies laat zien wat we eerst bouwen en waarom.',
+        tags: ['GTM Strategie', 'Product Scope', 'Architectuur'],
+        metric: 'Dag 1–3 · Helder plan',
+      },
+      {
+        key: 'identity',
+        label: 'Identiteit',
+        color: '#FFD600',
+        body: 'We ontwerpen een rustige, herkenbare beeldtaal: logo, typografie, motion en strakke UI-componenten die direct vertrouwen uitstralen.',
+        tags: ['Merkidentiteit', 'UI / UX', 'Motion & 3D'],
+        metric: 'Week 1 · Direct herkenbaar',
+      },
+      {
+        key: 'build',
+        label: 'Bouwen',
+        color: '#1E90FF',
+        body: 'Full-stack ontwikkeling van websites, maatwerk webapps, klantportalen en dashboards. Snelle, schone code met elke week een klikbare live preview.',
+        tags: ['React & Next.js', 'API’s & Portalen', 'Performance'],
+        metric: 'Week 2–4 · Wekelijkse preview',
+      },
+      {
+        key: 'automate',
+        label: 'AI & Automatisering',
+        color: '#00C2A8',
+        body: 'We koppelen jouw CRM, inbox, administratie en interne kennis aan praktische AI-agents en stabiele workflows die je team elke dag uren besparen.',
+        tags: ['AI-Agents', 'Workflow Pipelines', 'Koppelingen'],
+        metric: '24/7 · Draait geruisloos door',
+      },
+      {
+        key: 'scale',
+        label: 'Live & Groei',
+        color: '#A855F7',
+        body: 'We gaan live met analytics, GTM-tracking, sterke SEO-basis en direct contact met de founders. Groeit je bedrijf door, dan groeit je platform moeiteloos mee.',
+        tags: ['GTM Engineering', 'Analytics', 'Doorontwikkeling'],
+        metric: 'Doorlopend · Direct contact',
+      },
+    ],
+  },
+
+  architecture: {
+    eyebrow: 'HOE ALLES SAMENKOMT',
+    titlePrimary: 'Eén studio-kern.',
+    titleMuted: 'Elk onderdeel van je stack werkt samen.',
+    body1:
+      'Een strakke website heeft weinig zin als leads verdwijnen in een losse spreadsheet. Slimme AI werkt pas echt als het aansluit op de systemen die je team dagelijks gebruikt.',
+    body2:
+      'Rubix Studios bouwt de verbinding: design, software, data en automatisering ontworpen als één rustig, betrouwbaar geheel.',
+    leftTitle: 'Wat jij meebrengt',
+    centerTitle: 'Rubix Core',
+    centerSub: '3 founders · 6 disciplines',
+    rightTitle: 'Wat er live draait',
+    inputs: [
+      { label: 'Merk & Verhaal', sub: 'Positionering & huisstijl', color: '#FF0055' },
+      { label: 'Bestaande Tools', sub: 'CRM, ERP, inbox & data', color: '#1E90FF' },
+      { label: 'Handmatig Werk', sub: 'Terugkerende teamtaken', color: '#FFD600' },
+      { label: 'Groeidoelen', sub: 'Leads, conversie & GTM', color: '#00C2A8' },
+    ],
+    outputs: [
+      { label: 'Overtuigende web-aanwezigheid', sub: 'Snel, rustig & onmiskenbaar' },
+      { label: 'Maatwerk software & portalen', sub: 'Gebouwd op jullie werkwijze' },
+      { label: 'Autonome AI-workflows', sub: 'Direct gekoppeld aan jullie data' },
+      { label: 'Meetbare GTM-pipeline', sub: 'Heldere dashboards & echte ROI' },
+    ],
+  },
+
+  calc: {
+    eyebrow: 'IMPACT CALCULATOR',
+    title: 'Bereken wat slimme software & automatisering oplevert.',
+    teamLabel: 'Mensen met terugkerend digitaal werk',
+    hoursLabel: 'Uren bespaard per persoon / week',
+    hoursBack: 'Uren terug per jaar',
+    valueYear: 'Geschatte waarde / jaar',
+    delivery: 'Gemiddelde eerste livegang',
+    weeks: (n) => `${n} weken`,
+    phaseBuild: 'Design & Bouw',
+    phaseLive: 'Live & Besparen',
+    footnote: 'Indicatieve berekening op basis van 46 werkweken/jaar en €55/uur gemiddelde operationele kosten.',
+  },
 };

@@ -189,37 +189,40 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 overflow-hidden scroll-mt-20">
-      <div className="pointer-events-none absolute inset-x-0 bottom-[-10%] h-[50vh] -z-10 perspective-grid opacity-55" aria-hidden="true" />
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <div className="float-a absolute top-0 left-1/2 -translate-x-1/2 h-96 w-[36rem] rounded-full bg-[#FF0055]/18 blur-[130px]" />
-        <div className="float-b absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#1E90FF]/15 blur-[130px]" />
-      </div>
+    <section id="contact" className="relative py-28 sm:py-36 overflow-hidden scroll-mt-20">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 45% at 50% 0%, rgba(30, 144, 255, 0.12), transparent 72%)',
+        }}
+      />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF0055]">{t.contact.eyebrow}</span>
-          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl text-white leading-tight">
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">{t.contact.eyebrow}</span>
+          <h2 className="mt-4 font-display font-semibold text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight">
             {t.contact.titleBefore}
-            <span className="text-gradient-rubix">{t.contact.titleGradient}</span>
+            <span className="text-white/45">{t.contact.titleGradient}</span>
           </h2>
-          <p className="mt-4 text-white/65 text-lg">{t.contact.lead}</p>
-          <p className="mt-3 font-mono-tech text-sm text-white/60">
+          <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
+          <p className="mt-3 font-mono-tech text-sm text-white/55">
             {t.contact.mailDirect}{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF4D85] hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/85 hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
               <Mail size={13} aria-hidden="true" /> {CONTACT_EMAIL}
             </a>
           </p>
         </motion.div>
 
-        <div className="border-beam relative rounded-[1.85rem] p-[1.5px] shadow-2xl shadow-black/60">
-          <form onSubmit={onSubmit} noValidate className="relative rounded-[calc(1.85rem-1.5px)] bg-[#0B0B15]/95 p-6 sm:p-10">
+        <div className="relative rounded-[2rem] bg-[#0C0D16]/95 metal-rim">
+          <form onSubmit={onSubmit} noValidate className="relative p-6 sm:p-10">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
               {SERVICE_BLOCKS.map((b) => {
                 const Icon = ICONS[b.icon];

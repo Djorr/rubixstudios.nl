@@ -417,4 +417,109 @@ export const en = {
     label: 'Language',
     switchTo: 'Switch to Dutch',
   },
+
+  floatingCta: 'Tell us what you want to build',
+
+  manifesto: {
+    eyebrow: 'RUBIX STUDIOS · BUILT AS ONE',
+    statement:
+      'Most teams split your brand, website, software and AI across four agencies. Rubix Studios brings every face of your digital business together in one calm, fast studio.',
+    sub: 'Direct lines with the three founders who design, engineer and ship your work — from first sketch to autonomous workflows running in production.',
+    pillars: [
+      { label: '01 · Brand', value: 'Visual identity & motion' },
+      { label: '02 · Product', value: 'Websites, apps & SaaS' },
+      { label: '03 · Intelligence', value: 'AI agents & automation' },
+      { label: '04 · Growth', value: 'GTM engineering & scale' },
+    ],
+  },
+
+  journey: {
+    eyebrow: 'THE RUBIX JOURNEY',
+    titleDark: 'Having good tools is a start.',
+    titleMuted: 'Making everything work as one studio system is the advantage.',
+    lead: 'Scroll through how we take ambitious businesses from first idea to live digital infrastructure:',
+    footnote: 'Every step connects cleanly into the next — one codebase, one visual language, one team.',
+    stages: [
+      {
+        key: 'direction',
+        label: 'Direction',
+        color: '#FF0055',
+        body: 'We start with your business model, positioning and bottlenecks. No bloated slide decks — a clear architectural plan showing exactly what to build first and why.',
+        tags: ['GTM Strategy', 'Product Scope', 'Architecture'],
+        metric: 'Day 1–3 · Clear blueprint',
+      },
+      {
+        key: 'identity',
+        label: 'Identity',
+        color: '#FFD600',
+        body: 'We craft a calm, unmistakable visual system: logo, typography, motion principles and interactive UI components that immediately radiate trust.',
+        tags: ['Brand System', 'UI / UX', 'Motion & 3D'],
+        metric: 'Week 1 · Recognisable everywhere',
+      },
+      {
+        key: 'build',
+        label: 'Build',
+        color: '#1E90FF',
+        body: 'Full-stack engineering for websites, custom web apps, client portals and internal dashboards. Fast, clean code with weekly live previews you can click through.',
+        tags: ['React & Next.js', 'APIs & Portals', 'Performance'],
+        metric: 'Week 2–4 · Live preview weekly',
+      },
+      {
+        key: 'automate',
+        label: 'AI & Automate',
+        color: '#00C2A8',
+        body: 'We connect your CRM, inbox, finance tools and internal knowledge with practical AI agents and reliable workflows that save your team hours every single day.',
+        tags: ['AI Agents', 'Workflow Pipelines', 'System Integrations'],
+        metric: '24/7 · Quietly running in the background',
+      },
+      {
+        key: 'scale',
+        label: 'Launch & Scale',
+        color: '#A855F7',
+        body: 'Go live with analytics, GTM tracking, SEO foundations and direct access to our founders. As your business grows, the platform grows effortlessly with you.',
+        tags: ['GTM Engineering', 'Analytics', 'Continuous Iteration'],
+        metric: 'Ongoing · Direct founder support',
+      },
+    ],
+  },
+
+  architecture: {
+    eyebrow: 'HOW EVERYTHING CONNECTS',
+    titlePrimary: 'One studio core.',
+    titleMuted: 'Every part of your stack working together.',
+    body1:
+      'A sharp website means little if leads land in a messy spreadsheet. Smart AI means little if it lives outside the tools your team actually opens.',
+    body2:
+      'Rubix Studios builds the connective tissue: design, software, data and automation engineered as a single calm system.',
+    leftTitle: 'What you bring in',
+    centerTitle: 'Rubix Core',
+    centerSub: '3 founders · 6 disciplines',
+    rightTitle: 'What runs live for you',
+    inputs: [
+      { label: 'Brand & Story', sub: 'Positioning & visual identity', color: '#FF0055' },
+      { label: 'Existing Tools', sub: 'CRM, ERP, inbox & data', color: '#1E90FF' },
+      { label: 'Manual Work', sub: 'Repetitive team workflows', color: '#FFD600' },
+      { label: 'Growth Goals', sub: 'Leads, conversions & GTM', color: '#00C2A8' },
+    ],
+    outputs: [
+      { label: 'High-trust web presence', sub: 'Fast, responsive & unmistakable' },
+      { label: 'Custom software & portals', sub: 'Tailored to how your team works' },
+      { label: 'Autonomous AI workflows', sub: 'Connected directly to your data' },
+      { label: 'Measurable GTM pipeline', sub: 'Clear dashboards & real ROI' },
+    ],
+  },
+
+  calc: {
+    eyebrow: 'IMPACT ESTIMATOR',
+    title: 'Estimate what smart software & automation gives back.',
+    teamLabel: 'People doing repetitive digital work',
+    hoursLabel: 'Hours saved per person / week',
+    hoursBack: 'Hours back a year',
+    valueYear: 'Estimated value / year',
+    delivery: 'Typical first release',
+    weeks: (n) => `${n} weeks`,
+    phaseBuild: 'Design & Build',
+    phaseLive: 'Live & Saving',
+    footnote: 'Indicative calculation based on 46 working weeks/year and €55/hr average operational cost.',
+  },
 };

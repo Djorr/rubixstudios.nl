@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Github, Globe, Linkedin, ArrowUpRight, Quote, Sparkles } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import ScrollRevealText from '@/components/ScrollRevealText';
 import SpotlightCard from '@/components/SpotlightCard';
 import Tilt from '@/components/Tilt';
 import FounderModal from '@/components/FounderModal';
@@ -20,28 +21,35 @@ export default function Founder() {
   const orbY2 = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 70, reduced ? 0 : -70]);
 
   return (
-    <section ref={sectionRef} id="founder" className="relative py-24 sm:py-32 bg-[#0A0A12]/88 border-y border-white/5 overflow-hidden scroll-mt-20">
-      <motion.div style={{ y: orbY1 }} className="absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-[#1E90FF]/14 blur-[140px]" aria-hidden="true" />
-      <motion.div style={{ y: orbY2 }} className="absolute -left-40 bottom-10 h-[28rem] w-[28rem] rounded-full bg-[#FF0055]/14 blur-[140px]" aria-hidden="true" />
+    <section ref={sectionRef} id="founder" className="relative py-28 sm:py-36 bg-[#080910] border-b border-dashed border-white/[0.08] overflow-hidden scroll-mt-20">
+      <motion.div style={{ y: orbY1 }} className="pointer-events-none absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full bg-[#1E90FF]/8 blur-[150px]" aria-hidden="true" />
+      <motion.div style={{ y: orbY2 }} className="pointer-events-none absolute -left-40 bottom-10 h-[26rem] w-[26rem] rounded-full bg-[#FF0055]/7 blur-[150px]" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-3xl mb-14">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#1E90FF]">{f.eyebrow}</span>
-          <h2 className="mt-3 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="max-w-3xl mb-16">
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">{f.eyebrow}</span>
+          <h2 className="mt-4 font-display font-semibold text-3xl sm:text-5xl lg:text-[3.25rem] text-white leading-[1.08] tracking-tight">
             {f.titleBefore}
-            <span className="text-gradient-rubix">{f.titleGradient}</span>
+            <span className="text-white/40">{f.titleGradient}</span>
           </h2>
-          {f.bio.map((para) => (
-            <p key={para.slice(0, 24)} className="mt-5 text-white/65 text-lg leading-relaxed">{para}</p>
+          {f.bio[0] && (
+            <ScrollRevealText
+              as="p"
+              text={f.bio[0]}
+              className="mt-6 text-lg sm:text-xl text-white/85 leading-relaxed font-display font-normal"
+            />
+          )}
+          {f.bio.slice(1).map((para) => (
+            <p key={para.slice(0, 24)} className="mt-4 text-white/55 text-base leading-relaxed">{para}</p>
           ))}
         </div>
 
-        {/* Three interactive founder cards */}
+        {/* Three interactive founder cards — calm matte glass with subtle accent hairline */}
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {FOUNDERS.map((person, idx) => {
             const copy = f.members[person.key];
             return (
-              <Tilt key={person.key} max={4} className="h-full">
+              <Tilt key={person.key} max={3} className="h-full">
                 <motion.article
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -50,16 +58,11 @@ export default function Founder() {
                   onClick={() => setSelectedKey(person.key)}
                   className="relative group flex flex-col h-full cursor-pointer"
                 >
-                  <div
-                    className="absolute -inset-1.5 rounded-[1.85rem] opacity-30 group-hover:opacity-65 blur-xl transition-opacity duration-500"
-                    style={{ background: `linear-gradient(135deg, ${person.accent}, #1E90FF 55%, #FFD600)` }}
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="relative flex flex-col flex-1 rounded-[1.75rem] p-[1.5px] transition-transform duration-300 group-hover:-translate-y-1"
-                    style={{ background: `linear-gradient(145deg, ${person.accent}cc, rgba(255,255,255,0.14) 55%, rgba(30,144,255,0.45))` }}
-                  >
-                    <SpotlightCard color={person.accent} className="shine-sweep flex flex-col flex-1 rounded-[calc(1.75rem-1.5px)] bg-[#0C0C16] p-5 sm:p-6">
+                  <div className="relative flex flex-col flex-1 rounded-[1.75rem] transition-transform duration-300 group-hover:-translate-y-1">
+                    <SpotlightCard
+                      color={person.accent}
+                      className="flex flex-col flex-1 rounded-[1.75rem] bg-[#0D0E17]/95 p-5 sm:p-6 metal-rim hover:border-white/20 transition-colors"
+                    >
                       {/* Clickable portrait with hover spotlight badge */}
                       <button
                         type="button"

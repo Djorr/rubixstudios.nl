@@ -70,27 +70,26 @@ export default function Services() {
         </motion.div>
 
         <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-start">
-          {/* The sticky 3D Rubik's cube with orbital neon halo that reacts to both scroll & hover */}
+          {/* The sticky 3D Rubik's cube framed by a quiet architectural reticle */}
           <div className="hidden lg:block sticky top-28" aria-hidden="true">
-            <div className="relative mx-auto aspect-square w-full max-w-[460px] flex items-center justify-center">
+            <div className="relative mx-auto aspect-square w-full max-w-[440px] flex items-center justify-center">
               <div
-                className="absolute inset-[14%] rounded-full blur-[95px] opacity-50 transition-colors duration-700"
+                className="absolute inset-[18%] rounded-full blur-[95px] opacity-25 transition-colors duration-700"
                 style={{ background: active.color }}
               />
-              <div className="orbit-ring absolute inset-[12%] rounded-full p-[1.5px] opacity-40">
-                <div className="h-full w-full rounded-full bg-[#0A0A12]/90" />
-              </div>
+              <div className="absolute inset-[10%] rounded-full border border-dashed border-white/[0.11]" />
+              <div className="absolute inset-[20%] rounded-full border border-white/[0.06]" />
               <Cube3D mode="faces" face={active.face} className="absolute inset-0 z-10" />
             </div>
             <div className="-mt-2 text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1">
-                <span className="h-2 w-2 rounded-full transition-colors duration-500" style={{ background: active.color, boxShadow: `0 0 12px ${active.color}` }} />
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] transition-colors duration-500" style={{ color: active.color }}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1">
+                <span className="h-2 w-2 rounded-full transition-colors duration-500" style={{ background: active.color }} />
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/75">
                   {s.items[active.key].tag}
                 </span>
               </div>
-              <div className="mt-2 font-display font-extrabold text-2xl text-white">{s.items[active.key].title}</div>
-              <p className="mt-1.5 font-mono-tech text-xs text-white/50">{s.hint}</p>
+              <div className="mt-2 font-display font-bold text-2xl text-white">{s.items[active.key].title}</div>
+              <p className="mt-1.5 font-mono-tech text-xs text-white/45">{s.hint}</p>
             </div>
           </div>
 
@@ -122,17 +121,17 @@ export default function Services() {
                   onFocus={() => setActiveKey(e.key)}
                   className="h-full"
                 >
-                  <Tilt max={5} className="h-full">
+                  <Tilt max={3} className="h-full">
                     <SpotlightCard
                       color={e.color}
                       className={cn(
-                        'group h-full rounded-3xl card-dark shine-sweep p-6 sm:p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1',
-                        !isActive && 'hover:border-white/25'
+                        'group h-full rounded-3xl card-dark p-6 sm:p-7 transition-[transform,border-color] duration-300 hover:-translate-y-0.5',
+                        !isActive && 'hover:border-white/20'
                       )}
-                      style={isActive ? { borderColor: `${e.color}aa`, boxShadow: `0 12px 42px -16px ${e.color}66` } : undefined}
+                      style={isActive ? { borderColor: `${e.color}66` } : undefined}
                     >
                       <div
-                        className={cn('pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl transition-opacity duration-500', isActive ? 'opacity-45' : 'opacity-15 group-hover:opacity-45')}
+                        className={cn('pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full blur-3xl transition-opacity duration-500', isActive ? 'opacity-20' : 'opacity-0 group-hover:opacity-20')}
                         style={{ background: e.color }}
                         aria-hidden="true"
                       />
