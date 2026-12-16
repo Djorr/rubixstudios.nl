@@ -7,6 +7,35 @@
  */
 
 export const pagesCopyNl = {
+  navMenu: {
+    aboutLabel: 'Over ons',
+    aboutItems: [
+      { label: 'Het Rubik’s Cube verhaal', desc: 'Waarom we zo heten & out-of-the-box denken', href: '/over-ons', color: '#FF0055' },
+      { label: 'Weken i.p.v. maanden', desc: 'Slimmer bouwen zonder onnodige kosten', href: '/#rubix-logica', color: '#00C2A8' },
+      { label: 'De 3 Founders', desc: 'La-Shawn, Thomas Berrens & Jaimy Putter', href: '/#founder', color: '#1E90FF' },
+      { label: 'Hoe wij werken', desc: 'Van idee tot live in vier heldere stappen', href: '/#proces', color: '#FFD600' },
+    ],
+    servicesLabel: 'Expertises',
+    servicesFooter: 'Bekijk alle 6 vlakken in 3D op de homepage',
+    serviceDescs: {
+      branding: 'Logo, huisstijl & 3D motion',
+      websites: 'Snelle React & Next.js sites en webshops',
+      software: 'Maatwerk portalen, SaaS & API-koppelingen',
+      marketing: 'GTM engineering, SEO & lead-pipelines',
+      content: '3D visuals, showreels & AI-campagnes',
+      ai: 'AI-agents, chatbots & autonome workflows',
+    },
+    workLabel: 'Werk',
+    workAll: { label: 'Alle 24 projecten', desc: 'Filter op websites, AI, Discord & games', href: '/work' },
+    workFeaturedTitle: 'Uitgelichte cases',
+    workFeatured: [
+      { label: 'SharkVisuals85mm', desc: 'Website & 4-stappen boekingsflow', href: '/werk/sharkvisuals85mm', color: '#FF5A36' },
+      { label: 'MrEinstein Analytics', desc: 'AI-forecasting & horecadashboard', href: '/werk/mreinstein', color: '#6366F1' },
+      { label: 'AI-bouwplanner', desc: 'Vastgoedplanning & AI-tekeninglezer', href: '/werk/bouwplanner', color: '#F97316' },
+      { label: 'CashVille / VIBE RP', desc: 'Heel Amsterdam in Minecraft + launcher', href: '/werk/crashville', color: '#FF0055' },
+    ],
+  },
+
   cubeLogic: {
     eyebrow: '// DE LOGICA VAN DE RUBIK’S CUBE',
     titleBefore: 'Wist je dat een Rubik’s Cube ',
@@ -301,6 +330,35 @@ export const pagesCopyNl = {
 };
 
 export const pagesCopyEn = {
+  navMenu: {
+    aboutLabel: 'About us',
+    aboutItems: [
+      { label: 'The Rubik’s Cube story', desc: 'Why we’re called Rubix & think out-of-the-box', href: '/over-ons', color: '#FF0055' },
+      { label: 'Weeks, not months', desc: 'Faster delivery without inflated agency costs', href: '/#rubix-logica', color: '#00C2A8' },
+      { label: 'The 3 Founders', desc: 'La-Shawn, Thomas Berrens & Jaimy Putter', href: '/#founder', color: '#1E90FF' },
+      { label: 'How we work', desc: 'From idea to live in four clear steps', href: '/#proces', color: '#FFD600' },
+    ],
+    servicesLabel: 'Expertises',
+    servicesFooter: 'Explore all 6 faces in 3D on the homepage',
+    serviceDescs: {
+      branding: 'Logos, visual identity & 3D motion',
+      websites: 'Fast React & Next.js sites and webshops',
+      software: 'Custom portals, SaaS & API integrations',
+      marketing: 'GTM engineering, SEO & lead pipelines',
+      content: '3D visuals, showreels & AI campaigns',
+      ai: 'AI agents, chatbots & autonomous workflows',
+    },
+    workLabel: 'Work',
+    workAll: { label: 'All 24 projects', desc: 'Filter by websites, AI, Discord & games', href: '/work' },
+    workFeaturedTitle: 'Featured cases',
+    workFeatured: [
+      { label: 'SharkVisuals85mm', desc: 'Website & 4-step booking flow', href: '/werk/sharkvisuals85mm', color: '#FF5A36' },
+      { label: 'MrEinstein Analytics', desc: 'AI forecasting & hospitality dashboard', href: '/werk/mreinstein', color: '#6366F1' },
+      { label: 'AI construction planner', desc: 'Real-estate Gantt & AI blueprint reader', href: '/werk/bouwplanner', color: '#F97316' },
+      { label: 'CashVille / VIBE RP', desc: 'Full Amsterdam in Minecraft + launcher', href: '/werk/crashville', color: '#FF0055' },
+    ],
+  },
+
   cubeLogic: {
     eyebrow: '// THE LOGIC OF THE RUBIK’S CUBE',
     titleBefore: 'Did you know a Rubik’s Cube ',
