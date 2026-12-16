@@ -186,7 +186,7 @@ export const nl = {
     titleBefore: 'Niet praten, ',
     titleGradient: 'laten zien.',
     lead: (projects, images) =>
-      `${projects} projecten en ${images} echte screenshots uit onze websites, dashboards, Discord en games — getoond met test- en voorbeelddata. Klik op een project om alles te zien.`,
+      `${projects} projecten en ${images} echte screenshots uit onze websites, dashboards, Discord en games, getoond met test- en voorbeelddata. Klik op een project om alles te zien.`,
     allTitleBefore: 'Al het werk, ',
     allTitleGradient: 'tot in detail.',
     allMoreTitle: 'Alle projecten',
@@ -226,14 +226,14 @@ export const nl = {
     modalFocusTitle: 'Eigen focus binnen het team',
     modalHobbiesTitle: 'Buiten het scherm & hobby’s',
     modalStatus: 'Continu contact · Altijd up-to-date',
-    modalTeamBond: 'We doen allemaal van alles maar ieder heeft zijn eigen taak — altijd in sync, continu contact en elk jaar samen op pad voor activiteiten.',
+    modalTeamBond: 'We doen allemaal van alles maar ieder heeft zijn eigen taak: altijd in sync, continu contact en elk jaar samen op pad voor activiteiten.',
     members: {
       'la-shawn': {
         role: 'Oprichter · AI & GTM Engineering',
         knownAs: 'Oprichter sinds 2017 · Djorr',
         bio: 'Startte Rubix Studios in 2017. Bouwt full-stack webapps, AI-automatiseringen, GTM-systemen, Discord-platformen en complete Minecraft-ecosystemen van eerste idee tot live.',
-        story: 'La‑Shawn (Djorr) is het type bouwer dat niet stopt voordat een wild idee echt draait. Sinds 2017 schakelt hij razendsnel tussen AI-agents, GTM-automatisering, webplatformen en community-games. Binnen het team pakt hij alles op van concept tot lancering — en zodra de laptop dichtgaat is hij altijd in voor een goede activiteit.',
-        motto: '“Geen eindeloos gepraat — vandaag een idee, morgen iets wat je kunt testen.”',
+        story: 'La‑Shawn (Djorr) is het type bouwer dat niet stopt voordat een wild idee echt draait. Sinds 2017 schakelt hij razendsnel tussen AI-agents, GTM-automatisering, webplatformen en community-games. Binnen het team pakt hij alles op van concept tot lancering, en zodra de laptop dichtgaat is hij altijd in voor een goede activiteit.',
+        motto: '“Geen eindeloos gepraat: vandaag een idee, morgen iets wat je kunt testen.”',
         tags: ['GTM', 'AI Engineering', 'Full-stack Web', 'Discord & Games'],
         focus: [
           'AI-agents, chatbots en slimme GTM-automatiseringen voor bedrijven',
@@ -270,7 +270,7 @@ export const nl = {
         role: 'Medeoprichter & Systems Engineer',
         knownAs: 'Medeoprichter sinds 2020 · Spraxs',
         bio: 'Studeert Computer Science aan de UvA en bouwt al sinds zijn twaalfde aan systemen, games en webapps. Sterk in architectuur, distributed systems, Python, C, Java en Three.js.',
-        story: 'Jaimy (Spraxs) is medeoprichter sinds 2020 en zit al sinds zijn twaalfde onder de motorkap van techniek — vroeger onder het podium kijken hoe alle kabels liepen, nu met Computer Science aan de UvA, eigen servers en distributed systems. Buiten de code zoekt hij de actie op: hardlopen, fitness, wakeboarden, freerunning en samen activiteiten doen.',
+        story: 'Jaimy (Spraxs) is medeoprichter sinds 2020 en zit al sinds zijn twaalfde onder de motorkap van techniek. Vroeger onder het podium kijken hoe alle kabels liepen, nu met Computer Science aan de UvA, eigen servers en distributed systems. Buiten de code zoekt hij de actie op: hardlopen, fitness, wakeboarden, freerunning en samen activiteiten doen.',
         motto: '“Als ik iets in mijn hoofd heb, stop ik niet voordat het tot in de puntjes werkt.”',
         tags: ['Systems & Architectuur', 'Web & Three.js', 'Python / C / Java', 'Games & Infra'],
         focus: [
@@ -280,7 +280,7 @@ export const nl = {
         ],
         hobbies: [
           { icon: 'footprints', title: 'Hardlopen & freerunning', desc: 'Vindt het heerlijk om te rennen, te trainen en fysiek grenzen te verleggen.' },
-          { icon: 'waves', title: 'Wakeboarden & activiteiten', desc: 'Altijd in voor actie — op het water, in de gym of op pad met het team.' },
+          { icon: 'waves', title: 'Wakeboarden & activiteiten', desc: 'Altijd in voor actie: op het water, in de gym of op pad met het team.' },
           { icon: 'cpu', title: 'Hardware & eigen servers', desc: 'Knutselt graag met Raspberry Pi’s, thuisservers en nieuwe technologie.' },
           { icon: 'gamepad', title: 'Gamen & projecten bouwen', desc: 'Wisselt graag tussen games, 3D-projecten en uitdagende code-experimenten.' },
         ],
@@ -292,7 +292,7 @@ export const nl = {
       'Of het nu gaat om een slim B2B-platform, een AI-agent, een webshop of een compleet game-ecosysteem: als het nog niet bestaat, bouwen we het samen.',
       'Jij brengt het idee. Ons team maakt het mogelijk.',
     ],
-    quoteBy: 'La‑Shawn, Thomas & Jaimy — het oprichtersteam van Rubix Studios',
+    quoteBy: 'La‑Shawn, Thomas & Jaimy · het oprichtersteam van Rubix Studios',
     facts: [
       { value: '2017', label: 'Eerste commit' },
       { value: '3', label: 'Oprichters' },
@@ -467,7 +467,7 @@ export const nl = {
         color: '#FFD600',
         tag: 'VLAK 03 · SOFTWARE & SAAS',
         title: 'Maatwerk dashboards en tools precies op maat gebouwd.',
-        desc: 'Klantportalen, planningsapps, CRM-pipelines en realtime analytics-platforms — schoon gebouwd zonder logge standaardpakketten.',
+        desc: 'Klantportalen, planningsapps, CRM-pipelines en realtime analytics-platforms, schoon gebouwd zonder logge standaardpakketten.',
         pills: ['Klantportalen', 'Maatwerk SaaS', 'API & Data'],
         previewTitle: 'Engineering Stack · Actief',
         previewStats: [

@@ -186,7 +186,7 @@ export const en = {
     titleBefore: 'Less talk, ',
     titleGradient: 'more proof.',
     lead: (projects, images) =>
-      `${projects} projects and ${images} real screenshots from our websites, dashboards, Discord and games — shown with test and sample data. Click a project to see everything.`,
+      `${projects} projects and ${images} real screenshots from our websites, dashboards, Discord and games, shown with test and sample data. Click a project to see everything.`,
     allTitleBefore: 'All the work, ',
     allTitleGradient: 'in detail.',
     allMoreTitle: 'All projects',
@@ -226,14 +226,14 @@ export const en = {
     modalFocusTitle: 'Core focus on the team',
     modalHobbiesTitle: 'Outside the code & hobbies',
     modalStatus: 'Always in sync · Continuous contact',
-    modalTeamBond: 'We all pitch in across everything while each owning our lane — continuous contact, always up-to-date and getting together every year for team activities.',
+    modalTeamBond: 'We all pitch in across everything while each owning our lane: continuous contact, always up-to-date and getting together every year for team activities.',
     members: {
       'la-shawn': {
         role: 'Founder · AI & GTM Engineering',
         knownAs: 'Founder since 2017 · Djorr',
         bio: 'Started Rubix Studios in 2017. Builds full-stack web apps, AI automations, GTM systems, Discord platforms and complete Minecraft ecosystems from first idea to live.',
-        story: 'La‑Shawn (Djorr) is the kind of builder who does not stop until a wild idea actually runs. Since 2017 he has moved fast across AI agents, GTM automation, web platforms and large-scale community games. Inside the team he jumps in from concept to launch — and once the laptop closes, he is always down for an activity.',
-        motto: '“Less endless talk — an idea today, something clickable tomorrow.”',
+        story: 'La‑Shawn (Djorr) is the kind of builder who does not stop until a wild idea actually runs. Since 2017 he has moved fast across AI agents, GTM automation, web platforms and large-scale community games. Inside the team he jumps in from concept to launch, and once the laptop closes, he is always down for an activity.',
+        motto: '“Less endless talk: an idea today, something clickable tomorrow.”',
         tags: ['GTM', 'AI Engineering', 'Full-stack Web', 'Discord & Games'],
         focus: [
           'AI agents, chatbots and smart GTM automations for businesses',
@@ -252,7 +252,7 @@ export const en = {
         knownAs: 'Co-founder since 2020',
         bio: 'Builds B2B SaaS products, GTM engines, scalable web platforms and data visualisations. Combines full-stack engineering with experience in security and Three.js.',
         story: 'Thomas has been a co-founder of Rubix Studios since 2020 and lives and breathes B2B SaaS and GTM. He pairs sharp product architecture with full-stack engineering, data and a security background. Outside of shipping code, Thomas is a huge foodie who loves good restaurants and active outings.',
-        motto: '“Good software should not just work — it should drive real growth.”',
+        motto: '“Good software should not just work, it should drive real growth.”',
         tags: ['GTM', 'B2B SaaS', 'Full-stack & Data', 'Security & Three.js'],
         focus: [
           'B2B SaaS architecture and signal-based GTM systems',
@@ -261,7 +261,7 @@ export const en = {
         ],
         hobbies: [
           { icon: 'utensils', title: 'Loves good food', desc: 'Big foodie who enjoys great restaurants, discovering new spots and good dinners.' },
-          { icon: 'compass', title: 'Activities & going out', desc: 'Loves staying active and heading out for fun activities — rarely sitting still.' },
+          { icon: 'compass', title: 'Activities & going out', desc: 'Loves staying active and heading out for fun activities, rarely sitting still.' },
           { icon: 'rocket', title: 'B2B SaaS & GTM', desc: 'Enjoys building products that connect sales, marketing and live data.' },
           { icon: 'cpu', title: 'Data, 3D & security', desc: 'Equally at home in data visualisations, Three.js and security work.' },
         ],
@@ -270,7 +270,7 @@ export const en = {
         role: 'Co-founder & Systems Engineer',
         knownAs: 'Co-founder since 2020 · Spraxs',
         bio: 'Studies Computer Science at the University of Amsterdam and has been building systems, games and web apps since age 12. Strong in architecture, distributed systems, Python, C, Java and Three.js.',
-        story: 'Jaimy (Spraxs) has been a co-founder since 2020 and has been looking under the hood of tech since age 12 — from tracing stage cables as a kid to studying Computer Science at UvA and building distributed systems and custom servers. Outside the screen he stays moving: running, fitness, wakeboarding, freerunning and team activities.',
+        story: 'Jaimy (Spraxs) has been a co-founder since 2020 and has been looking under the hood of tech since age 12: from tracing stage cables as a kid to studying Computer Science at UvA and building distributed systems and custom servers. Outside the screen he stays moving: running, fitness, wakeboarding, freerunning and team activities.',
         motto: '“Once I set my mind on building something, I don’t stop until it’s dialled in.”',
         tags: ['Systems & Architecture', 'Web & Three.js', 'Python / C / Java', 'Games & Infra'],
         focus: [
@@ -280,7 +280,7 @@ export const en = {
         ],
         hobbies: [
           { icon: 'footprints', title: 'Running & freerunning', desc: 'Loves going for runs, hitting the gym and pushing physical limits with freerunning.' },
-          { icon: 'waves', title: 'Wakeboarding & activities', desc: 'Always up for action — out on the water, training or doing activities with the team.' },
+          { icon: 'waves', title: 'Wakeboarding & activities', desc: 'Always up for action: out on the water, training or doing activities with the team.' },
           { icon: 'cpu', title: 'Hardware & home servers', desc: 'Loves tinkering with Raspberry Pis, self-hosted servers and real hardware.' },
           { icon: 'gamepad', title: 'Gaming & side builds', desc: 'Enjoys switching between gaming, 3D experiments and tough engineering challenges.' },
         ],
@@ -292,7 +292,7 @@ export const en = {
       'Whether it is a B2B platform, an AI agent, a webshop or a full game ecosystem: if it does not exist yet, we build it together.',
       'You bring the idea. Our team makes it possible.',
     ],
-    quoteBy: 'La‑Shawn, Thomas & Jaimy — founding team of Rubix Studios',
+    quoteBy: 'La‑Shawn, Thomas & Jaimy · founding team of Rubix Studios',
     facts: [
       { value: '2017', label: 'First commit' },
       { value: '3', label: 'Founders' },
@@ -467,7 +467,7 @@ export const en = {
         color: '#FFD600',
         tag: 'FACE 03 · SOFTWARE & SAAS',
         title: 'Custom dashboards and tools shaped around your team.',
-        desc: 'Client portals, planning apps, CRM pipelines and real-time analytics platforms built cleanly from scratch — zero bloated off-the-shelf templates.',
+        desc: 'Client portals, planning apps, CRM pipelines and real-time analytics platforms built cleanly from scratch, with zero bloated off-the-shelf templates.',
         pills: ['Client Portals', 'Custom SaaS', 'API & Data'],
         previewTitle: 'Engineering Stack · Active',
         previewStats: [

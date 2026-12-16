@@ -107,7 +107,7 @@ export default function Founder() {
                               href={person.linkedin}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${person.realName} — ${f.linkedin}`}
+                              aria-label={`${person.realName} (${f.linkedin})`}
                               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-[#0A66C2] hover:border-transparent transition-colors"
                             >
                               <Linkedin size={16} aria-hidden="true" />
@@ -118,7 +118,7 @@ export default function Founder() {
                               href={person.github}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${person.realName} — ${f.github}`}
+                              aria-label={`${person.realName} (${f.github})`}
                               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white hover:text-[#07070D] transition-colors"
                             >
                               <Github size={16} aria-hidden="true" />
@@ -129,7 +129,7 @@ export default function Founder() {
                               href={person.website}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${person.realName} — ${f.website}`}
+                              aria-label={`${person.realName} (${f.website})`}
                               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-[#FFD600] hover:text-[#07070D] hover:border-transparent transition-colors"
                             >
                               <Globe size={16} aria-hidden="true" />
