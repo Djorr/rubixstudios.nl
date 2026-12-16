@@ -6,8 +6,8 @@ import ProjectModal from '@/components/ProjectModal';
 import { useI18n } from '@/lib/i18n';
 import { PROJECTS, pick } from '@/lib/work';
 
-const ROW_ONE_KEYS = ['sharkvisuals85mm', 'mreinstein', 'bouwplanner', 'daybreak', 'leadstorm'];
-const ROW_TWO_KEYS = ['crashville', 'iumo', 'rebuild', 'drivin2solutions', 'bioverse'];
+const ROW_ONE_KEYS = ['jentetheplug', 'sharkvisuals85mm', 'mreinstein', 'bouwplanner', 'daybreak'];
+const ROW_TWO_KEYS = ['crashville', 'leadstorm', 'iumo', 'rebuild', 'drivin2solutions'];
 
 function selectProjects(keys) {
   return keys

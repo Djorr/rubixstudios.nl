@@ -433,7 +433,7 @@ export const nl = {
     chapters: [
       {
         key: 'brand',
-        face: 0,
+        face: 4,
         color: '#FF0055',
         tag: 'VLAK 01 · MERK & MOTION',
         title: 'Identiteiten die binnen drie seconden blijven hangen.',
@@ -448,7 +448,7 @@ export const nl = {
       },
       {
         key: 'web',
-        face: 1,
+        face: 0,
         color: '#1E90FF',
         tag: 'VLAK 02 · WEB & PLATFORMS',
         title: 'Razendsnelle websites en platforms die voor je werken.',
@@ -478,7 +478,7 @@ export const nl = {
       },
       {
         key: 'ai',
-        face: 3,
+        face: 5,
         color: '#00C2A8',
         tag: 'VLAK 04 · AI-AGENTS & GTM',
         title: 'Praktische AI-workflows die geruisloos door blijven draaien.',

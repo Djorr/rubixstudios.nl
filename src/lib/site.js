@@ -28,23 +28,23 @@ export const NAV_LINKS = [
   { key: 'contact', href: '/#contact' },
 ];
 
-/** Dedicated /diensten/:slug metadata linking each expertise to its 3D cube face & portfolio cases. */
+/** Dedicated /diensten/:slug metadata linking each expertise to its exact 3D cube face & portfolio cases. */
 export const SERVICE_PAGES = [
   {
     slug: 'branding',
     expertiseKey: 'branding',
     contactKey: 'Branding',
-    face: 0,
+    face: 4,
     color: '#FF0055',
-    projectKeys: ['sharkvisuals85mm', 'rebuild', 'crashville'],
+    projectKeys: ['jentetheplug', 'sharkvisuals85mm', 'rebuild'],
   },
   {
     slug: 'websites',
     expertiseKey: 'web',
     contactKey: 'Website',
-    face: 1,
+    face: 0,
     color: '#1E90FF',
-    projectKeys: ['sharkvisuals85mm', 'rebuild', 'drivin2solutions', 'angel-makelaar'],
+    projectKeys: ['jentetheplug', 'sharkvisuals85mm', 'rebuild', 'drivin2solutions'],
   },
   {
     slug: 'software',
@@ -58,7 +58,7 @@ export const SERVICE_PAGES = [
     slug: 'marketing',
     expertiseKey: 'marketing',
     contactKey: 'Online marketing',
-    face: 4,
+    face: 1,
     color: '#FF8A00',
     projectKeys: ['leadstorm', 'rebuild', 'angel-makelaar'],
   },
@@ -66,15 +66,15 @@ export const SERVICE_PAGES = [
     slug: 'content',
     expertiseKey: 'content',
     contactKey: 'Content creation',
-    face: 5,
+    face: 3,
     color: '#A855F7',
-    projectKeys: ['sharkvisuals85mm', 'crashville', 'yt-builds'],
+    projectKeys: ['jentetheplug', 'sharkvisuals85mm', 'crashville'],
   },
   {
     slug: 'ai',
     expertiseKey: 'ai',
     contactKey: 'AI agent',
-    face: 3,
+    face: 5,
     color: '#00C2A8',
     projectKeys: ['mreinstein', 'bouwplanner', 'rebuild', 'daybreak'],
   },

@@ -433,7 +433,7 @@ export const en = {
     chapters: [
       {
         key: 'brand',
-        face: 0,
+        face: 4,
         color: '#FF0055',
         tag: 'FACE 01 · BRAND & MOTION',
         title: 'Identities people remember in three seconds.',
@@ -448,7 +448,7 @@ export const en = {
       },
       {
         key: 'web',
-        face: 1,
+        face: 0,
         color: '#1E90FF',
         tag: 'FACE 02 · WEB & PLATFORMS',
         title: 'Fast websites and platforms that quietly convert.',
@@ -478,7 +478,7 @@ export const en = {
       },
       {
         key: 'ai',
-        face: 3,
+        face: 5,
         color: '#00C2A8',
         tag: 'FACE 04 · AI AGENTS & GTM',
         title: 'Practical AI workflows running silently in the background.',

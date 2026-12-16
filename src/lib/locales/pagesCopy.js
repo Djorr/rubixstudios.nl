@@ -26,13 +26,13 @@ export const pagesCopyNl = {
       ai: 'AI-agents, chatbots & autonome workflows',
     },
     workLabel: 'Werk',
-    workAll: { label: 'Alle 24 projecten', desc: 'Filter op websites, AI, Discord & games', href: '/work' },
+    workAll: { label: 'Alle 25 projecten', desc: 'Filter op websites, Shopify, AI, Discord & games', href: '/work' },
     workFeaturedTitle: 'Uitgelichte cases',
     workFeatured: [
+      { label: 'Jente The Plug', desc: 'Maatwerk Shopify OS 2.0 store design', href: '/werk/jentetheplug', color: '#FF4A1C' },
       { label: 'SharkVisuals85mm', desc: 'Website & 4-stappen boekingsflow', href: '/werk/sharkvisuals85mm', color: '#FF5A36' },
       { label: 'MrEinstein Analytics', desc: 'AI-forecasting & horecadashboard', href: '/werk/mreinstein', color: '#6366F1' },
       { label: 'AI-bouwplanner', desc: 'Vastgoedplanning & AI-tekeninglezer', href: '/werk/bouwplanner', color: '#F97316' },
-      { label: 'CashVille / VIBE RP', desc: 'Heel Amsterdam in Minecraft + launcher', href: '/werk/crashville', color: '#FF0055' },
     ],
   },
 
@@ -349,13 +349,13 @@ export const pagesCopyEn = {
       ai: 'AI agents, chatbots & autonomous workflows',
     },
     workLabel: 'Work',
-    workAll: { label: 'All 24 projects', desc: 'Filter by websites, AI, Discord & games', href: '/work' },
+    workAll: { label: 'All 25 projects', desc: 'Filter by websites, Shopify, AI, Discord & games', href: '/work' },
     workFeaturedTitle: 'Featured cases',
     workFeatured: [
+      { label: 'Jente The Plug', desc: 'Custom Shopify OS 2.0 store design', href: '/werk/jentetheplug', color: '#FF4A1C' },
       { label: 'SharkVisuals85mm', desc: 'Website & 4-step booking flow', href: '/werk/sharkvisuals85mm', color: '#FF5A36' },
       { label: 'MrEinstein Analytics', desc: 'AI forecasting & hospitality dashboard', href: '/werk/mreinstein', color: '#6366F1' },
       { label: 'AI construction planner', desc: 'Real-estate Gantt & AI blueprint reader', href: '/werk/bouwplanner', color: '#F97316' },
-      { label: 'CashVille / VIBE RP', desc: 'Full Amsterdam in Minecraft + launcher', href: '/werk/crashville', color: '#FF0055' },
     ],
   },
 

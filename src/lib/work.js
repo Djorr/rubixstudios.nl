@@ -914,6 +914,46 @@ export const PROJECTS = [
       img('ruyazo', 'site-usecases', 'Waar je het voor gebruikt', 'What it is for'),
     ],
   },
+  {
+    key: 'jentetheplug',
+    commits: 64,
+    title: 'Jente The Plug',
+    category: 'web',
+    tag: { nl: 'Shopify store design · maatwerk theme', en: 'Shopify store design · custom theme' },
+    period: '2026',
+    color: '#FF4A1C',
+    summary: {
+      nl: 'Een volledig op maat gebouwd Shopify OS 2.0 theme voor private & luxury shopping (Jente The Plug). Van een uitgesproken dark-luxury editorial hero en merk-marquee tot live drops, een 4-koloms client delivery wall, persoonlijke Plug Service aanvraagflow en maatwerk productpagina met doorgestreepte maten. Volledig drietalig (NL, EN, DE); productkaarten en formulieren hier tonen testdata.',
+      en: 'A fully custom-built Shopify OS 2.0 theme for private & luxury shopping (Jente The Plug). Features a bold dark-luxury editorial hero, brand marquee, live stock drops, a 4-column client delivery wall, a personal Plug Service request workflow and custom product pages with strikethrough size availability. Fully trilingual (NL, EN, DE); product cards and forms shown here use test data.',
+    },
+    highlights: {
+      nl: [
+        '100% maatwerk Shopify OS 2.0 theme met 28 modulaire Liquid-secties en eigen theme.css/theme.js',
+        'Uitgesproken dark-luxury & warm cream contrast met Unbounded display-typografie en signatuur oranje accent (#FF4A1C)',
+        'Plug Service sourcing-flow: 3 stappen plus aanvraagformulier voor uitverkochte of high-demand items',
+        'Custom productpagina met fotogalerij, interactieve maatkiezer, doorgestreepte maten en directe "Regel mijn maat"-knop',
+        '4-koloms client delivery wall met eigen Plugged-stempel en directe Instagram-koppeling',
+        'Volledig drietalig ingericht (Nederlands, Engels en Duits) met aanpasbare secties in de Shopify Editor',
+      ],
+      en: [
+        '100% custom Shopify OS 2.0 theme with 28 modular Liquid sections and bespoke theme.css/theme.js',
+        'Distinctive dark-luxury and warm cream contrast pairing Unbounded display type with signature vermilion accent (#FF4A1C)',
+        'Plug Service sourcing flow: 3 steps plus custom request form for sold-out and high-demand pieces',
+        'Custom product template with gallery, interactive size matrix, strikethrough out-of-stock sizes and "Source my size" CTA',
+        '4-column client delivery wall with custom Plugged stamp and direct Instagram post links',
+        'Fully trilingual (Dutch, English and German) with full Shopify Theme Editor customization',
+      ],
+    },
+    stack: ['Shopify OS 2.0', 'Liquid', 'CSS3', 'JavaScript', 'NL / EN / DE', 'E-commerce'],
+    images: [
+      img('jentetheplug', 'home', 'Homepage: editorial dark-luxury hero, aankondigingsbalk en Plugged-stempel', 'Homepage: editorial dark-luxury hero, announcement bar and Plugged stamp'),
+      img('jentetheplug', 'voorraad', 'Nu op voorraad: licht productgrid met 24H- en voorraadbadges (testdata)', 'In stock now: light product grid with 24H and availability badges (test data)'),
+      img('jentetheplug', 'drop', 'Featured Drop sectie voor exclusieve releases', 'Featured Drop spotlight section for exclusive releases'),
+      img('jentetheplug', 'clients', 'Client delivery wall met Plugged-stempel en directe Instagram-links', 'Client delivery wall with Plugged stamp and direct Instagram links'),
+      img('jentetheplug', 'plug-service', 'Plug Service pagina: 3-stappen sourcingproces en aanvraagformulier (testdata)', 'Plug Service page: 3-step sourcing process and request form (test data)'),
+      img('jentetheplug', 'product', 'Maatwerk Shopify productpagina met maatkiezer en Regel mijn maat-flow (testdata)', 'Custom Shopify product page with size selector and Source my size flow (test data)'),
+    ],
+  },
 ];
 
 const CATEGORY_ORDER = ['web', 'software', 'discord', 'minecraft'];
@@ -924,4 +964,4 @@ export const BY_COMMITS = [...PROJECTS].sort(
 );
 
 /** The landing page shows these, in this order; the rest lives on /work. */
-export const LANDING_KEYS = ['mreinstein', 'rebuild', 'sharkvisuals85mm', 'bouwplanner', 'leadstorm', 'daybreak', 'iumo', 'angel-makelaar', 'crashville'];
+export const LANDING_KEYS = ['mreinstein', 'jentetheplug', 'sharkvisuals85mm', 'rebuild', 'bouwplanner', 'leadstorm', 'daybreak', 'iumo', 'crashville'];
