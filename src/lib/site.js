@@ -204,14 +204,14 @@ export const PARTNERS = [
  */
 export const TESTIMONIALS = [
   {
-    key: 'bugss',
-    name: 'Bugss',
-    role: { nl: 'Eigenaar van CashVille', en: 'Owner of CashVille' },
-    logo: '/partners/cashville.webp',
+    key: 'sharkvisuals85mm',
+    name: 'Rabbi',
+    role: { nl: 'Eigenaar van SharkVisuals85mm', en: 'Owner of SharkVisuals85mm' },
+    logo: null,
     approved: true,
     quote: {
-      en: 'We came to Rubix Studios with an idea, and within three days there was already something standing. It looked so good I couldn’t believe my eyes. The team built all of CashVille in two weeks, something I expected to take months, if not years. After all these years of working together they keep getting better. They really know what they’re doing, and we’re incredibly happy with the team.',
-      nl: 'Ik kwam bij Rubix Studios met een idee en binnen drie dagen stond er al iets. Het zag er zo goed uit dat ik mijn ogen niet kon geloven. Het team heeft heel CashVille in twee weken neergezet, iets waarvan ik dacht dat het maanden, zo niet jaren zou duren. Na al die jaren samenwerken worden ze nog steeds beter. Ze weten echt wat ze doen en we zijn ontzettend blij met het team.',
+      en: 'I had wanted a website for a while where people could look through my work properly and make a booking quickly and easily. Rubix Studios built exactly that for me.',
+      nl: 'Ik wilde al een tijdje een website waar mensen mijn werk beter kunnen bekijken en waar ze makkelijk en snel een boeking kunnen plaatsen. Rubix Studios heeft dat voor me gebouwd.',
     },
   },
   {
