@@ -70,7 +70,7 @@ export const nl = {
       handoff: (titles) => `Uit de AI-analyse: ${titles}.`,
     },
     stats: [
-      { value: '2013', label: 'Samen aan het bouwen sinds' },
+      { value: '2013', label: 'Samen aan het programmeren sinds' },
       { value: '3', label: 'Oprichters in het team' },
       { value: '60K+', label: 'Gebruikers bediend door één bot' },
     ],
@@ -231,8 +231,8 @@ export const nl = {
       'la-shawn': {
         role: 'Oprichter · AI & GTM Engineering',
         knownAs: 'Oprichter · actief sinds 2013 · Djorr',
-        bio: 'Werkt sinds 2013 samen met het team en startte Rubix Studios in 2017. Bouwt full-stack webapps, AI-automatiseringen, GTM-systemen, Discord-platformen en complete Minecraft-ecosystemen van eerste idee tot live.',
-        story: 'La‑Shawn (Djorr) is het type bouwer dat niet stopt voordat een wild idee echt draait. Sinds 2013 schakelt hij razendsnel tussen AI-agents, GTM-automatisering, webplatformen en community-games. Binnen het team pakt hij alles op van concept tot lancering, en zodra de laptop dichtgaat is hij altijd in voor een goede activiteit.',
+        bio: 'Programmeert sinds 2013 samen met het team en startte Rubix Studios in 2017. Bouwt full-stack webapps, AI-automatiseringen, GTM-systemen, Discord-platformen en complete Minecraft-ecosystemen van eerste idee tot live.',
+        story: 'La‑Shawn (Djorr) is het type bouwer dat niet stopt voordat een wild idee echt draait. Hij programmeert sinds 2013 en schakelt tegenwoordig razendsnel tussen AI-agents, GTM-automatisering, webplatformen en community-games. Binnen het team pakt hij alles op van concept tot lancering, en zodra de laptop dichtgaat is hij altijd in voor een goede activiteit.',
         motto: '“Geen eindeloos gepraat: vandaag een idee, morgen iets wat je kunt testen.”',
         tags: ['GTM', 'AI Engineering', 'Full-stack Web', 'Discord & Games'],
         focus: [
@@ -251,7 +251,7 @@ export const nl = {
         role: 'Medeoprichter · GTM & Full-stack',
         knownAs: 'Medeoprichter · actief sinds 2013',
         bio: 'Bouwt B2B SaaS-producten, GTM-engines, schaalbare webplatformen en datavisualisatie. Combineert full-stack engineering met ervaring in security en Three.js.',
-        story: 'Thomas werkt sinds 2013 samen met La‑Shawn en is medeoprichter van Rubix Studios (gestart in 2017, KvK-geregistreerd in 2020). Hij ademt B2B SaaS en GTM. Hij combineert scherpe productarchitectuur met full-stack development, data en een security-achtergrond. Naast het bouwen is Thomas een echte liefhebber van lekker eten en altijd te porren voor activiteiten en eropuit gaan.',
+        story: 'Thomas kent La‑Shawn en programmeert met hem sinds 2013 en is medeoprichter van Rubix Studios (gestart in 2017, KvK-geregistreerd in 2020). Hij ademt B2B SaaS en GTM. Hij combineert scherpe productarchitectuur met full-stack development, data en een security-achtergrond. Naast het bouwen is Thomas een echte liefhebber van lekker eten en altijd te porren voor activiteiten en eropuit gaan.',
         motto: '“Slimme software moet niet alleen werken, maar ook direct groei opleveren.”',
         tags: ['GTM', 'B2B SaaS', 'Full-stack & Data', 'Security & Three.js'],
         focus: [
@@ -270,7 +270,7 @@ export const nl = {
         role: 'Medeoprichter & Systems Engineer',
         knownAs: 'Medeoprichter · actief sinds 2013 · Spraxs',
         bio: 'Studeert Computer Science aan de UvA en bouwt al sinds zijn twaalfde aan systemen, games en webapps. Sterk in architectuur, distributed systems, Python, C, Java en Three.js.',
-        story: 'Jaimy (Spraxs) werkt sinds 2013 samen met La‑Shawn, is medeoprichter van Rubix Studios (gestart in 2017, KvK-geregistreerd in 2020) en zit al sinds zijn twaalfde onder de motorkap van techniek. Vroeger onder het podium kijken hoe alle kabels liepen, nu met Computer Science aan de UvA, eigen servers en distributed systems. Buiten de code zoekt hij de actie op: hardlopen, fitness, wakeboarden, freerunning en samen activiteiten doen.',
+        story: 'Jaimy (Spraxs) kent La‑Shawn en programmeert met hem sinds 2013, is medeoprichter van Rubix Studios (gestart in 2017, KvK-geregistreerd in 2020) en zit al sinds zijn twaalfde onder de motorkap van techniek. Vroeger onder het podium kijken hoe alle kabels liepen, nu met Computer Science aan de UvA, eigen servers en distributed systems. Buiten de code zoekt hij de actie op: hardlopen, fitness, wakeboarden, freerunning en samen activiteiten doen.',
         motto: '“Als ik iets in mijn hoofd heb, stop ik niet voordat het tot in de puntjes werkt.”',
         tags: ['Systems & Architectuur', 'Web & Three.js', 'Python / C / Java', 'Games & Infra'],
         focus: [
@@ -294,7 +294,7 @@ export const nl = {
     ],
     quoteBy: 'La‑Shawn, Thomas & Jaimy · het oprichtersteam van Rubix Studios',
     facts: [
-      { value: '2013', label: 'Samen actief sinds' },
+      { value: '2013', label: 'Samen programmeren sinds' },
       { value: '3', label: 'Oprichters' },
       { value: '275+', label: 'Gezamenlijke repo’s' },
       { value: '10+', label: 'Organisaties' },

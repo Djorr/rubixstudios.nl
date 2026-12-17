@@ -1,7 +1,7 @@
 # Rubix Studios
 
 > Rubix Studios is a Dutch software studio founded by La-Shawn (Djorr), Thomas Berrens and
-> Jaimy Putter. Building together since 2013, started as Rubix Studios in 2017 and registered at the Chamber of Commerce (KvK) in 2020, its expertises are branding, websites and webshops,
+> Jaimy Putter. Programming together since 2013, started as Rubix Studios in 2017 and registered at the Chamber of Commerce (KvK) in 2020, its expertises are branding, websites and webshops,
 > software and automation, online marketing, content creation, and AI and innovation. It also
 > builds Discord bots and Minecraft servers.
 
@@ -11,15 +11,15 @@ suits them; it is confirmed by e-mail. Nothing is paid for on this site.
 
 ## Who
 
-- **La-Shawn, known as Djorr**: founder, AI & GTM engineering and full-stack developer. Active since 2013 (Rubix Studios started in 2017); builds
+- **La-Shawn, known as Djorr**: founder, AI & GTM engineering and full-stack developer. Programming since 2013 (Rubix Studios started in 2017); builds
   full-stack web apps, AI automations, GTM systems, Discord platforms and Minecraft ecosystems.
   LinkedIn: https://www.linkedin.com/in/la-shawn-pufflijk/
   GitHub: https://github.com/djorr
-- **Thomas Berrens**: co-founder, GTM & full-stack developer (working with La-Shawn since 2013, co-founder of Rubix Studios). Builds
+- **Thomas Berrens**: co-founder, GTM & full-stack developer (knows La-Shawn and has programmed with him since 2013, co-founder of Rubix Studios). Builds
   B2B SaaS products, GTM systems, full-stack web platforms, data visualisations, Three.js and security-focused software.
   LinkedIn: https://www.linkedin.com/in/thomas-berrens-4698141a4/
   GitHub: https://github.com/thomasberrens
-- **Jaimy Putter (Spraxs)**: co-founder and systems engineer (working with La-Shawn since 2013, co-founder of Rubix Studios, Computer Science @ UvA). Specialises in
+- **Jaimy Putter (Spraxs)**: co-founder and systems engineer (knows La-Shawn and has programmed with him since 2013, co-founder of Rubix Studios, Computer Science @ UvA). Specialises in
   systems architecture, distributed computing, web apps, Three.js, Python, C, Java and game systems.
   LinkedIn: https://www.linkedin.com/in/jaimy-putter-845659181/
   GitHub: https://github.com/spraxs
