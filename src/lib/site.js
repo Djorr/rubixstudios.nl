@@ -97,7 +97,7 @@ export const FOUNDERS = [
     website: null,
     accent: '#FF0055',
     accentSoft: '#FF4D85',
-    since: 2017,
+    since: 2013,
   },
   {
     key: 'thomas-berrens',
@@ -110,7 +110,7 @@ export const FOUNDERS = [
     website: null,
     accent: '#1E90FF',
     accentSoft: '#60B2FF',
-    since: 2020,
+    since: 2013,
   },
   {
     key: 'jaimy-putter',
@@ -123,7 +123,7 @@ export const FOUNDERS = [
     website: 'https://jaimyputter.nl',
     accent: '#FFD600',
     accentSoft: '#FFE45E',
-    since: 2020,
+    since: 2013,
   },
 ];
 

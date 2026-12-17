@@ -70,7 +70,7 @@ export const en = {
       handoff: (titles) => `From the AI analysis: ${titles}.`,
     },
     stats: [
-      { value: '2017', label: 'Building since' },
+      { value: '2013', label: 'Building together since' },
       { value: '3', label: 'Founders on the team' },
       { value: '60K+', label: 'Users served by one bot' },
     ],
@@ -230,9 +230,9 @@ export const en = {
     members: {
       'la-shawn': {
         role: 'Founder · AI & GTM Engineering',
-        knownAs: 'Founder since 2017 · Djorr',
-        bio: 'Started Rubix Studios in 2017. Builds full-stack web apps, AI automations, GTM systems, Discord platforms and complete Minecraft ecosystems from first idea to live.',
-        story: 'La‑Shawn (Djorr) is the kind of builder who does not stop until a wild idea actually runs. Since 2017 he has moved fast across AI agents, GTM automation, web platforms and large-scale community games. Inside the team he jumps in from concept to launch, and once the laptop closes, he is always down for an activity.',
+        knownAs: 'Founder · active since 2013 · Djorr',
+        bio: 'Has worked with the team since 2013 and started Rubix Studios in 2017. Builds full-stack web apps, AI automations, GTM systems, Discord platforms and complete Minecraft ecosystems from first idea to live.',
+        story: 'La‑Shawn (Djorr) is the kind of builder who does not stop until a wild idea actually runs. Since 2013 he has moved fast across AI agents, GTM automation, web platforms and large-scale community games. Inside the team he jumps in from concept to launch, and once the laptop closes, he is always down for an activity.',
         motto: '“Less endless talk: an idea today, something clickable tomorrow.”',
         tags: ['GTM', 'AI Engineering', 'Full-stack Web', 'Discord & Games'],
         focus: [
@@ -249,9 +249,9 @@ export const en = {
       },
       'thomas-berrens': {
         role: 'Co-founder · GTM & Full-stack',
-        knownAs: 'Co-founder since 2020',
+        knownAs: 'Co-founder · active since 2013',
         bio: 'Builds B2B SaaS products, GTM engines, scalable web platforms and data visualisations. Combines full-stack engineering with experience in security and Three.js.',
-        story: 'Thomas has been a co-founder of Rubix Studios since 2020 and lives and breathes B2B SaaS and GTM. He pairs sharp product architecture with full-stack engineering, data and a security background. Outside of shipping code, Thomas is a huge foodie who loves good restaurants and active outings.',
+        story: 'Thomas has worked with La‑Shawn since 2013 and is a co-founder of Rubix Studios (started in 2017, registered at the Chamber of Commerce in 2020). He lives and breathes B2B SaaS and GTM. He pairs sharp product architecture with full-stack engineering, data and a security background. Outside of shipping code, Thomas is a huge foodie who loves good restaurants and active outings.',
         motto: '“Good software should not just work, it should drive real growth.”',
         tags: ['GTM', 'B2B SaaS', 'Full-stack & Data', 'Security & Three.js'],
         focus: [
@@ -268,9 +268,9 @@ export const en = {
       },
       'jaimy-putter': {
         role: 'Co-founder & Systems Engineer',
-        knownAs: 'Co-founder since 2020 · Spraxs',
+        knownAs: 'Co-founder · active since 2013 · Spraxs',
         bio: 'Studies Computer Science at the University of Amsterdam and has been building systems, games and web apps since age 12. Strong in architecture, distributed systems, Python, C, Java and Three.js.',
-        story: 'Jaimy (Spraxs) has been a co-founder since 2020 and has been looking under the hood of tech since age 12: from tracing stage cables as a kid to studying Computer Science at UvA and building distributed systems and custom servers. Outside the screen he stays moving: running, fitness, wakeboarding, freerunning and team activities.',
+        story: 'Jaimy (Spraxs) has worked with La‑Shawn since 2013, is a co-founder of Rubix Studios (started in 2017, registered at the Chamber of Commerce in 2020) and has been looking under the hood of tech since age 12: from tracing stage cables as a kid to studying Computer Science at UvA and building distributed systems and custom servers. Outside the screen he stays moving: running, fitness, wakeboarding, freerunning and team activities.',
         motto: '“Once I set my mind on building something, I don’t stop until it’s dialled in.”',
         tags: ['Systems & Architecture', 'Web & Three.js', 'Python / C / Java', 'Games & Infra'],
         focus: [
@@ -294,7 +294,7 @@ export const en = {
     ],
     quoteBy: 'La‑Shawn, Thomas & Jaimy · founding team of Rubix Studios',
     facts: [
-      { value: '2017', label: 'First commit' },
+      { value: '2013', label: 'Active together since' },
       { value: '3', label: 'Founders' },
       { value: '275+', label: 'Combined repos' },
       { value: '10+', label: 'Organisations' },
