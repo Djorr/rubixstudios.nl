@@ -197,11 +197,13 @@ export default function RubixIntroCurtain() {
         className="relative z-10 flex items-center justify-between px-5 sm:px-8 pt-5 sm:pt-7"
       >
         <div className="flex items-center gap-2.5">
-          <Image
-            src={LOGO_URL}
-            alt="Rubix Studios"
-            className="h-7 w-7 rounded-lg object-cover ring-1 ring-white/15"
-          />
+          <div className="h-7 w-7 shrink-0 overflow-hidden rounded-lg ring-1 ring-white/15 bg-[#0D0E17]">
+            <Image
+              src={LOGO_URL}
+              alt="Rubix Studios"
+              className="h-full w-full object-cover"
+            />
+          </div>
           <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/60">
             {copy.eyebrow}
           </span>
@@ -268,20 +270,22 @@ export default function RubixIntroCurtain() {
                   ))}
                 </motion.div>
 
-                {/* Rubix Studios logo fixed & completely stationary in the exact center */}
+                {/* Rubix Studios logo fixed & cleanly clipped inside circular frame */}
                 <motion.div
                   initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 h-20 w-20 sm:h-24 sm:w-24 rounded-full flex items-center justify-center shadow-2xl"
+                  className="relative z-10 h-24 w-24 sm:h-28 sm:w-28 rounded-full flex items-center justify-center shadow-2xl"
                 >
                   <div className="pointer-events-none absolute inset-0 rounded-full orbit-ring" aria-hidden="true" />
-                  <div className="relative z-10 h-[calc(100%-5px)] w-[calc(100%-5px)] rounded-full bg-[#07070D] p-1.5 flex items-center justify-center">
-                    <Image
-                      src={LOGO_URL}
-                      alt="Rubix Studios"
-                      className="h-full w-full rounded-full object-cover ring-1 ring-white/20"
-                    />
+                  <div className="relative z-10 h-[calc(100%-6px)] w-[calc(100%-6px)] rounded-full bg-[#07070D] p-1.5 flex items-center justify-center">
+                    <div className="h-full w-full overflow-hidden rounded-full ring-1 ring-white/15 bg-[#12131C]">
+                      <Image
+                        src={LOGO_URL}
+                        alt="Rubix Studios"
+                        className="h-full w-full object-cover scale-110"
+                      />
+                    </div>
                   </div>
                 </motion.div>
               </motion.div>
@@ -350,7 +354,7 @@ export default function RubixIntroCurtain() {
               </motion.div>
             )}
 
-            {/* BEAT 2: Grand Rubix Studios Emblem (stationary logo, spinning chromatic ring around it) */}
+            {/* BEAT 2: Grand Rubix Studios Emblem (stationary circular logo, spinning chromatic ring around it) */}
             {beat === 2 && (
               <motion.div
                 key="visual-emblem"
@@ -362,12 +366,14 @@ export default function RubixIntroCurtain() {
               >
                 <div className="relative h-32 w-32 sm:h-36 sm:w-36 rounded-full flex items-center justify-center shadow-2xl">
                   <div className="pointer-events-none absolute inset-0 rounded-full orbit-ring" aria-hidden="true" />
-                  <div className="relative z-10 h-[calc(100%-6px)] w-[calc(100%-6px)] rounded-full bg-[#07070D] p-2.5 flex items-center justify-center">
-                    <Image
-                      src={LOGO_URL}
-                      alt="Rubix Studios"
-                      className="h-full w-full rounded-full object-cover ring-1 ring-white/20"
-                    />
+                  <div className="relative z-10 h-[calc(100%-6px)] w-[calc(100%-6px)] rounded-full bg-[#07070D] p-2 flex items-center justify-center">
+                    <div className="h-full w-full overflow-hidden rounded-full ring-1 ring-white/15 bg-[#12131C]">
+                      <Image
+                        src={LOGO_URL}
+                        alt="Rubix Studios"
+                        className="h-full w-full object-cover scale-110"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div className="pointer-events-none absolute -inset-5 rounded-full border border-white/10" aria-hidden="true" />
