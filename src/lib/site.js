@@ -52,7 +52,7 @@ export const SERVICE_PAGES = [
     contactKey: 'Automation',
     face: 2,
     color: '#FFD600',
-    projectKeys: ['bouwplanner', 'daybreak', 'leadstorm', 'iumo'],
+    projectKeys: ['daybreak', 'leadstorm', 'iumo'],
   },
   {
     slug: 'marketing',
@@ -76,7 +76,7 @@ export const SERVICE_PAGES = [
     contactKey: 'AI agent',
     face: 5,
     color: '#00C2A8',
-    projectKeys: ['mreinstein', 'bouwplanner', 'rebuild', 'daybreak'],
+    projectKeys: ['mreinstein', 'rebuild', 'daybreak'],
   },
 ];
 

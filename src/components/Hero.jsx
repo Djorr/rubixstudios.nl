@@ -1,23 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUp, ArrowRight, Bot, Check, Clapperboard, Globe, Loader2, Megaphone, Palette, RotateCcw, Sparkles, Zap } from 'lucide-react';
+import { ArrowUp, ArrowRight, CheckCircle2, Loader2, Mic, MicOff, Sparkles } from 'lucide-react';
 import Cube3D from '@/components/three/Cube3D';
-import { IDEA_MAX, IDEA_MIN, analyzeIdea, isCached } from '@/lib/analyzer';
-import { EXPERTISES } from '@/lib/cube';
+import { useSpeechToText } from '@/hooks/use-speech';
+import { IDEA_MAX } from '@/lib/analyzer';
+import { useAnalyzer } from '@/lib/AnalyzerContext';
 import { useI18n } from '@/lib/i18n';
-import { IDEA_EVENT, IDEA_STORAGE_KEY, SERVICE_FOR_EXPERTISE } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
-const ICONS = { branding: Palette, web: Globe, software: Zap, marketing: Megaphone, content: Clapperboard, ai: Bot };
-const COLORS = Object.fromEntries(EXPERTISES.map((e) => [e.key, e.color]));
-const PANEL = 'mt-5 rounded-3xl border border-white/10 bg-[#0C0C16]/95 p-5 sm:p-6 shadow-2xl shadow-black/60';
-const LABEL = 'font-mono-tech text-[11px] uppercase tracking-[0.16em]';
-const BTN_PRIMARY =
-  'group inline-flex items-center gap-2 rounded-full bg-[#FF0055] px-5 py-3 font-mono-tech text-xs font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink';
-const BTN_GHOST =
-  'inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 font-mono-tech text-xs font-bold text-white/75 hover:text-white transition-colors';
-const FADE = { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { duration: 0.3 } };
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const FADE = { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { duration: 0.28 } };
 
 /** Cycles through `words`, one every few seconds. Stands still for reduced motion. */
 function useRotating(words, ms = 2600) {
@@ -78,31 +70,40 @@ function useTypewriter(examples, active) {
   return text;
 }
 
-function PanelLabel({ children }) {
-  return (
-    <p className={cn(LABEL, 'flex items-center gap-2 text-white/60')}>
-      <Sparkles size={13} aria-hidden="true" className="text-[#FF0055]" /> {children}
-    </p>
-  );
-}
-
 export default function Hero() {
   const { t, lang } = useI18n();
   const h = t.hero;
-  const a = h.analysis;
-  const [kind, setKind] = useState('business');
-  const [idea, setIdea] = useState('');
-  // idle | loading | result | offtopic | error | limit
-  const [phase, setPhase] = useState('idle');
-  const [result, setResult] = useState(null);
-  const [step, setStep] = useState(0);
-  const [tooShort, setTooShort] = useState(false);
+  const f = t.floatingAi;
+  const {
+    kind,
+    setKind,
+    idea,
+    setIdea,
+    leadName,
+    setLeadName,
+    leadPhone,
+    setLeadPhone,
+    phase,
+    validationError,
+    setValidationError,
+    tooShort,
+    missingContact,
+    loading,
+    setHeroInView,
+    submit: submitAnalysis,
+  } = useAnalyzer();
+
+  const speech = useSpeechToText({
+    lang,
+    onResult: (spoken) => {
+      setIdea(spoken.slice(0, IDEA_MAX));
+      if (validationError === 'tooShort') setValidationError('');
+    },
+  });
+
   const fieldRef = useRef(null);
-  const panelRef = useRef(null);
   const sectionRef = useRef(null);
-  const runRef = useRef(0);
-  // What was last sent to the AI: { text, kind, lang }.
-  const lastRef = useRef(null);
+  const formWrapRef = useRef(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 65]);
@@ -110,102 +111,28 @@ export default function Hero() {
   const cubeY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -45]);
   const word = useRotating(h.rotating);
   const placeholder = useTypewriter(h.prompt.examples[kind], idea === '');
-  const loading = phase === 'loading';
 
-  // Walk through the loading steps while the AI is thinking.
+  // Track whether the hero analyzer is visible so the floating bottom-right widget appears as you scroll past it.
   useEffect(() => {
-    if (phase !== 'loading') return undefined;
-    setStep(0);
-    const timers = [setTimeout(() => setStep(1), 650), setTimeout(() => setStep(2), 1300)];
-    return () => timers.forEach(clearTimeout);
-  }, [phase]);
-
-  // Bring the panel into view once its content is there (after the previous one has faded out).
-  useEffect(() => {
-    if (phase === 'idle') return undefined;
-    const timer = setTimeout(() => {
-      const el = panelRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom <= window.innerHeight) return;
-      const tall = rect.height > window.innerHeight - 140;
-      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: tall ? 'start' : 'nearest' });
-    }, 380);
-    return () => clearTimeout(timer);
-  }, [phase, reduced]);
-
-  // A late answer must not land after the visitor has moved on.
-  useEffect(
-    () => () => {
-      runRef.current += 1;
-    },
-    []
-  );
-
-  const submit = async (e) => {
-    e?.preventDefault();
-    if (loading) return;
-    const text = idea.trim();
-    if (text.length < IDEA_MIN) {
-      setTooShort(true);
-      fieldRef.current?.focus();
-      return;
-    }
-    setTooShort(false);
-    analyse({ text, kind, lang });
-  };
-
-  const analyse = async (input) => {
-    runRef.current += 1;
-    const run = runRef.current;
-    lastRef.current = input;
-    setResult(null);
-    setPhase('loading');
-    try {
-      // The short wait keeps the steps readable when the answer is instant.
-      const [data] = await Promise.all([analyzeIdea(input), wait(isCached(input) ? 500 : 1900)]);
-      if (run !== runRef.current) return;
-      setResult(data);
-      setPhase(data.onTopic ? 'result' : 'offtopic');
-    } catch (err) {
-      if (run !== runRef.current) return;
-      setPhase(err?.message === 'limit' ? 'limit' : 'error');
-    }
-  };
-
-  // The visitor switched language: show the analysis in that language too.
-  useEffect(() => {
-    const last = lastRef.current;
-    if (!last || last.lang === lang) return;
-    if (phase === 'loading' || phase === 'result' || phase === 'offtopic') analyse({ ...last, lang });
-    // Only the language switch should trigger this, so `lang` is the one dependency.
-  }, [lang]);
-
-  const reset = (clear) => {
-    lastRef.current = null;
-    runRef.current += 1;
-    if (clear) setIdea('');
-    setResult(null);
-    setPhase('idle');
-    fieldRef.current?.focus();
-  };
-
-  // Hand the text, and what the AI suggested, to the contact form and take the visitor there.
-  const toContact = () => {
-    const text = idea.trim();
-    const found = phase === 'result' && result ? result.solutions : [];
-    const titles = found.map((s) => s.title).join(', ');
-    const detail = {
-      message: titles ? `${text}\n\n${a.handoff(titles)}` : text,
-      services: [...new Set(found.map((s) => SERVICE_FOR_EXPERTISE[s.expertise]))],
+    const el = formWrapRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setHeroInView(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      setHeroInView(false);
     };
-    try {
-      window.sessionStorage.setItem(IDEA_STORAGE_KEY, JSON.stringify(detail));
-    } catch {
-      // No storage (private mode): the event below still delivers it.
-    }
-    window.dispatchEvent(new CustomEvent(IDEA_EVENT, { detail }));
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  }, [setHeroInView]);
+
+  const submit = (e) => {
+    speech.stop();
+    const ok = submitAnalysis(e);
+    if (!ok) fieldRef.current?.focus();
   };
 
   return (
@@ -270,7 +197,7 @@ export default function Hero() {
 
           <p className="mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg text-white/60 leading-relaxed">{h.lead}</p>
 
-          <form onSubmit={submit} className="relative mx-auto mt-7 sm:mt-10 max-w-2xl text-left">
+          <form ref={formWrapRef} onSubmit={submit} className="relative mx-auto mt-7 sm:mt-10 max-w-2xl text-left">
             <div className="relative rounded-2xl sm:rounded-[1.6rem] bg-[#0D0E16]/95 p-3.5 sm:p-5 metal-rim transition-colors duration-300 focus-within:border-white/25">
               <label htmlFor="hero-idea" className="sr-only">{h.prompt.label}</label>
               <textarea
@@ -279,7 +206,7 @@ export default function Hero() {
                 value={idea}
                 onChange={(e) => {
                   setIdea(e.target.value);
-                  if (tooShort) setTooShort(false);
+                  if (validationError === 'tooShort') setValidationError('');
                 }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey) submit(e);
@@ -291,6 +218,46 @@ export default function Hero() {
                 aria-invalid={tooShort || undefined}
                 className="block w-full resize-none bg-transparent px-1 text-base sm:text-lg text-white placeholder-white/35 outline-none focus-visible:outline-none"
               />
+
+              {/* Required compact Name & Phone row before starting analysis */}
+              <div className="mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  value={leadName}
+                  onChange={(e) => {
+                    setLeadName(e.target.value);
+                    if (missingContact) setValidationError('');
+                  }}
+                  placeholder={h.prompt.namePlaceholder}
+                  aria-label={h.prompt.namePlaceholder}
+                  aria-invalid={(missingContact && !leadName.trim()) || undefined}
+                  className={cn(
+                    'w-full rounded-xl border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-[#FF0055]',
+                    missingContact && !leadName.trim() ? 'border-[#FF0055] bg-[#FF0055]/10' : 'border-white/10'
+                  )}
+                />
+                <input
+                  type="tel"
+                  name="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  value={leadPhone}
+                  onChange={(e) => {
+                    setLeadPhone(e.target.value);
+                    if (missingContact) setValidationError('');
+                  }}
+                  placeholder={h.prompt.phonePlaceholder}
+                  aria-label={h.prompt.phonePlaceholder}
+                  aria-invalid={(missingContact && !leadPhone.trim()) || undefined}
+                  className={cn(
+                    'w-full rounded-xl border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-[#FF0055]',
+                    missingContact && !leadPhone.trim() ? 'border-[#FF0055] bg-[#FF0055]/10' : 'border-white/10'
+                  )}
+                />
+              </div>
+
               <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div role="group" aria-label={h.prompt.kindLabel} className="grid grid-cols-2 sm:flex gap-2">
                   {['business', 'idea'].map((k) => (
@@ -311,132 +278,78 @@ export default function Hero() {
                     </button>
                   ))}
                 </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="group w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] py-1.5 pl-4 pr-1.5 font-mono-tech text-xs font-semibold text-white hover:bg-white hover:text-[#07070D] transition-all disabled:opacity-70"
-                >
-                  <Sparkles size={13} aria-hidden="true" />
-                  {h.prompt.send}
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FF0055] text-white group-hover:bg-[#07070D] group-hover:text-white transition-colors">
-                    {loading ? (
-                      <Loader2 size={15} aria-hidden="true" className="animate-spin" />
-                    ) : (
-                      <ArrowUp size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-                    )}
-                  </span>
-                </button>
+                <div className="flex items-center gap-2 sm:ml-auto">
+                  {speech.supported && (
+                    <button
+                      type="button"
+                      onClick={speech.toggle}
+                      aria-pressed={speech.listening}
+                      title={speech.listening ? h.prompt.micStop : h.prompt.micStart}
+                      className={cn(
+                        'inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-2.5 font-mono-tech text-xs font-semibold transition-all',
+                        speech.listening
+                          ? 'border-[#FF0055] bg-[#FF0055]/20 text-[#FF4D8D] animate-pulse'
+                          : 'border-white/15 bg-white/[0.05] text-white/80 hover:border-white/30 hover:text-white'
+                      )}
+                    >
+                      {speech.listening ? <MicOff size={14} aria-hidden="true" /> : <Mic size={14} aria-hidden="true" />}
+                      <span>{speech.listening ? h.prompt.micStop : h.prompt.micStart}</span>
+                    </button>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] py-1.5 pl-4 pr-1.5 font-mono-tech text-xs font-semibold text-white hover:bg-white hover:text-[#07070D] transition-all disabled:opacity-70"
+                  >
+                    <Sparkles size={13} aria-hidden="true" />
+                    {h.prompt.send}
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FF0055] text-white group-hover:bg-[#07070D] group-hover:text-white transition-colors">
+                      {loading ? (
+                        <Loader2 size={15} aria-hidden="true" className="animate-spin" />
+                      ) : (
+                        <ArrowUp size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+                      )}
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
             <p
               id="hero-idea-note"
-              role={tooShort ? 'alert' : undefined}
-              className={cn('relative mt-3 px-2 text-center text-xs', tooShort ? 'text-[#FF6B9A]' : 'text-white/40')}
+              role={validationError ? 'alert' : undefined}
+              className={cn('relative mt-3 px-2 text-center text-xs', validationError ? 'text-[#FF6B9A]' : 'text-white/40')}
             >
-              {tooShort ? h.prompt.tooShort : h.prompt.note}
+              {tooShort ? h.prompt.tooShort : missingContact ? h.prompt.missingContact : h.prompt.note}
             </p>
           </form>
 
-          {/* What the AI makes of it. */}
-          <div ref={panelRef} aria-live="polite" className="mx-auto max-w-2xl scroll-mt-28 text-left">
+          {/* Compact live handoff indicator — full progress & result appear in the bottom-right dock -> /analyse */}
+          <div aria-live="polite" className="mx-auto max-w-2xl">
             <AnimatePresence mode="wait" initial={false}>
               {loading && (
-                <motion.div key="loading" {...FADE} className={PANEL}>
-                  <PanelLabel>{a.label}</PanelLabel>
-                  <ul className="mt-4 space-y-3">
-                    {a.steps.map((label, i) => (
-                      <li key={label} className={cn('flex items-center gap-3 text-sm transition-colors duration-300', i <= step ? 'text-white' : 'text-white/35')}>
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5">
-                          {i < step && <Check size={13} aria-hidden="true" className="text-[#32CD32]" />}
-                          {i === step && <Loader2 size={13} aria-hidden="true" className="animate-spin text-[#1E90FF]" />}
-                          {i > step && <span className="h-1.5 w-1.5 rounded-full bg-white/25" aria-hidden="true" />}
-                        </span>
-                        {label}
-                      </li>
-                    ))}
-                  </ul>
+                <motion.div
+                  key="hero-loading-hint"
+                  {...FADE}
+                  className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[#1E90FF]/35 bg-[#1E90FF]/10 px-4 py-2 font-mono-tech text-xs text-white/85"
+                >
+                  <Loader2 size={14} className="animate-spin text-[#1E90FF]" aria-hidden="true" />
+                  <span>{f.loadingTitle} — {f.loadingSub}</span>
                 </motion.div>
               )}
 
-              {phase === 'result' && result && (
-                <motion.div key="result" {...FADE} className={PANEL}>
-                  <PanelLabel>{a.label}</PanelLabel>
-
-                  <h2 className={cn(LABEL, 'mt-5 text-white/45')}>{a.summaryLabel}</h2>
-                  <p className="mt-1.5 text-base sm:text-lg font-semibold leading-snug text-white">{result.summary}</p>
-
-                  <h2 className={cn(LABEL, 'mt-6 text-white/45')}>{a.solutionsLabel}</h2>
-                  <ul className="mt-3 space-y-3">
-                    {result.solutions.map((s, i) => {
-                      const Icon = ICONS[s.expertise];
-                      const color = COLORS[s.expertise];
-                      return (
-                        <motion.li
-                          key={`${s.expertise}-${s.title}`}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.3, delay: 0.12 + i * 0.12 }}
-                          className="flex gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4"
-                          style={{ borderLeftColor: color, borderLeftWidth: 3 }}
-                        >
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${color}22`, color }}>
-                            <Icon size={19} aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-mono-tech text-[10px] uppercase tracking-[0.14em]" style={{ color }}>
-                              {t.services.items[s.expertise].title}
-                            </p>
-                            <h3 className="mt-0.5 font-display text-base font-bold text-white">{s.title}</h3>
-                            <p className="mt-1 text-sm leading-relaxed text-white/65">{s.description}</p>
-                          </div>
-                        </motion.li>
-                      );
-                    })}
-                  </ul>
-
-                  {result.firstStep && (
-                    <>
-                      <h2 className={cn(LABEL, 'mt-6 text-white/45')}>{a.firstStepLabel}</h2>
-                      <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-white/80">{result.firstStep}</p>
-                    </>
-                  )}
-
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={toContact} className={BTN_PRIMARY}>
-                      {a.cta} <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </button>
-                    <button type="button" onClick={() => reset(true)} className={BTN_GHOST}>
-                      <RotateCcw size={14} aria-hidden="true" /> {a.again}
-                    </button>
-                  </div>
-                  <p className="mt-4 text-xs leading-relaxed text-white/45">{a.disclaimer}</p>
-                </motion.div>
-              )}
-
-              {phase === 'offtopic' && result && (
-                <motion.div key="offtopic" {...FADE} className={PANEL}>
-                  <PanelLabel>{a.label}</PanelLabel>
-                  <p className="mt-3 text-base leading-relaxed text-white/85">{result.summary}</p>
-                  <button type="button" onClick={() => reset(false)} className={cn(BTN_GHOST, 'mt-5')}>
-                    <RotateCcw size={14} aria-hidden="true" /> {a.retry}
-                  </button>
-                </motion.div>
-              )}
-
-              {(phase === 'error' || phase === 'limit') && (
-                <motion.div key="error" {...FADE} className={PANEL}>
-                  <h2 className="font-display text-base font-bold text-white">{a.errorTitle}</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/70">{phase === 'limit' ? a.limitBody : a.errorBody}</p>
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={toContact} className={BTN_PRIMARY}>
-                      {a.errorCta} <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </button>
-                    {phase === 'error' && (
-                      <button type="button" onClick={submit} className={BTN_GHOST}>
-                        <RotateCcw size={14} aria-hidden="true" /> {a.retry}
-                      </button>
-                    )}
-                  </div>
+              {(phase === 'result' || phase === 'offtopic') && (
+                <motion.div key="hero-finished-hint" {...FADE} className="mt-4">
+                  <Link
+                    to="/analyse"
+                    className="group inline-flex items-center gap-2.5 rounded-full border border-[#00C2A8]/50 bg-[#00C2A8]/15 px-5 py-2.5 font-mono-tech text-xs font-bold text-white hover:bg-[#00C2A8]/25 transition-colors"
+                  >
+                    <CheckCircle2 size={15} className="text-[#00C2A8]" aria-hidden="true" />
+                    <span>{f.finishedTitle}</span>
+                    <span className="inline-flex items-center gap-1 text-[#00C2A8]">
+                      {f.finishedCta}
+                      <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>

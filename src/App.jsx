@@ -1,16 +1,20 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { AnalyzerProvider } from '@/lib/AnalyzerContext';
 import { I18nProvider } from '@/lib/i18n';
+import { trackPageView } from '@/lib/journey';
+import FloatingAnalyzerWidget from '@/components/FloatingAnalyzerWidget';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import Home from './pages/Home';
 import About from './pages/About';
+import AnalysisResult from './pages/AnalysisResult';
 import ServiceDetail from './pages/ServiceDetail';
 import CaseDetail from './pages/CaseDetail';
 import Work from './pages/Work';
@@ -43,6 +47,7 @@ const AuthenticatedApp = () => {
     {/* Add your page Route elements here */}
     <Route path="/" element={<Home />} />
     <Route path="/over-ons" element={<About />} />
+    <Route path="/analyse" element={<AnalysisResult />} />
     <Route path="/diensten/:slug" element={<ServiceDetail />} />
     <Route path="/werk/:slug" element={<CaseDetail />} />
     <Route path="/work" element={<Work />} />
@@ -55,18 +60,30 @@ const AuthenticatedApp = () => {
 };
 
 
+function JourneyTracker() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
 
   return (
     <I18nProvider>
       <AuthProvider>
-        <QueryClientProvider client={queryClientInstance}>
-          <Router>
-            <ScrollToTop />
-            <AuthenticatedApp />
-          </Router>
-          <Toaster />
-        </QueryClientProvider>
+        <AnalyzerProvider>
+          <QueryClientProvider client={queryClientInstance}>
+            <Router>
+              <ScrollToTop />
+              <JourneyTracker />
+              <AuthenticatedApp />
+              <FloatingAnalyzerWidget />
+            </Router>
+            <Toaster />
+          </QueryClientProvider>
+        </AnalyzerProvider>
       </AuthProvider>
     </I18nProvider>
   )

@@ -1,85 +1,74 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Bot,
-  Globe,
-  Zap,
-  Gamepad2,
-  Layers,
-  MessageSquareCode,
-  Palette,
-  Megaphone,
-  Clapperboard,
-  Mail,
-  Send,
-  Check,
-  Loader2,
-  Upload,
-  FileText,
-  X,
-} from 'lucide-react';
+import { Check, Loader2, Mail, PhoneCall } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import CallPicker, { formatCall } from '@/components/CallPicker';
+import { Image } from '@/components/ui/image';
 import { useI18n } from '@/lib/i18n';
-import { CONTACT_EMAIL, IDEA_EVENT, IDEA_STORAGE_KEY, LEAD_INBOX, SERVICE_BLOCKS } from '@/lib/site';
+import { getJourneySnapshot, trackEvent } from '@/lib/journey';
+import { CONTACT_EMAIL, FOUNDERS, IDEA_EVENT, IDEA_STORAGE_KEY, LEAD_INBOX } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
-const ICONS = {
-  saas: Layers,
-  branding: Palette,
-  marketing: Megaphone,
-  content: Clapperboard,
-  web: Globe,
-  bot: MessageSquareCode,
-  game: Gamepad2,
-  automation: Zap,
-  ai: Bot,
-};
-
-const EMPTY_FORM = { first_name: '', last_name: '', email: '', phone: '', message: '' };
-const REQUIRED = ['first_name', 'last_name', 'email', 'message'];
+const EMPTY_FORM = { name: '', phone: '', email: '', message: '' };
+const REQUIRED = ['name', 'phone'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Best-effort notification; a failure here must not fail the submission. */
-async function notifyStudio(lead) {
+function splitName(fullName) {
+  const clean = String(fullName || '').trim();
+  const idx = clean.indexOf(' ');
+  if (idx === -1) return { first_name: clean, last_name: '' };
+  return { first_name: clean.slice(0, idx), last_name: clean.slice(idx + 1).trim() };
+}
+
+/** Best-effort Discord webhook notification via our server-side /api/discord-lead route. */
+async function notifyDiscord(lead, journey) {
   try {
-    await base44.integrations.Core.SendEmail({
-      to: LEAD_INBOX,
-      from_name: 'Rubix Studios website',
-      subject: lead.call_label
-        ? `Call-verzoek ${lead.call_label}: ${lead.first_name} ${lead.last_name}`
-        : `New project request: ${lead.first_name} ${lead.last_name}`,
-      body: [
-        ...(lead.call_label
-          ? [`Gevraagde call: ${lead.call_label} (Nederlandse tijd), nog bevestigen per mail aan ${lead.email}`, '']
-          : []),
-        `Name: ${lead.first_name} ${lead.last_name}`,
-        `E-mail: ${lead.email}`,
-        `Phone: ${lead.phone || '-'}`,
-        `Services: ${lead.services.length ? lead.services.join(', ') : '-'}`,
-        `Attachment: ${lead.file_url || '-'}`,
-        '',
-        lead.message,
-      ].join('\n'),
+    const res = await fetch('/api/discord-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lead, journey }),
     });
+    return res.ok;
   } catch {
-    // The lead is already stored; the studio can still pick it up from the dashboard.
+    return false;
   }
+}
+
+/** Best-effort notifications (e-mail + Discord); a failure here must not fail the submission. */
+async function notifyStudio(lead, journey) {
+  const fullName = [lead.first_name, lead.last_name].filter(Boolean).join(' ').trim();
+  const emailPromise = (async () => {
+    try {
+      await base44.integrations.Core.SendEmail({
+        to: LEAD_INBOX,
+        from_name: 'Rubix Studios website',
+        subject: `Terugbelverzoek: ${fullName} (${lead.phone})`,
+        body: [
+          `Naam: ${fullName}`,
+          `Telefoon: ${lead.phone}`,
+          `E-mail: ${lead.email || '-'}`,
+          '',
+          lead.message || '(Alleen contactgegevens achtergelaten — direct bellen)',
+        ].join('\n'),
+      });
+    } catch {
+      // Lead is stored and/or sent to Discord.
+    }
+  })();
+
+  const [, discordOk] = await Promise.all([emailPromise, notifyDiscord(lead, journey)]);
+  return { discordOk };
 }
 
 export default function ContactSection() {
   const { lang, t } = useI18n();
-  const [call, setCall] = useState({ day: '', time: '' });
-  const [selected, setSelected] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
-  const [file, setFile] = useState(null);
+  const [aiServices, setAiServices] = useState([]);
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [invalid, setInvalid] = useState([]);
 
-  // An idea typed in the hero lands in the message field, with the matching services ticked.
+  // If the visitor came from the AI analyzer, keep the suggested context attached automatically.
   useEffect(() => {
-    const known = SERVICE_BLOCKS.map((b) => b.key);
     const fill = (payload) => {
       if (!payload) return;
       let data = payload;
@@ -91,26 +80,31 @@ export default function ContactSection() {
         }
       }
       if (!data || typeof data !== 'object') data = { message: String(payload) };
-      if (data.message) setForm((f) => ({ ...f, message: String(data.message) }));
-      const services = (Array.isArray(data.services) ? data.services : []).filter((k) => known.includes(k));
-      if (services.length) setSelected((p) => [...new Set([...p, ...services])]);
+      setForm((f) => ({
+        ...f,
+        ...(data.name ? { name: String(data.name) } : {}),
+        ...(data.phone ? { phone: String(data.phone) } : {}),
+        ...(data.message ? { message: String(data.message) } : {}),
+      }));
+      if (Array.isArray(data.services) && data.services.length) {
+        setAiServices(data.services);
+      }
       try {
         window.sessionStorage.removeItem(IDEA_STORAGE_KEY);
       } catch {
-        // ignore: storage is optional
+        // ignore
       }
     };
     try {
       fill(window.sessionStorage.getItem(IDEA_STORAGE_KEY));
     } catch {
-      // ignore: storage is optional
+      // ignore
     }
     const onIdea = (e) => fill(e.detail);
     window.addEventListener(IDEA_EVENT, onIdea);
     return () => window.removeEventListener(IDEA_EVENT, onIdea);
   }, []);
 
-  const toggle = (k) => setSelected((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
   const update = (key) => (v) => {
     setForm((f) => ({ ...f, [key]: v }));
     if (invalid.length) setInvalid((list) => list.filter((k) => k !== key));
@@ -126,29 +120,55 @@ export default function ContactSection() {
       document.getElementById(`contact-${missing[0]}`)?.focus();
       return;
     }
-    if (!EMAIL_RE.test(form.email.trim())) {
+    const cleanEmail = form.email.trim();
+    if (cleanEmail && !EMAIL_RE.test(cleanEmail)) {
       setInvalid(['email']);
       setError(t.contact.errorEmail);
       document.getElementById('contact-email')?.focus();
       return;
     }
+
     setInvalid([]);
     setStatus('loading');
     try {
-      let file_url = null;
-      if (file) {
-        const up = await base44.integrations.Core.UploadFile({ file });
-        file_url = up.file_url;
-      }
-      const callLabel = call.day && call.time ? formatCall(call, 'nl') : '';
+      const { first_name, last_name } = splitName(form.name);
+      const cleanMessage = form.message.trim();
       const lead = {
-        ...form,
-        services: selected,
-        file_url,
-        ...(callLabel ? { call_requested: `${call.day} ${call.time}` } : {}),
+        name: form.name.trim(),
+        first_name,
+        last_name: last_name || '-',
+        phone: form.phone.trim(),
+        email: cleanEmail || '',
+        message: cleanMessage,
+        services: aiServices,
       };
-      await base44.entities.Lead.create(lead);
-      await notifyStudio({ ...lead, call_label: callLabel });
+      trackEvent(
+        cleanMessage
+          ? 'Terugbelverzoek verstuurd (met kort bericht)'
+          : 'Terugbelverzoek verstuurd (alleen naam & nummer)'
+      );
+      const journey = getJourneySnapshot(lang);
+
+      let stored = false;
+      try {
+        await base44.entities.Lead.create({
+          first_name: lead.first_name,
+          last_name: lead.last_name,
+          phone: lead.phone,
+          ...(lead.email ? { email: lead.email } : {}),
+          message: lead.message || 'Direct terugbelverzoek via contactformulier.',
+          services: lead.services,
+        });
+        stored = true;
+      } catch (storeErr) {
+        // In local frontend-only dev without a Base44 backend, still allow testing the Discord webhook.
+        if (!import.meta.env.DEV) throw storeErr;
+      }
+
+      const { discordOk } = await notifyStudio(lead, journey);
+      if (!stored && !discordOk) {
+        throw new Error('Lead submission failed');
+      }
       setStatus('success');
     } catch {
       setError(t.contact.errorGeneric);
@@ -157,26 +177,25 @@ export default function ContactSection() {
   };
 
   if (status === 'success') {
+    const firstName = splitName(form.name).first_name || form.name;
     return (
       <section id="contact" className="relative py-24 sm:py-32 scroll-mt-20">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center">
-          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-[#16A34A] text-white glow-green">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-[#16A34A] text-white glow-green"
+          >
             <Check size={40} />
           </motion.div>
           <h2 className="mt-6 font-display font-extrabold text-4xl text-white">{t.contact.successTitle}</h2>
-          <p className="mt-3 text-white/60 text-lg">
-            {call.day && call.time
-              ? t.contact.call.success(form.first_name, formatCall(call, lang), form.email)
-              : t.contact.successBody(form.first_name, form.email)}
-          </p>
+          <p className="mt-3 text-white/65 text-lg">{t.contact.successBody(firstName, form.phone)}</p>
           <button
             onClick={() => {
               setStatus('idle');
-              setSelected([]);
+              setAiServices([]);
               setForm(EMPTY_FORM);
-              setFile(null);
               setInvalid([]);
-              setCall({ day: '', time: '' });
             }}
             type="button"
             className="mt-8 inline-flex items-center gap-2 rounded-xl card-dark px-6 py-3 font-mono-tech text-sm font-bold text-white hover:bg-white/10 transition-colors"
@@ -189,13 +208,13 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-14 sm:py-24 lg:py-32 overflow-hidden scroll-mt-20">
+    <section id="contact" className="relative py-16 sm:py-24 lg:py-32 overflow-hidden scroll-mt-20">
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 65% 45% at 50% 0%, rgba(30, 144, 255, 0.12), transparent 72%)',
+            'radial-gradient(ellipse 65% 48% at 50% 0%, rgba(255, 0, 85, 0.11), transparent 70%), radial-gradient(ellipse 55% 42% at 20% 80%, rgba(30, 144, 255, 0.1), transparent 72%)',
         }}
       />
 
@@ -205,144 +224,172 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-12"
+          className="relative rounded-[2rem] bg-[#0B0C15]/95 metal-rim overflow-hidden"
         >
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">{t.contact.eyebrow}</span>
-          <h2 className="mt-4 font-display font-semibold text-3xl sm:text-5xl text-white leading-[1.08] tracking-tight">
-            {t.contact.titleBefore}
-            <span className="text-white/45">{t.contact.titleGradient}</span>
-          </h2>
-          <p className="mt-4 text-white/60 text-lg">{t.contact.lead}</p>
-          <p className="mt-3 font-mono-tech text-sm text-white/55">
-            {t.contact.mailDirect}{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/85 hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors">
-              <Mail size={13} aria-hidden="true" /> {CONTACT_EMAIL}
-            </a>
-          </p>
-        </motion.div>
+          {/* Subtle top Rubix hairline accent */}
+          <div
+            className="h-[2px] w-full"
+            style={{ background: 'linear-gradient(90deg, #FF0055, #FFD600, #00C2A8, #1E90FF)' }}
+            aria-hidden="true"
+          />
 
-        <div className="relative rounded-[2rem] bg-[#0C0D16]/95 metal-rim">
-          <form onSubmit={onSubmit} noValidate className="relative p-6 sm:p-10">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-              {SERVICE_BLOCKS.map((b) => {
-                const Icon = ICONS[b.icon];
-                const active = selected.includes(b.key);
-                return (
-                  <button
-                    type="button"
-                    key={b.key}
-                    onClick={() => toggle(b.key)}
-                    aria-pressed={active}
-                    className={cn(
-                      'flex flex-col items-center gap-2 rounded-2xl p-4 border-2 transition-all duration-200 text-center hover:-translate-y-0.5',
-                      active ? 'border-transparent text-white shadow-lg shadow-black/40 scale-[1.02]' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white bg-white/5'
-                    )}
-                    style={active ? { background: b.color, boxShadow: `0 12px 28px -10px ${b.color}aa` } : {}}
-                  >
-                    <Icon size={22} aria-hidden="true" />
-                  <span className="font-mono-tech text-xs font-bold">{t.contact.blocks[b.key]}</span>
-                </button>
-              );
-            })}
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 p-6 sm:p-10 lg:p-12 items-center">
+            {/* Left: Personal, high-trust founder pitch */}
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#00C2A8]/35 bg-[#00C2A8]/12 px-3.5 py-1.5">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-[#00C2A8] opacity-70 animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00C2A8]" />
+                </span>
+                <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-bold text-[#00C2A8]">
+                  {t.contact.directBadge}
+                </span>
+              </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
-            <Field id="contact-first_name" label={t.contact.fields.firstName}>
-              <Input id="contact-first_name" name="given-name" autoComplete="given-name" invalid={invalid.includes('first_name')} value={form.first_name} onChange={update('first_name')} placeholder={t.contact.placeholders.firstName} />
-            </Field>
-            <Field id="contact-last_name" label={t.contact.fields.lastName}>
-              <Input id="contact-last_name" name="family-name" autoComplete="family-name" invalid={invalid.includes('last_name')} value={form.last_name} onChange={update('last_name')} placeholder={t.contact.placeholders.lastName} />
-            </Field>
-            <Field id="contact-email" label={t.contact.fields.email}>
-              <Input id="contact-email" type="email" name="email" autoComplete="email" inputMode="email" invalid={invalid.includes('email')} value={form.email} onChange={update('email')} placeholder={t.contact.placeholders.email} />
-            </Field>
-            <Field id="contact-phone" label={t.contact.fields.phone}>
-              <Input id="contact-phone" type="tel" name="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={update('phone')} placeholder={t.contact.placeholders.phone} />
-            </Field>
-          </div>
+              <h2 className="mt-5 font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] text-white leading-[1.08] tracking-tight">
+                {t.contact.cardTitle}
+              </h2>
 
-          <div className="mt-4">
-            <Field id="contact-message" label={t.contact.fields.message}>
-              <textarea
-                id="contact-message"
-                name="message"
-                value={form.message}
-                onChange={(e) => update('message')(e.target.value)}
-                rows={5}
-                aria-invalid={invalid.includes('message') || undefined}
-                className={cn(INPUT_CLASS, 'resize-y min-h-[8rem]', invalid.includes('message') && INVALID_CLASS)}
-                placeholder={t.contact.placeholders.message}
-              />
-            </Field>
-          </div>
+              <p className="mt-4 text-sm sm:text-base text-white/65 leading-relaxed">
+                {t.contact.cardLead}
+              </p>
 
-          <div className="mt-4">
-            <Field id="contact-file" label={t.contact.fields.upload}>
-              {file ? (
-                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FF0055]/8 border border-[#FF0055]/20 px-4 py-3">
-                  <div className="flex items-center gap-2 text-white min-w-0">
-                    <FileText size={18} className="text-[#FF0055] shrink-0" aria-hidden="true" />
-                    <span className="text-sm font-medium truncate">{file.name}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setFile(null)}
-                    aria-label={t.contact.removeFile}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
-                  >
-                    <X size={18} />
-                  </button>
+              <ul className="mt-6 space-y-2.5">
+                {t.contact.perks.map((perk) => (
+                  <li key={perk} className="flex items-center gap-2.5 text-sm text-white/80">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF0055]/18 text-[#FF4D8D]">
+                      <Check size={12} aria-hidden="true" />
+                    </span>
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Overlapping real founder portraits */}
+              <div className="mt-7 pt-6 border-t border-white/[0.08] flex items-center gap-3.5">
+                <div className="flex -space-x-2.5 shrink-0">
+                  {FOUNDERS.map((person) => (
+                    <div
+                      key={person.key}
+                      className="h-11 w-11 rounded-full p-[2px]"
+                      style={{ backgroundColor: person.accent }}
+                    >
+                      <Image
+                        src={person.avatar}
+                        alt={person.realName}
+                        className="h-full w-full rounded-full object-cover object-top bg-[#0D0E17]"
+                      />
+                    </div>
+                  ))}
                 </div>
-              ) : (
-                <div className="relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/5 px-4 py-8 hover:border-[#FF0055] hover:bg-white/10 focus-within:border-[#FF0055] transition-colors">
-                  <Upload size={22} className="text-white/50" aria-hidden="true" />
-                  <span className="font-mono-tech text-xs text-white/60">{t.contact.placeholders.upload}</span>
-                  <input
-                    id="contact-file"
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm font-medium text-white/85 leading-snug">
+                    {t.contact.foundersLine}
+                  </p>
+                  <p className="mt-0.5 font-mono-tech text-[11px] text-white/45">
+                    {t.contact.mailDirect}{' '}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="text-white/75 hover:text-white hover:underline underline-offset-4 inline-flex items-center gap-1"
+                    >
+                      <Mail size={11} aria-hidden="true" /> {CONTACT_EMAIL}
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Ultra-short 10-second callback form */}
+            <form
+              onSubmit={onSubmit}
+              noValidate
+              className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 space-y-4"
+            >
+              <Field id="contact-name" label={t.contact.fields.name}>
+                <Input
+                  id="contact-name"
+                  name="name"
+                  autoComplete="name"
+                  invalid={invalid.includes('name')}
+                  value={form.name}
+                  onChange={update('name')}
+                  placeholder={t.contact.placeholders.name}
+                />
+              </Field>
+
+              <Field id="contact-phone" label={t.contact.fields.phone}>
+                <Input
+                  id="contact-phone"
+                  type="tel"
+                  name="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  invalid={invalid.includes('phone')}
+                  value={form.phone}
+                  onChange={update('phone')}
+                  placeholder={t.contact.placeholders.phone}
+                />
+              </Field>
+
+              <Field id="contact-email" label={t.contact.fields.email}>
+                <Input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  invalid={invalid.includes('email')}
+                  value={form.email}
+                  onChange={update('email')}
+                  placeholder={t.contact.placeholders.email}
+                />
+              </Field>
+
+              {/* Only show a compact optional note if already filled from AI analyzer */}
+              {form.message.trim() && (
+                <Field id="contact-message" label={t.contact.fields.message}>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    value={form.message}
+                    onChange={(e) => update('message')(e.target.value)}
+                    rows={2}
+                    className={cn(INPUT_CLASS, 'resize-y min-h-[4.25rem] text-xs')}
                   />
-                </div>
+                </Field>
               )}
-            </Field>
+
+              <p role="alert" aria-live="polite" className={cn('font-mono-tech text-xs text-[#FF4D85]', error ? 'block' : 'sr-only')}>
+                {error}
+              </p>
+
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink disabled:opacity-60 disabled:cursor-wait"
+              >
+                {status === 'loading' ? (
+                  <><Loader2 size={18} className="animate-spin" /> {t.contact.sending}</>
+                ) : (
+                  <><PhoneCall size={17} aria-hidden="true" /> {t.contact.submit}</>
+                )}
+              </button>
+            </form>
           </div>
-
-          <div className="mt-6">
-            <CallPicker value={call} onChange={setCall} />
-          </div>
-
-          <p role="alert" aria-live="polite" className={cn('font-mono-tech text-sm text-[#FF4D85]', error ? 'mt-4' : 'sr-only')}>
-            {error}
-          </p>
-
-          <button
-            type="submit"
-            disabled={status === 'loading'}
-            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF0055] px-6 py-4 font-mono-tech text-sm font-bold text-white hover:bg-[#ff1f6e] transition-colors glow-pink disabled:opacity-60 disabled:cursor-wait"
-          >
-            {status === 'loading' ? (
-              <><Loader2 size={18} className="animate-spin" /> {t.contact.sending}</>
-            ) : (
-              <>{t.contact.submit} <Send size={16} /></>
-            )}
-          </button>
-          </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
 }
 
 const INPUT_CLASS =
-  'w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-white/35 transition-colors hover:border-white/20 focus:outline-none focus:border-[#FF0055] focus:ring-2 focus:ring-[#FF0055]/30';
-const INVALID_CLASS = 'border-[#FF0055]/70 bg-[#FF0055]/5';
+  'w-full rounded-xl bg-[#07070D]/80 border border-white/12 px-4 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF0055] transition-colors';
+const INVALID_CLASS = 'border-[#FF0055] bg-[#FF0055]/10';
 
 function Field({ id, label, children }) {
   return (
     <div>
-      <label htmlFor={id} className="font-mono-tech text-xs uppercase tracking-wider text-white/60 mb-1.5 block">
+      <label htmlFor={id} className="block font-mono-tech text-[11px] uppercase tracking-wider text-white/60 mb-1.5">
         {label}
       </label>
       {children}
@@ -350,13 +397,12 @@ function Field({ id, label, children }) {
   );
 }
 
-function Input({ value, onChange, type = 'text', placeholder, invalid = false, ...rest }) {
+function Input({ id, value, onChange, invalid, ...rest }) {
   return (
     <input
-      type={type}
+      id={id}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      placeholder={placeholder}
       aria-invalid={invalid || undefined}
       className={cn(INPUT_CLASS, invalid && INVALID_CLASS)}
       {...rest}

@@ -595,50 +595,6 @@ export const PROJECTS = [
     ],
   },
   {
-    key: 'bouwplanner',
-    commits: 199,
-    title: { nl: 'AI-bouwplanner', en: 'AI construction planner' },
-    category: 'software',
-    tag: { nl: 'AI-projectbesturing · vastgoed', en: 'AI project control · real estate' },
-    period: '2026',
-    color: '#F97316',
-    summary: {
-      nl: 'Een web-app en AI-assistent voor vastgoedontwikkelaars die de dagelijkse bouwplanning aanstuurt, vertragingen doorrekent en alleen afwijkingen en beslissingen naar voren haalt. Met Vandaag-dashboard, interactieve bouwtekeningen met automatische symbooltelling, Gantt-planning, bezettingscheck, materiaalbestellijsten, voorstellen met impactanalyse en bouwplaats-modus. Alle schermen hier tonen uitsluitend verzonnen testdata.',
-      en: 'A web app and AI assistant for real estate developers that drives daily construction planning, recalculates delays and surfaces only deviations and decisions. Features a Today action dashboard, interactive construction drawings with automated symbol counts, Gantt scheduling, crew capacity checks, material order lists, impact-preview proposals and an on-site mobile view. All screens shown here use fictional test data only.',
-    },
-    highlights: {
-      nl: [
-        'Vandaag-dashboard met Actie nu nodig, herinneringen, conflicten, verlopen offertes en dringende meldingen',
-        'Interactieve bouwtekeningen met automatische symbooltelling, wandtypes en directe offerte-aanvraag',
-        'Interactieve Gantt-planning met conflictdetectie, vastzetten en aannemer-bezettingscheck over alle panden',
-        'Voorstellen met vooruitblik (als je het doorvoert vs. niet) en spraak- of tekstinvoer via AI',
-        'Materialencatalogus en bestellijst per categorie rechtstreeks berekend vanuit tekeningen (met CSV-export)',
-        'Werk- en bouwlijst per onderdeel gesynchroniseerd met de planning, plus offertes en bouwplaats-modus',
-      ],
-      en: [
-        'Today dashboard surfacing action-needed items, reminders, schedule conflicts, expired quotes and urgent alerts',
-        'Interactive construction drawings with automated symbol counting, wall types and one-click quote requests',
-        'Interactive Gantt timeline with conflict detection, task locking and cross-building contractor capacity checks',
-        'Change proposals with delivery-impact previews plus voice or text input powered by AI',
-        'Material catalogue and category order lists calculated straight from drawings with CSV exports',
-        'Live work & room checklists synced to the schedule, plus quote tracking and an on-site construction view',
-      ],
-    },
-    stack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Supabase', 'AI-agent'],
-    images: [
-      img('bouwplanner', 'overzicht', 'Vandaag: Actie nu nodig, herinneringen, dringende meldingen en komende maand (testdata)', 'Today: Action needed now, reminders, urgent alerts and upcoming month (test data)'),
-      img('bouwplanner', 'tekeningen', 'Interactieve bouwtekeningen met automatische symbooltelling, wandtypes en directe offerte-aanvraag (testdata)', 'Interactive construction drawings with automated symbol counts, wall types and one-click quote requests (test data)'),
-      img('bouwplanner', 'planning', 'Interactieve Gantt-planning met conflictdetectie, vastzetten en taakpaneel (testdata)', 'Interactive Gantt timeline with conflict detection, task locking and detail panel (test data)'),
-      img('bouwplanner', 'projecten', 'Projectenoverzicht met voortgang, verwachte oplevering, Excel-import en kopieerfunctie (testdata)', 'Projects overview with progress, expected delivery dates, Excel import and project cloning (test data)'),
-      img('bouwplanner', 'bezetting', 'Bezettingscheck: automatische melding als een aannemer op twee panden tegelijk staat (testdata)', 'Crew capacity check: automatic alerts when a contractor is double-booked across buildings (test data)'),
-      img('bouwplanner', 'voorstellen', 'Voorstellen: impact op oplevering en vervolgtaken vóór je een wijziging doorvoert (testdata)', 'Proposals: preview impact on delivery and downstream tasks before applying a change (test data)'),
-      img('bouwplanner', 'werk', 'Werk & bouwlijst per onderdeel met stappenplan dat live meeloopt met de planning (testdata)', 'Work & room checklist per building section with step tracking synced live to the schedule (test data)'),
-      img('bouwplanner', 'materialen', 'Materialen & bestellijst per categorie vanuit tekeningen met subtotalen en CSV-export (testdata)', 'Materials & category order list calculated from drawings with subtotals and CSV exports (test data)'),
-      img('bouwplanner', 'offertes', 'Offertes per vakdiscipline met status, bedragen en automatische herinneringen (testdata)', 'Quotes per trade with status tracking, totals and automated follow-up reminders (test data)'),
-      img('bouwplanner', 'bouwplaats', 'Bouwplaats-modus: status melden, verplichte leidingfoto’s en uitloop direct vanaf de bouw (testdata)', 'On-site construction view: report status, required progress photos and delays straight from the site (test data)'),
-    ],
-  },
-  {
     key: 'leadstorm',
     commits: 119,
     title: 'Leadstorm',
@@ -964,4 +920,4 @@ export const BY_COMMITS = [...PROJECTS].sort(
 );
 
 /** The landing page shows these, in this order; the rest lives on /work. */
-export const LANDING_KEYS = ['mreinstein', 'jentetheplug', 'sharkvisuals85mm', 'rebuild', 'bouwplanner', 'leadstorm', 'daybreak', 'iumo', 'crashville'];
+export const LANDING_KEYS = ['mreinstein', 'jentetheplug', 'sharkvisuals85mm', 'rebuild', 'leadstorm', 'daybreak', 'iumo', 'crashville'];
