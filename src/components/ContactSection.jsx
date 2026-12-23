@@ -47,7 +47,7 @@ async function notifyStudio(lead, journey) {
           `Telefoon: ${lead.phone}`,
           `E-mail: ${lead.email || '-'}`,
           '',
-          lead.message || '(Alleen contactgegevens achtergelaten — direct bellen)',
+          lead.message || '(Alleen contactgegevens achtergelaten, direct bellen)',
         ].join('\n'),
       });
     } catch {

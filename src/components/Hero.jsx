@@ -333,7 +333,7 @@ export default function Hero() {
                   className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[#1E90FF]/35 bg-[#1E90FF]/10 px-4 py-2 font-mono-tech text-xs text-white/85"
                 >
                   <Loader2 size={14} className="animate-spin text-[#1E90FF]" aria-hidden="true" />
-                  <span>{f.loadingTitle} — {f.loadingSub}</span>
+                  <span>{f.loadingTitle} ({f.loadingSub})</span>
                 </motion.div>
               )}
 

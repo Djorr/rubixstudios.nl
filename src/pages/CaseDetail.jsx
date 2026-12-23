@@ -38,7 +38,7 @@ const STORY_META = {
     deepDiveTitle: 'Uitgelicht uit het project',
     bottomCtaBadge: 'Ook zoiets laten bouwen?',
     bottomCtaTitle: 'Laat je nummer achter, dan sparren we direct.',
-    bottomCtaBody: 'Geen lange trajecten of onduidelijke offertes — we bellen je gewoon even op en kijken direct wat we voor jouw situatie kunnen bouwen.',
+    bottomCtaBody: 'Geen lange trajecten of onduidelijke offertes. We bellen je gewoon even op en kijken direct wat we voor jouw situatie kunnen bouwen.',
     bottomCtaBtn: 'Bel mij terug',
   },
   en: {
@@ -54,7 +54,7 @@ const STORY_META = {
     deepDiveTitle: 'Key screens & capabilities',
     bottomCtaBadge: 'Want something like this?',
     bottomCtaTitle: 'Leave your number and let’s talk directly.',
-    bottomCtaBody: 'No bloated processes or vague quotes — we simply give you a call and map out what we can build for you.',
+    bottomCtaBody: 'No bloated processes or vague quotes. We simply give you a call and map out what we can build for you.',
     bottomCtaBtn: 'Call me back',
   },
 };

@@ -27,7 +27,7 @@ const PERSONAL_DOMAINS = new Set([
 
 function clip(text, max = 900) {
   const s = String(text || '').trim();
-  if (!s) return '—';
+  if (!s) return '-';
   return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 }
 
@@ -145,7 +145,7 @@ export function buildDiscordPayload({ lead = {}, journey = {}, linkedinMatches =
   const fields = [
     {
       name: '📱 Telefoon',
-      value: lead.phone ? `**\`${clip(lead.phone, 50)}\`**` : '—',
+      value: lead.phone ? `**\`${clip(lead.phone, 50)}\`**` : '-',
       inline: true,
     },
     {
@@ -225,7 +225,7 @@ export function buildDiscordPayload({ lead = {}, journey = {}, linkedinMatches =
       ? 'Afgekeken'
       : journey.intro?.status === 'skipped'
         ? 'Overgeslagen'
-        : '—';
+        : '-';
 
   const events = Array.isArray(journey.events) ? journey.events.slice(-6) : [];
   const timeline = events.length

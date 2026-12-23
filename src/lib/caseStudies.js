@@ -39,13 +39,13 @@ const CASE_STORIES = {
       who: 'SharkVisuals85mm (Rabbi) is een professionele fotograaf en visual creator die werk levert voor klanten, merken en evenementen.',
       challenge: 'Potentiële klanten konden het portfolio niet goed en overzichtelijk bekijken, en het aanvragen of inplannen van een shoot ging omslachtig via losse DM’s en berichtjes.',
       approach: 'We bouwden een snelle, beeldgedreven portfolio-website waar de fotografie de hoofdrol speelt, gecombineerd met een duidelijke en laagdrempelige boekingsflow.',
-      outcome: 'Bezoekers bladeren moeiteloos door het werk en plaatsen binnen een minuut een concrete boekingsaanvraag — precies zoals de eigenaar het voor ogen had.',
+      outcome: 'Bezoekers bladeren moeiteloos door het werk en plaatsen binnen een minuut een concrete boekingsaanvraag, precies zoals de eigenaar het voor ogen had.',
     },
     en: {
       who: 'SharkVisuals85mm (Rabbi) is a professional photographer and visual creator shooting for clients, brands and events.',
       challenge: 'Prospective clients had no clean place to browse the portfolio properly, and booking a shoot meant back-and-forth DMs and scattered messages.',
       approach: 'We built a fast, visual-first portfolio website where the photography takes center stage, paired with a clear, effortless booking flow.',
-      outcome: 'Visitors can inspect the work properly and submit a booking request quickly and easily — exactly what the founder wanted.',
+      outcome: 'Visitors can inspect the work properly and submit a booking request quickly and easily, exactly what the founder wanted.',
     },
   },
   leadstorm: {
@@ -67,13 +67,13 @@ const CASE_STORIES = {
       who: 'CashVille / VIBE RP is een ambitieus Nederlands Minecraft roleplay-ecosysteem met een grote community en eigen in-game economie.',
       challenge: 'Standaard servers en losse plugins liepen vast op schaalbaarheid, gebruikerservaring en installatiegemak: nieuwe spelers moesten handmatig mods en resourcepacks installeren.',
       approach: 'We bouwden het complete ecosysteem van nul af aan: een Next.js website met live stadskaart en shop, een eigen Tauri/Rust launcher met 1-klik updates, een eigen Fabric client en 40+ maatwerk roleplay-systemen.',
-      outcome: 'Een professioneel game-platform waar website, betalingen (Mollie), launcher, client en server naadloos op elkaar aansluiten — met meer dan 1.380 commits aan eigen engineering.',
+      outcome: 'Een professioneel game-platform waar website, betalingen (Mollie), launcher, client en server naadloos op elkaar aansluiten, met meer dan 1.380 commits aan eigen engineering.',
     },
     en: {
       who: 'CashVille / VIBE RP is an ambitious Dutch Minecraft roleplay ecosystem with an active community and its own in-game economy.',
       challenge: 'Standard servers and disconnected plugins broke down on scale, UX and onboarding: new players had to manually install mods and resource packs.',
       approach: 'We built the entire ecosystem from the ground up: a Next.js website with live city map and store, a custom Tauri/Rust launcher with one-click updates, a custom Fabric client and 40+ custom roleplay systems.',
-      outcome: 'A cohesive gaming platform where website, payments (Mollie), launcher, client and server work as one — backed by 1,380+ commits of custom engineering.',
+      outcome: 'A cohesive gaming platform where website, payments (Mollie), launcher, client and server work as one, backed by 1,380+ commits of custom engineering.',
     },
   },
   rebuild: {
@@ -149,7 +149,7 @@ export function getCaseStudy(project, lang = 'nl') {
       challenge: 'Existing off-the-shelf tools and standard templates fell short on speed, flexibility and how the product needed to work in practice.',
       approach: summary || `We designed and engineered a custom solution tailored to ${title}, focusing on clean architecture and everyday usability.`,
       outcome: highlights[0]
-        ? `Delivered a complete, working system — including ${highlights[0].toLowerCase()} — built cleanly so the team can keep expanding without friction.`
+        ? `Delivered a complete, working system, including ${highlights[0].toLowerCase()}, built cleanly so the team can keep expanding without friction.`
         : 'A fast, reliable custom build that works straight away and gives the team full control going forward.',
     };
   }
@@ -159,7 +159,7 @@ export function getCaseStudy(project, lang = 'nl') {
     challenge: 'Standaardpakketten en losse tools schoten tekort op snelheid, uitstraling en hoe het proces in de praktijk echt moest werken.',
     approach: summary || `We ontwierpen en bouwden een maatwerkoplossing rond ${title}, met focus op strak design, schone code en direct gebruiksgemak.`,
     outcome: highlights[0]
-      ? `Een compleet werkend geheel — met onder andere ${highlights[0].toLowerCase()} — schoon gebouwd zodat er makkelijk verder op doorgebouwd kan worden.`
+      ? `Een compleet werkend geheel, met onder andere ${highlights[0].toLowerCase()}, schoon gebouwd zodat er makkelijk verder op doorgebouwd kan worden.`
       : 'Een snelle, betrouwbare maatwerkoplossing die direct werkt en ruimte biedt om verder te groeien.',
   };
 }
