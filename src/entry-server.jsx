@@ -7,8 +7,7 @@ import { SERVICE_PAGES } from '@/lib/site';
 import { PROJECTS, pick } from '@/lib/work';
 
 const SITE_URL = 'https://rubixstudios.nl';
-const DEFAULT_IMAGE =
-  'https://media.base44.com/images/public/user_6a2439d3aa2a9c1a7ebf3010/9b881a731_IMG_9422.jpeg';
+const DEFAULT_IMAGE = 'https://rubixstudios.nl/logo.jpg';
 
 export const PRERENDER_ROUTES = [
   '/',

@@ -16,7 +16,6 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
 import Footer from '@/components/Footer';
 import RubixNav from '@/components/RubixNav';
 import Seo from '@/components/Seo';
@@ -25,7 +24,7 @@ import { useAnalyzer } from '@/lib/AnalyzerContext';
 import { EXPERTISES } from '@/lib/cube';
 import { useI18n } from '@/lib/i18n';
 import { getJourneySnapshot, trackAiHandoff, trackEvent } from '@/lib/journey';
-import { LEAD_INBOX, SERVICE_FOR_EXPERTISE } from '@/lib/site';
+import { SERVICE_FOR_EXPERTISE } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const ICONS = { branding: Palette, web: Globe, software: Zap, marketing: Megaphone, content: Clapperboard, ai: Bot };
@@ -122,47 +121,12 @@ export default function AnalysisResult() {
         services,
       };
       const journey = getJourneySnapshot(lang);
-
-      let stored = false;
-      try {
-        await base44.entities.Lead.create({
-          first_name: lead.first_name,
-          last_name: lead.last_name,
-          phone: lead.phone,
-          ...(lead.email ? { email: lead.email } : {}),
-          message: lead.message || 'Terugbelverzoek vanaf AI-analyse pagina.',
-          services: lead.services,
-        });
-        stored = true;
-      } catch (err) {
-        if (!import.meta.env.DEV) throw err;
-      }
-
-      // Send both e-mail (best-effort) & Discord webhook
-      const [, discordRes] = await Promise.all([
-        base44.integrations.Core.SendEmail({
-          to: LEAD_INBOX,
-          from_name: 'Rubix Studios AI-analyse',
-          subject: `Terugbelverzoek na AI-analyse: ${lead.name} (${lead.phone})`,
-          body: [
-            `Naam: ${lead.name}`,
-            `Telefoon: ${lead.phone}`,
-            `E-mail: ${lead.email || '-'}`,
-            `Diensten: ${lead.services.join(', ') || '-'}`,
-            '',
-            lead.message,
-          ].join('\n'),
-        }).catch(() => null),
-        fetch('/api/discord-lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ lead, journey }),
-        })
-          .then((r) => r.ok)
-          .catch(() => false),
-      ]);
-
-      if (!stored && !discordRes) throw new Error('Lead submission failed');
+      const res = await fetch('/api/discord-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lead, journey }),
+      });
+      if (!res.ok) throw new Error('Lead submission failed');
       setCbStatus('success');
     } catch {
       setCbError(t.contact.errorGeneric);

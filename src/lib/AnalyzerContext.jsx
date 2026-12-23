@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { base44 } from '@/api/base44Client';
 import { IDEA_MIN, analyzeIdea, isCached } from '@/lib/analyzer';
 import { useI18n } from '@/lib/i18n';
 import { getJourneySnapshot, trackAiHandoff, trackAiResult, trackAiStart } from '@/lib/journey';
@@ -63,21 +62,12 @@ export function AnalyzerProvider({ children }) {
       };
       const journey = getJourneySnapshot(currentLang);
 
-      // Best-effort store + Discord webhook notification
-      await Promise.all([
-        base44.entities.Lead.create({
-          first_name: lead.first_name,
-          last_name: lead.last_name,
-          phone: lead.phone,
-          message: lead.message || 'AI-analyse gestart',
-          services: lead.services,
-        }).catch(() => null),
-        fetch('/api/discord-lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ lead, journey }),
-        }).catch(() => null),
-      ]);
+      // Best-effort Discord webhook notification via Vercel API
+      await fetch('/api/discord-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lead, journey }),
+      }).catch(() => null);
     } catch {
       // Never block the AI result UI if webhook fails
     }

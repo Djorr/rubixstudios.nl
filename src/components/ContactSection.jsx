@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Loader2, Mail, PhoneCall } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
 import { Image } from '@/components/ui/image';
 import { useI18n } from '@/lib/i18n';
 import { getJourneySnapshot, trackEvent } from '@/lib/journey';
-import { CONTACT_EMAIL, FOUNDERS, IDEA_EVENT, IDEA_STORAGE_KEY, LEAD_INBOX } from '@/lib/site';
+import { CONTACT_EMAIL, FOUNDERS, IDEA_EVENT, IDEA_STORAGE_KEY } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const EMPTY_FORM = { name: '', phone: '', email: '', message: '' };
@@ -19,44 +18,14 @@ function splitName(fullName) {
   return { first_name: clean.slice(0, idx), last_name: clean.slice(idx + 1).trim() };
 }
 
-/** Best-effort Discord webhook notification via our server-side /api/discord-lead route. */
+/** Sends the callback request & full visitor journey to our Vercel /api/discord-lead endpoint. */
 async function notifyDiscord(lead, journey) {
-  try {
-    const res = await fetch('/api/discord-lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lead, journey }),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
-/** Best-effort notifications (e-mail + Discord); a failure here must not fail the submission. */
-async function notifyStudio(lead, journey) {
-  const fullName = [lead.first_name, lead.last_name].filter(Boolean).join(' ').trim();
-  const emailPromise = (async () => {
-    try {
-      await base44.integrations.Core.SendEmail({
-        to: LEAD_INBOX,
-        from_name: 'Rubix Studios website',
-        subject: `Terugbelverzoek: ${fullName} (${lead.phone})`,
-        body: [
-          `Naam: ${fullName}`,
-          `Telefoon: ${lead.phone}`,
-          `E-mail: ${lead.email || '-'}`,
-          '',
-          lead.message || '(Alleen contactgegevens achtergelaten, direct bellen)',
-        ].join('\n'),
-      });
-    } catch {
-      // Lead is stored and/or sent to Discord.
-    }
-  })();
-
-  const [, discordOk] = await Promise.all([emailPromise, notifyDiscord(lead, journey)]);
-  return { discordOk };
+  const res = await fetch('/api/discord-lead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lead, journey }),
+  });
+  return res.ok;
 }
 
 export default function ContactSection() {
@@ -148,25 +117,8 @@ export default function ContactSection() {
           : 'Terugbelverzoek verstuurd (alleen naam & nummer)'
       );
       const journey = getJourneySnapshot(lang);
-
-      let stored = false;
-      try {
-        await base44.entities.Lead.create({
-          first_name: lead.first_name,
-          last_name: lead.last_name,
-          phone: lead.phone,
-          ...(lead.email ? { email: lead.email } : {}),
-          message: lead.message || 'Direct terugbelverzoek via contactformulier.',
-          services: lead.services,
-        });
-        stored = true;
-      } catch (storeErr) {
-        // In local frontend-only dev without a Base44 backend, still allow testing the Discord webhook.
-        if (!import.meta.env.DEV) throw storeErr;
-      }
-
-      const { discordOk } = await notifyStudio(lead, journey);
-      if (!stored && !discordOk) {
+      const ok = await notifyDiscord(lead, journey);
+      if (!ok) {
         throw new Error('Lead submission failed');
       }
       setStatus('success');

@@ -1,5 +1,4 @@
-const LOGO_URL =
-  'https://media.base44.com/images/public/user_6a2439d3aa2a9c1a7ebf3010/9b881a731_IMG_9422.jpeg';
+const LOGO_URL = 'https://rubixstudios.nl/logo.jpg';
 
 const PERSONAL_DOMAINS = new Set([
   'gmail.com',
