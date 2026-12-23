@@ -95,9 +95,9 @@ export default function RubixStoryWalkthrough() {
     <section
       id="leer-ons-kennen"
       ref={trackRef}
-      className="relative lg:h-[440vh] border-t border-white/[0.06] scroll-mt-20"
+      className="relative lg:h-[260vh] border-t border-white/[0.06] scroll-mt-20"
     >
-      {/* Mobile (< lg): calm, natural vertical scroll cards so every chapter is easy to read at your own pace */}
+      {/* Mobile (< lg): always-visible vertical scroll cards — never blanks out on fast thumb flicks */}
       <div className="lg:hidden py-14 sm:py-20">
         <div className="mx-auto max-w-2xl px-4 sm:px-6">
           <div className="flex flex-col gap-4 mb-8">
@@ -124,12 +124,8 @@ export default function RubixStoryWalkthrough() {
 
           <div className="space-y-6">
             {s.chapters.map((ch) => (
-              <motion.article
+              <article
                 key={`mobile-${ch.id}`}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
                 className="rounded-3xl card-dark metal-rim p-5 sm:p-6"
               >
                 <div className="flex items-center justify-between gap-2">
@@ -270,7 +266,7 @@ export default function RubixStoryWalkthrough() {
                     </a>
                   </div>
                 )}
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -355,17 +351,15 @@ export default function RubixStoryWalkthrough() {
               })}
             </div>
 
-            {/* Center-Left: Story chapter narrative */}
+            {/* Center-Left: Story chapter narrative (instant non-blocking swap so fast scrolling never blanks out) */}
             <div className="lg:min-h-[360px] flex items-center">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={chapter.id}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                  transition={{ duration: reduced ? 0 : 0.28, ease: 'easeOut' }}
-                  className="w-full"
-                >
+              <motion.div
+                key={chapter.id}
+                initial={reduced ? false : { opacity: 0.25, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
+                className="w-full"
+              >
                   <div
                     className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono-tech text-[11px] uppercase tracking-[0.18em] font-semibold"
                     style={{
@@ -418,8 +412,7 @@ export default function RubixStoryWalkthrough() {
                       </a>
                     </div>
                   )}
-                </motion.div>
-              </AnimatePresence>
+              </motion.div>
             </div>
 
             {/* Right: Bespoke Interactive Visual Stage that transforms per chapter */}
@@ -447,9 +440,8 @@ export default function RubixStoryWalkthrough() {
                 </span>
               </div>
 
-              {/* Chapter-specific interactive stage body */}
+              {/* Chapter-specific interactive stage body (non-blocking swap prevents black flash on rapid scroll) */}
               <div className="relative z-10 flex-1 flex flex-col justify-center py-5">
-                <AnimatePresence mode="wait" initial={false}>
                   {/* STAGE 01: Scrambled Chaos + Floating Bottleneck Tags */}
                   {chapter.cubeState === 'scrambled' && (
                     <motion.div
@@ -798,7 +790,6 @@ export default function RubixStoryWalkthrough() {
                       </div>
                     </motion.div>
                   )}
-                </AnimatePresence>
               </div>
             </div>
           </div>

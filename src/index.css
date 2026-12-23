@@ -52,12 +52,14 @@
     background-color: #07070D;
     color: #FFFFFF;
     overflow-x: clip;
+    overscroll-behavior-y: none;
   }
   body {
     @apply font-body antialiased;
     background-color: #07070D;
     color: #FFFFFF;
     overflow-x: clip;
+    overscroll-behavior-y: none;
   }
   h1, h2, h3, h4, h5 {
     @apply font-display;

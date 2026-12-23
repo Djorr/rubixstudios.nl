@@ -167,7 +167,7 @@ export default function Founder() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
           className="mt-14 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start card-dark rounded-3xl p-6 sm:p-8 lg:p-10"
         >

@@ -86,13 +86,15 @@ export default function RubixIntroCurtain() {
     return () => window.removeEventListener(INTRO_REPLAY_EVENT, onReplay);
   }, []);
 
-  // Lock page scroll while intro is active
+  // Lock page scroll only while intro is active, and always clean up reliably
   useEffect(() => {
-    if (!open) return undefined;
-    const prev = document.body.style.overflow;
+    if (!open) {
+      document.body.style.overflow = '';
+      return undefined;
+    }
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = '';
     };
   }, [open]);
 

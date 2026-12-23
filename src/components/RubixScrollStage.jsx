@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { ArrowRight, Bot, Check, Cpu, Globe, Palette } from 'lucide-react';
 import Cube3D from '@/components/three/Cube3D';
 import { useT } from '@/lib/i18n';
@@ -57,7 +57,7 @@ export default function RubixScrollStage() {
   const Icon = CHAPTER_ICONS[chapter.key] || Palette;
 
   return (
-    <section ref={trackRef} className="relative lg:h-[320vh] border-t border-white/[0.06]">
+    <section ref={trackRef} className="relative lg:h-[200vh] border-t border-white/[0.06]">
       <div className="lg:sticky lg:top-0 lg:min-h-[100svh] flex items-center py-14 sm:py-20 lg:py-16">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           {/* Header + clickable face selector pills */}
@@ -110,17 +110,15 @@ export default function RubixScrollStage() {
 
           {/* 3-Column Sculptural Cube Stage on desktop, compact crisp stack on mobile */}
           <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr_1fr] gap-6 lg:gap-10 items-center">
-            {/* Left: Narrative cross-fade */}
+            {/* Left: Narrative cross-fade (non-blocking so rapid scrolling never blanks out) */}
             <div className="lg:min-h-[260px] flex items-center">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={chapter.key}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-                  transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
-                  className="w-full"
-                >
+              <motion.div
+                key={chapter.key}
+                initial={reduced ? false : { opacity: 0.25, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
+                className="w-full"
+              >
                   <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em]" style={{ color: chapter.color }}>
                     <Icon size={14} aria-hidden="true" />
                     <span>{chapter.tag}</span>
@@ -153,8 +151,7 @@ export default function RubixScrollStage() {
                   >
                     {t.servicePageUi.cardExplore} <ArrowRight size={13} aria-hidden="true" />
                   </Link>
-                </motion.div>
-              </AnimatePresence>
+              </motion.div>
             </div>
 
             {/* Center: Real WebGL 3D Cube on desktop (lg+) */}
@@ -178,15 +175,13 @@ export default function RubixScrollStage() {
 
             {/* Right (and mobile visual telemetry): Calm live telemetry card with sculpted 3×3 Rubix grid */}
             <div className="lg:min-h-[260px] flex items-center">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`preview-${chapter.key}`}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
-                  transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
-                  className="w-full rounded-3xl card-dark metal-rim p-5 sm:p-7"
-                >
+              <motion.div
+                key={`preview-${chapter.key}`}
+                initial={reduced ? false : { opacity: 0.25, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
+                className="w-full rounded-3xl card-dark metal-rim p-5 sm:p-7"
+              >
                   <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
                     <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-white/60">
                       {chapter.previewTitle}
@@ -236,8 +231,7 @@ export default function RubixScrollStage() {
                       </div>
                     ))}
                   </dl>
-                </motion.div>
-              </AnimatePresence>
+              </motion.div>
             </div>
           </div>
         </div>
