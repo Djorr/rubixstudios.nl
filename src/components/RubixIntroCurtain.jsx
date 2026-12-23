@@ -19,8 +19,8 @@ const ORBIT_TILES = [
 ];
 
 const DISCIPLINE_COLORS = ['#FF0055', '#1E90FF', '#FFD600', '#FF8A00', '#A855F7', '#00C2A8'];
-const BEAT_DURATIONS = [2900, 3100, 2900];
-const BEAT_DURATIONS_REDUCED = [950, 950, 950];
+const BEAT_DURATIONS = [5500, 6000, 5500];
+const BEAT_DURATIONS_REDUCED = [2600, 2600, 2600];
 
 function hasSeenIntro() {
   try {
@@ -485,7 +485,7 @@ export default function RubixIntroCurtain() {
             </button>
           ))}
         </div>
-        <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-white/35">
+        <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/55">
           {copy.nextHint}
         </span>
       </motion.div>

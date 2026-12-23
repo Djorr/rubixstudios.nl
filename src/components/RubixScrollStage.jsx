@@ -57,7 +57,7 @@ export default function RubixScrollStage() {
   const Icon = CHAPTER_ICONS[chapter.key] || Palette;
 
   return (
-    <section ref={trackRef} className="relative lg:h-[220vh] border-t border-white/[0.06]">
+    <section ref={trackRef} className="relative lg:h-[320vh] border-t border-white/[0.06]">
       <div className="lg:sticky lg:top-0 lg:min-h-[100svh] flex items-center py-14 sm:py-20 lg:py-16">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           {/* Header + clickable face selector pills */}

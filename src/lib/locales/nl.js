@@ -508,7 +508,7 @@ export const nl = {
     skip: 'Overslaan',
     replay: 'Intro opnieuw bekijken',
     enter: 'Betreed de studio',
-    nextHint: 'Klik of druk spatie om door te gaan',
+    nextHint: 'Tik, klik of druk spatie om door te gaan',
     beats: [
       {
         tag: '01 · ZES VLAKKEN · ÉÉN SYSTEEM',

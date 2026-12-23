@@ -508,7 +508,7 @@ export const en = {
     skip: 'Skip intro',
     replay: 'Replay intro',
     enter: 'Enter studio',
-    nextHint: 'Click or press Space to continue',
+    nextHint: 'Tap, click or press Space to continue',
     beats: [
       {
         tag: '01 · SIX FACES · ONE SYSTEM',

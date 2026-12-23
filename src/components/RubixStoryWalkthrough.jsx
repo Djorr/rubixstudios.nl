@@ -95,9 +95,189 @@ export default function RubixStoryWalkthrough() {
     <section
       id="leer-ons-kennen"
       ref={trackRef}
-      className="relative lg:h-[310vh] border-t border-white/[0.06] scroll-mt-20"
+      className="relative lg:h-[440vh] border-t border-white/[0.06] scroll-mt-20"
     >
-      <div className="lg:sticky lg:top-0 lg:min-h-[100svh] flex items-center py-14 sm:py-20 lg:py-16">
+      {/* Mobile (< lg): calm, natural vertical scroll cards so every chapter is easy to read at your own pace */}
+      <div className="lg:hidden py-14 sm:py-20">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <div className="flex flex-col gap-4 mb-8">
+            <div>
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/45">
+                {s.eyebrow}
+              </span>
+              <h2 className="mt-2.5 font-display font-bold text-3xl sm:text-4xl text-white leading-[1.1] tracking-tight">
+                {s.titleBefore}
+                <span className="text-gradient-rubix">{s.titleHighlight}</span>
+              </h2>
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={replayIntro}
+                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-2 font-mono-tech text-[11px] font-semibold text-white/75 hover:border-white/25 hover:bg-white/10 hover:text-white transition-all"
+              >
+                <RotateCcw size={13} aria-hidden="true" className="text-[#FF0055]" />
+                <span>{s.replayIntro}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {s.chapters.map((ch) => (
+              <motion.article
+                key={`mobile-${ch.id}`}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="rounded-3xl card-dark metal-rim p-5 sm:p-6"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] font-bold"
+                    style={{
+                      borderColor: `${ch.color}44`,
+                      backgroundColor: `${ch.color}14`,
+                      color: ch.color,
+                    }}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: ch.color }} />
+                    {ch.num} · {ch.tag}
+                  </span>
+                  <span className="font-mono-tech text-[10px] font-semibold" style={{ color: ch.color }}>
+                    {ch.metricValue}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display font-bold text-2xl text-white leading-snug">
+                  {ch.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-white/70 leading-relaxed">{ch.body}</p>
+
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {ch.chips.map((chip) => (
+                    <li
+                      key={chip}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono-tech text-[10px] text-white/80"
+                    >
+                      <Check size={10} style={{ color: ch.color }} aria-hidden="true" />
+                      <span>{chip}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Interactive founders inside Chapter 02 on mobile */}
+                {ch.cubeState === 'aligning' && (
+                  <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                    <div className="grid grid-cols-3 gap-2">
+                      {FOUNDERS.map((person, idx) => {
+                        const active = idx === selectedFounderIdx;
+                        return (
+                          <button
+                            key={person.key}
+                            type="button"
+                            onClick={() => {
+                              setSelectedFounderIdx(idx);
+                              trackEvent(`Story: oprichter ${person.realName} bekeken`);
+                            }}
+                            className="flex flex-col items-center rounded-2xl border p-2 text-center transition-all"
+                            style={{
+                              borderColor: active ? person.accent : 'rgba(255,255,255,0.08)',
+                              backgroundColor: active ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.02)',
+                            }}
+                          >
+                            <Image
+                              src={person.avatar}
+                              alt={person.realName}
+                              className="h-14 w-14 rounded-full object-cover object-top ring-1 ring-white/15"
+                            />
+                            <span className="mt-1.5 font-display text-xs font-bold text-white truncate max-w-full">
+                              {person.realName}
+                            </span>
+                            <span className="font-mono-tech text-[9px]" style={{ color: person.accent }}>
+                              {person.handle}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {activeFounderCopy && (
+                      <p className="mt-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 text-xs text-white/75 italic leading-relaxed">
+                        {activeFounderCopy.motto}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {/* Interactive 6-discipline switcher inside Chapter 03 on mobile */}
+                {ch.cubeState === 'interactive' && (
+                  <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                    <div className="grid grid-cols-3 gap-2">
+                      {s.tiles.map((tile, idx) => {
+                        const Icon = TILE_ICONS[tile.key] || Sparkles;
+                        const active = idx === selectedTileIdx;
+                        return (
+                          <button
+                            key={tile.key}
+                            type="button"
+                            onClick={() => {
+                              setSelectedTileIdx(idx);
+                              trackEvent(`Story: discipline ${tile.label} bekeken`);
+                            }}
+                            className="flex flex-col items-center justify-center gap-1 rounded-xl border py-2.5 px-2 transition-all"
+                            style={{
+                              borderColor: active ? tile.color : `${tile.color}44`,
+                              backgroundColor: active ? `${tile.color}2E` : `${tile.color}12`,
+                            }}
+                          >
+                            <Icon size={16} style={{ color: tile.color }} aria-hidden="true" />
+                            <span className="font-mono-tech text-[9px] font-bold uppercase text-white/85">
+                              {tile.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div
+                      className="mt-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 text-xs text-white/75 leading-relaxed"
+                      style={{ borderLeftWidth: 3, borderLeftColor: selectedTile.color }}
+                    >
+                      <span className="font-mono-tech text-[10px] font-bold uppercase block mb-0.5" style={{ color: selectedTile.color }}>
+                        {selectedTile.label}
+                      </span>
+                      {selectedTile.note}
+                    </div>
+                  </div>
+                )}
+
+                {/* Direct CTAs on final chapter on mobile */}
+                {ch.cubeState === 'solved' && (
+                  <div className="mt-5 pt-4 border-t border-white/[0.08] flex flex-wrap gap-2.5">
+                    <button
+                      type="button"
+                      onClick={scrollToAnalyzer}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#FF0055] px-4 py-2.5 font-mono-tech text-xs font-bold text-white glow-pink"
+                    >
+                      <Sparkles size={13} aria-hidden="true" />
+                      <span>{s.ctaPrimary}</span>
+                    </button>
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 font-mono-tech text-xs font-bold text-white/85"
+                    >
+                      <span>{s.ctaSecondary}</span>
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop (lg+): sticky 4-chapter scrollytelling stage with generous pacing */}
+      <div className="hidden lg:flex lg:sticky lg:top-0 lg:min-h-[100svh] items-center py-16">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           {/* Top header + replay intro button */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 lg:mb-10">
