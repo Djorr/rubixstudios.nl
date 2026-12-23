@@ -9,6 +9,7 @@ export default function SpotlightCard({ children, className, color = '#FF0055', 
   const ref = useRef(null);
 
   const onMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

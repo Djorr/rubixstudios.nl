@@ -98,7 +98,7 @@ export default function Services() {
           </div>
 
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4 [perspective:1000px]"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:[perspective:1000px]"
             onMouseLeave={() => {
               hoverLockRef.current = false;
             }}

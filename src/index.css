@@ -290,9 +290,13 @@ select:focus-visible {
  * keep the same look without the cost.
  */
 @media (max-width: 767px) {
+  .blur-\[90px\],
+  .blur-\[95px\],
   .blur-\[100px\],
+  .blur-\[110px\],
   .blur-\[120px\],
   .blur-\[140px\],
+  .blur-\[150px\],
   .blur-3xl,
   .blur-2xl,
   .blur-xl {
@@ -300,7 +304,10 @@ select:focus-visible {
   }
   .glass-dark,
   .backdrop-blur,
-  .backdrop-blur-sm {
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
