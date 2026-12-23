@@ -56,7 +56,7 @@ export default function Services() {
     <section id="diensten" className="relative py-14 sm:py-24 lg:py-32 bg-[#0A0A12]/88 border-y border-white/5 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+          initial={false}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
@@ -111,7 +111,7 @@ export default function Services() {
                     cardRefs.current[e.key] = el;
                   }}
                   data-expertise={e.key}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, rotateX: 10 }}
+                  initial={false}
                   whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0, rotateX: 0 }}
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}

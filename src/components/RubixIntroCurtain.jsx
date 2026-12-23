@@ -50,9 +50,17 @@ export default function RubixIntroCurtain() {
   const copy = t.intro;
   const reduced = useReducedMotion();
 
-  const [open, setOpen] = useState(() => !hasSeenIntro());
+  // Start closed during SSR so pre-rendered HTML contains the real page,
+  // then open immediately on client mount if not yet seen this session.
+  const [open, setOpen] = useState(false);
   const [beat, setBeat] = useState(0);
   const [exiting, setExiting] = useState(false);
+
+  useEffect(() => {
+    if (!hasSeenIntro()) {
+      setOpen(true);
+    }
+  }, []);
 
   const finish = useCallback((reason = 'completed') => {
     markIntroSeen();

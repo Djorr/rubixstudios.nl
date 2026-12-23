@@ -33,9 +33,25 @@ function discordLeadDevPlugin(env) {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
+    build: isSsrBuild
+      ? {}
+      : {
+          rollupOptions: {
+            output: {
+              manualChunks(id) {
+                if (!id.includes('node_modules')) return undefined;
+                if (id.includes('three')) return 'vendor-three';
+                if (id.includes('framer-motion')) return 'vendor-motion';
+                if (id.includes('@radix-ui')) return 'vendor-radix';
+                if (id.includes('react-router') || id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
+                return undefined;
+              },
+            },
+          },
+        },
     plugins: [
       discordLeadDevPlugin(env),
       base44({

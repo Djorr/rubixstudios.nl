@@ -20,7 +20,7 @@ function FeaturedCase({ project, onOpen, flip }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 34, scale: 0.98 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.65, ease: 'easeOut' }}
@@ -108,7 +108,7 @@ function ProjectCard({ project, onOpen, i }) {
   return (
     <Tilt max={6} className="h-full">
       <motion.div
-        initial={{ opacity: 0, y: 28, rotateX: 8 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.5, delay: (i % 3) * 0.07, ease: 'easeOut' }}
@@ -185,7 +185,7 @@ export default function Showcase({ full = false }) {
     <section id="portfolio" className={cn('relative scroll-mt-20', full ? 'pt-24 sm:pt-32 pb-16 sm:pb-32' : 'py-14 sm:py-24 lg:py-32')}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: 'easeOut' }}

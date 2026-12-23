@@ -68,25 +68,30 @@ function JourneyTracker() {
   return null;
 }
 
-function App() {
-
+export function AppShell() {
   return (
     <I18nProvider>
       <AuthProvider>
         <AnalyzerProvider>
           <QueryClientProvider client={queryClientInstance}>
-            <Router>
-              <ScrollToTop />
-              <JourneyTracker />
-              <AuthenticatedApp />
-              <FloatingAnalyzerWidget />
-            </Router>
+            <ScrollToTop />
+            <JourneyTracker />
+            <AuthenticatedApp />
+            <FloatingAnalyzerWidget />
             <Toaster />
           </QueryClientProvider>
         </AnalyzerProvider>
       </AuthProvider>
     </I18nProvider>
-  )
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppShell />
+    </Router>
+  );
 }
 
 export default App

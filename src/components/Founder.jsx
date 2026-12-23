@@ -51,7 +51,7 @@ export default function Founder() {
             return (
               <Tilt key={person.key} max={3} className="h-full">
                 <motion.article
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.55, delay: idx * 0.08 }}
@@ -165,7 +165,7 @@ export default function Founder() {
 
         {/* Studio philosophy + metrics */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}

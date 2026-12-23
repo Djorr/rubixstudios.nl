@@ -98,13 +98,9 @@ const ResponsiveImage = React.forwardRef(
     }, [parsed.baseUrl])
 
     const crop = fittingType !== "fit"
-    // `size` is null exactly once: the pre-measurement first render, which we
-    // never let reach the network (see below — useSize measures before paint).
-    // A *measured* zero (content-sized wrapper with no CSS dimensions) falls
-    // back to a fixed transform width so the image itself can size the box.
-    const options = size && {
-      width: size.width || DEFAULT_TRANSFORM_WIDTH,
-      height: size.height ? size.height : undefined,
+    const options = {
+      width: (size && size.width) || DEFAULT_TRANSFORM_WIDTH,
+      height: size && size.height ? size.height : undefined,
       crop,
       focalPoint: crop ? focalPoint : undefined,
       quality,

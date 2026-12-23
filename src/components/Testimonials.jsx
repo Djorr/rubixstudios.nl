@@ -18,7 +18,7 @@ export default function Testimonials() {
     <section id="reviews" className="relative py-14 sm:py-24 lg:py-32 scroll-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+          initial={false}
           whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6 }}
@@ -37,7 +37,7 @@ export default function Testimonials() {
             return (
               <motion.div
                 key={r.key}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30, rotateX: 10 }}
+                initial={false}
                 whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0, rotateX: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: i * 0.09 }}

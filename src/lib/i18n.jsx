@@ -20,14 +20,21 @@ function readStoredLanguage() {
 }
 
 export function I18nProvider({ children }) {
-  const [lang, setLang] = useState(readStoredLanguage);
+  // Always start with DEFAULT_LANGUAGE during SSR and first client render to avoid hydration mismatch,
+  // then immediately sync with stored user preference on mount.
+  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
+
+  useEffect(() => {
+    const stored = readStoredLanguage();
+    if (stored !== DEFAULT_LANGUAGE) setLang(stored);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      // ignore — the language still applies for this session
+      // ignore
     }
   }, [lang]);
 
