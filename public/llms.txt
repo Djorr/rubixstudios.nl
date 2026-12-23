@@ -1,66 +1,49 @@
 # Rubix Studios
 
-> Rubix Studios is a Dutch software studio founded by La-Shawn (Djorr), Thomas Berrens and
-> Jaimy Putter. Building together since 2013, started as Rubix Studios in 2017 and registered at the Chamber of Commerce (KvK) in 2020, its expertises are branding, websites and webshops,
-> software and automation, online marketing, content creation, and AI and innovation. It also
-> builds Discord bots and Minecraft servers.
+> Rubix Studios is a Dutch digital, software and AI studio founded by La-Shawn (Djorr), Thomas Berrens and Jaimy Putter (Spraxs). Building together since 2013, launched as Rubix Studios in 2017 and registered at the Dutch Chamber of Commerce (KvK) in 2020. We design, engineer and launch branding, custom websites and webshops, custom software and workflow automation, online marketing, content creation and practical AI agents from one studio.
 
-The site is available in English (default) and Dutch. Contact runs through a form
-on the homepage and by e-mail. Visitors can request an intro call at a time that
-suits them; it is confirmed by e-mail. Nothing is paid for on this site.
+- Website: https://rubixstudios.nl
+- Full AI/LLM reference: https://rubixstudios.nl/llms-full.txt
+- Sitemap: https://rubixstudios.nl/sitemap.xml
+- Languages: Dutch (NL) and English (EN)
+- Location: Netherlands (serving clients across the Netherlands, Europe and worldwide)
+- Engagement models: Short sprint projects, sparring, ongoing collaborations and long-term partnerships
+- Delivery rhythm: Weekly live preview links; first working versions typically ship in 2 to 4 weeks
+- Contact: Direct callback form on https://rubixstudios.nl/#contact (name + phone number, we call you directly) or e-mail contact@rubixstudios.nl
 
-## Who
+## Founders (Direct Line, Zero Account Managers)
 
-- **La-Shawn, known as Djorr**: founder, AI & GTM engineering and full-stack developer. Active since 2013 (Rubix Studios started in 2017); builds
-  full-stack web apps, AI automations, GTM systems, Discord platforms and Minecraft ecosystems.
-  LinkedIn: https://www.linkedin.com/in/la-shawn-pufflijk/
-  GitHub: https://github.com/djorr
-- **Thomas Berrens**: co-founder, GTM & full-stack developer (working with La-Shawn since 2013, co-founder of Rubix Studios). Builds
-  B2B SaaS products, GTM systems, full-stack web platforms, data visualisations, Three.js and security-focused software.
-  LinkedIn: https://www.linkedin.com/in/thomas-berrens-4698141a4/
-  GitHub: https://github.com/thomasberrens
-- **Jaimy Putter (Spraxs)**: co-founder and systems engineer (working with La-Shawn since 2013, co-founder of Rubix Studios, Computer Science @ UvA). Specialises in
-  systems architecture, distributed computing, web apps, Three.js, Python, C, Java and game systems.
-  LinkedIn: https://www.linkedin.com/in/jaimy-putter-845659181/
-  GitHub: https://github.com/spraxs
-  Portfolio: https://jaimyputter.nl
+- **La-Shawn (Djorr)**: Founder, AI & GTM engineering, full-stack development. LinkedIn: https://www.linkedin.com/in/la-shawn-pufflijk/ | GitHub: https://github.com/djorr
+- **Thomas Berrens**: Co-founder, B2B SaaS, GTM & full-stack engineering, Three.js & security. LinkedIn: https://www.linkedin.com/in/thomas-berrens-4698141a4/ | GitHub: https://github.com/thomasberrens
+- **Jaimy Putter (Spraxs)**: Co-founder, systems engineer (Computer Science @ UvA), architecture, distributed systems, Python/C/Java/Three.js. LinkedIn: https://www.linkedin.com/in/jaimy-putter-845659181/ | GitHub: https://github.com/spraxs
 
-## Selected work
+## Core Services
 
-All dashboard and app screenshots on the site use test/demo data only.
+- [Branding & Visual Identity](https://rubixstudios.nl/diensten/branding): Logo, design systems, brand guidelines and visual positioning.
+- [Websites & Webshops](https://rubixstudios.nl/diensten/websites): Custom high-speed React / Next.js websites, webshops (Shopify, WooCommerce, custom), interactive storefronts and SEO/GEO optimization.
+- [Custom Software & Automation](https://rubixstudios.nl/diensten/software): Custom dashboards, client portals, SaaS platforms and API integrations connecting tools like Exact Online, Moneybird, Yuki, Twinfield, Mollie, Stripe, HubSpot, Pipedrive, Notion, Slack and Outlook.
+- [Online Marketing](https://rubixstudios.nl/diensten/marketing): SEO, GEO, paid campaigns, conversion funnels and growth tracking.
+- [Content Creation](https://rubixstudios.nl/diensten/content): Visuals, motion, product media and AI-assisted content pipelines.
+- [AI Agents & Automation](https://rubixstudios.nl/diensten/ai): Practical AI chatbots, WhatsApp/inbox/voice assistants, automated lead routing and custom LLM workflows.
+- Also: Discord bots (60,000+ member scale) and full Minecraft server/launcher/client ecosystems.
 
-- **MrEinstein Analytics** (https://mreinsteinanalytics.nl/login): a forecasting hospitality dashboard with a built-in AI assistant, cockpit gauges, 8-day revenue predictions, guest insights and POS/scheduling/reservation integrations.
-- **Rebuild** (https://www.rebuildnow.nl): the website of an AI automation company from Amsterdam,
-  with an AI check, a chatbot and case pages.
-- **SharkVisuals85mm** (https://sharkvisuals85mm.com): a bilingual (NL/EN) editorial portfolio and 4-step online booking website for Amsterdam photographer & videographer Rabbi, with an interactive before/after photo-editing slider and transparent packages.
-- **AI construction planner**: an AI-assisted construction project control web app with Today action dashboard, interactive construction drawings with automated symbol counting, Gantt scheduling, crew capacity checks, material order lists and an on-site mobile view.
-- **Leadstorm**: a B2B lead intelligence and outreach CRM with company & vacancy discovery, website enrichment, ICP scoring, multi-step email/LinkedIn flows with approvals and a 3-column conversations inbox.
-- **Daybreak Trader**: Daybreak 2.0 algorithmic trading platform for MetaTrader 5 with HUD terminal, 8 built-in team agents, Telegram signals and customer portal.
-- **BioVerse**: a community Discord bot for a server with 60,000+ members.
-- **CashVille / VIBE RP**: a complete Dutch roleplay server in Minecraft with its own website,
-  launcher and client.
+## Featured Case Studies
 
-All projects with screenshots: https://rubixstudios.nl/work
+- [MrEinstein Analytics](https://rubixstudios.nl/werk/mreinstein): Hospitality forecasting & operations analytics platform with built-in AI assistant and POS/scheduling integrations.
+- [Jente The Plug](https://rubixstudios.nl/werk/jentetheplug): Custom high-speed streetwear & sneaker storefront.
+- [SharkVisuals85mm](https://rubixstudios.nl/werk/sharkvisuals85mm): Bilingual portfolio and booking website for Amsterdam photographer & videographer Rabbi.
+- [Rebuild](https://rubixstudios.nl/werk/rebuild): Website with interactive AI check, chatbot and case studies for an Amsterdam AI automation company.
+- [Leadstorm](https://rubixstudios.nl/werk/leadstorm): B2B lead intelligence and outreach CRM SaaS with automated company/vacancy enrichment and ICP scoring.
+- [Daybreak Trader](https://rubixstudios.nl/werk/daybreak): Algorithmic trading analytics platform and customer portal for MetaTrader 5.
+- [iumo](https://rubixstudios.nl/werk/iumo): Smart email automation, domain filtering and safe auto-reply web app.
+- [CashVille / VIBE RP](https://rubixstudios.nl/werk/crashville): Complete Dutch Minecraft roleplay ecosystem (Next.js site, Tauri/Rust launcher, Fabric client, Mollie payments, 1,380+ commits).
+- [BioVerse](https://rubixstudios.nl/werk/bioverse): Community Discord bot serving 60,000+ members.
 
-## Expertises
+## Key Pages
 
-- Branding: logo, visual identity, brand guidelines, tone of voice
-- Websites and webshops: websites, webshops, web apps and dashboards
-- Software and automation: invoices sent automatically, integrations and APIs, custom software and SaaS
-- Online marketing: SEO, campaigns and ads, social media
-- Content creation: AI images and video (Higgsfield integration, generation queue, published to the website)
-- AI and innovation: AI chatbots, AI agents, LLM integrations
-- Also: Discord bots and Minecraft servers, plugins, launchers and clients
-
-## Pages
-
-- Homepage: https://rubixstudios.nl/
-- All work: https://rubixstudios.nl/work
-- Terms and conditions: https://rubixstudios.nl/algemene-voorwaarden
-- Privacy policy: https://rubixstudios.nl/privacybeleid
-
-## Contact
-
-- E-mail: contact@rubixstudios.nl
-- LinkedIn: https://www.linkedin.com/company/70387745
-- Hours: Monday to Friday, 09:00-17:00 (Europe/Amsterdam)
+- [Homepage](https://rubixstudios.nl/)
+- [About Rubix Studios](https://rubixstudios.nl/over-ons)
+- [All Work & Case Studies](https://rubixstudios.nl/work)
+- [Interactive AI Idea Analyzer](https://rubixstudios.nl/analyse)
+- [Terms & Conditions](https://rubixstudios.nl/algemene-voorwaarden)
+- [Privacy Policy](https://rubixstudios.nl/privacybeleid)

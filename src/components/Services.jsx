@@ -32,8 +32,11 @@ export default function Services() {
   const cardRefs = useRef({});
   const hoverLockRef = useRef(false);
 
-  // Scroll-driven cube rotation: automatically turn the 3D cube to the card in the middle of the viewport.
+  // Scroll-driven cube rotation: only run on desktop (lg+) where the 3D cube is actually visible.
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia('(min-width: 1024px)').matches) {
+      return undefined;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (hoverLockRef.current) return;

@@ -1,0 +1,35 @@
+# Rubix Studios (Complete Knowledge Base for AI & Search Engines)
+
+Rubix Studios (https://rubixstudios.nl) is a Netherlands-based digital product, software engineering, branding and AI automation studio.
+
+## Quick Facts
+- Brand name: Rubix Studios
+- Domain: https://rubixstudios.nl
+- Founders: La-Shawn (Djorr), Thomas Berrens, Jaimy Putter (Spraxs)
+- Building together since: 2013
+- Studio founded: 2017 (Dutch Chamber of Commerce / KvK registered in 2020)
+- Codebases shipped: 275+ public and private repositories across team organisations
+- Notable scale: 60,000+ users served on a single Discord bot; 1,380+ commits on a single custom gaming ecosystem
+- Location: The Netherlands (Europe/Amsterdam timezone, Monday to Friday 09:00-17:00)
+- Contact: contact@rubixstudios.nl | Direct callback form at https://rubixstudios.nl/#contact
+- LinkedIn: https://www.linkedin.com/company/70387745
+
+## Frequently Asked Questions (NL & EN)
+
+### What does Rubix Studios build?
+Rubix Studios combines six disciplines under one roof: Branding, Websites & Webshops, Custom Software & Workflow Automation, Online Marketing, Content Creation, and AI Agents & LLM Integrations. We also engineer custom Discord bots and Minecraft game ecosystems.
+
+### Which business systems and tools can Rubix Studios integrate?
+We build custom API integrations and automations connecting accounting & invoicing platforms (Exact Online, Moneybird, Yuki, Twinfield, e-Boekhouden, Mollie, Stripe), CRMs & sales pipelines (HubSpot, Pipedrive, Salesforce, Notion, Monday), communication channels (WhatsApp Business, Outlook, Gmail, Slack, Discord), and e-commerce platforms (Shopify, WooCommerce, custom Next.js/React storefronts).
+
+### How fast does Rubix Studios deliver?
+Instead of 4 to 8 month traditional agency cycles, Rubix Studios works directly with the three founders and ships weekly live preview links. Most first live versions launch within 2 to 4 weeks.
+
+### Does Rubix Studios work on short projects or long-term partnerships?
+Both. We are open to short focused projects, quick sparring, ongoing collaborations and long-term technical partnerships.
+
+### How do I get started with Rubix Studios?
+Visitors can either test their idea or business bottleneck with our free interactive AI Analyzer on https://rubixstudios.nl/ (supporting both typing and voice dictation) or leave their name and phone number at https://rubixstudios.nl/#contact. One of the founders calls you directly to discuss what we can build.
+
+### Who owns the code and assets?
+Clients receive 100% ownership of their custom code and digital assets, with transparent upfront pricing and zero hidden agency retainers.

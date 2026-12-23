@@ -95,8 +95,8 @@ export default function RubixReel() {
         <p className="font-mono-tech text-xs text-white/45">{r.hint}</p>
       </div>
 
-      {/* Mobile: clean touch-swipe snap carousel, zero clipped cards */}
-      <div className="md:hidden flex gap-3.5 overflow-x-auto snap-x snap-mandatory px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Mobile: clean touch-swipe snap carousel, allows smooth vertical page scrolling */}
+      <div className="md:hidden flex gap-3.5 overflow-x-auto snap-x snap-proximity [touch-action:pan-x_pan-y] px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {mobileCards.map((p) => renderCard(p, 'm'))}
       </div>
 
